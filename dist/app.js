@@ -1,0 +1,916 @@
+import {defaults, entriesFor, isStudy, limit, elapsed, suggestedMode, trackWork, validatePrefs} from './session-model.js';
+import {focusPage, analytics, updateDial, settingsForm} from './focus-page.js';
+import {active, createClock, validateSessions, labels, dailyFocus} from './focus.js';
+import {timerPanel, clockValue, rhythm, curriculumNodes, leaves, searchTitles} from './study-view.js';
+import {icon} from './icons.js';
+import {KEY, sections, statuses, day, ahead, gap, nice, validDate, nextReview, getData, initial, validate, dueItems, streak, makePlan,
+todayPlan, escape as e, markdown} from './engine.js';
+const $ = s => document.querySelector(s);
+const main = $('#main'), sheet = $('#sheet'), body = $('#sheet-body');
+let data, state, route = '', menu = '', current = '', mock = null, previewNotes = false, editingBackup = null, storageBlocked = false,
+noticeTimer;
+let filters = {query:'', group:'', status:'', difficulty:'', saved:false}, openGroups = new Set();
+let currentDay = day();
+let selectedMode = 'pomodoro', heatMetric = 'time', heatDate = day(), requestId = 0, lastMinute = '';
+let previousTimer = null, historyFilter = 'all', historyCount = 10, selectedFocusDay = day(), audio;
+let persistedJournal;
+const prefs = () => state.settings.focus || defaults;
+function openAudio() {
+  if (!prefs().sound) return;
+  try {
+    audio ??= new AudioContext();
+    void audio.resume().catch(()=>{});
+  } catch {}
+}
+function chime() {
+  if (!prefs().sound || audio?.state !== 'running') return;
+  for (const [delay,hz] of [[0,660],[.18,880]]) {
+    const at=audio.currentTime+delay, tone=audio.createOscillator(), volume=audio.createGain();
+    tone.frequency.value=hz; volume.gain.setValueAtTime(.0001,at);
+    volume.gain.exponentialRampToValueAtTime(.13,at+.02);
+    volume.gain.exponentialRampToValueAtTime(.0001,at+.45);
+    tone.connect(volume).connect(audio.destination);tone.start(at);tone.stop(at+.45);
+  }
+}
+function drawStudio() {
+  const expanded = [...main.querySelectorAll('[data-history][open]')].map(el=>el.dataset.history);
+  const focused = document.activeElement;
+  main.innerHTML = focusPage(clock,state,selectedMode,todayPlan(data,state),data,historyFilter,historyCount,selectedFocusDay);
+  for (const el of main.querySelectorAll('[data-history]')) el.open=expanded.includes(el.dataset.history);
+  if (focused?.dataset.timer) (main.querySelector('[data-timer="'+focused.dataset.timer+'"]') || main.querySelector('[data-timer]'))?.focus({preventScroll:true});
+}
+function noteWork(id,key,kind,title,checked) {
+  const it=data.index.get(id);
+  if (it) {
+    clock.heartbeat(true);
+    trackWork(state,clock.forWork(),{itemId:id,key,kind,title:title||it.title},checked);
+  }
+}
+function noteStatus(id,old,value) {
+  if ((old==='Done')===(value==='Done')) return;
+  const item=data.index.get(id), checked=value==='Done';
+  if (checked && item.section==='dsa' && rec(id).solved!==day()) return;
+  noteWork(id,'item:'+id,item.section,item.title,checked);
+}
+const clock = createClock(refreshTimer, message);
+function refreshTimer() {
+  if (!data || !state) return;
+  const running = active(clock.history);
+  const latest = clock.history.at(-1);
+  if (!running && latest?.status === 'done' && previousTimer) {
+    selectedMode = suggestedMode(clock.history,prefs());
+    if (elapsed(latest)>=limit(latest)) {chime();message(labels[latest.mode]+' complete');}
+  }
+  previousTimer = running;
+  if (route==='focus') {drawStudio();document.title='Focus · Folio';}
+  const timer = $('#focus-panel');
+  if (timer) timer.outerHTML = timerPanel(clock,selectedMode);
+  refreshRhythm();
+  showTimerShortcut();
+}
+function refreshRhythm() {
+  const streakLabel = $('.streak');
+  if (streakLabel) streakLabel.lastChild.textContent = studyStreak() + '-day streak';
+  if (!$('#rhythm')) return;
+  const expanded = $('#rhythm .session-log')?.open;
+  const focused = document.activeElement?.dataset.calendar;
+  $('#rhythm').outerHTML = heatmap();
+  $('#rhythm .session-log').open = !!expanded;
+  if (focused) $('#rhythm [tabindex="0"]')?.focus({preventScroll:true});
+}
+function showTimerShortcut() {
+  const s = active(clock.history), badge = $('#clock-shortcut');
+  badge.hidden = !s || route === 'focus';
+  if (s) badge.textContent = (s.status==='paused'?'Paused':labels[s.mode])+' · '+clockValue(s,s.mode);
+}
+function tick() {
+  clock.heartbeat();
+  const running = active(clock.history);
+  if (!running || running.status !== 'running') return;
+  const face = $('#clock-value');
+  if (face) updateDial(running);
+  if (route==='focus') document.title=clockValue(running,selectedMode)+' · Focus · Folio';
+  showTimerShortcut();
+  const minute = Math.floor(Date.now()/60000);
+  if (minute !== lastMinute) {lastMinute = minute;refreshRhythm();if ($('#focus-analytics')) $('#focus-analytics').outerHTML=analytics(clock,state,selectedFocusDay);}
+}
+setInterval(tick,1000);
+
+const rec = id => state.records[id] || {};
+const record = id => state.records[id] ??= {};
+const status = id => rec(id).status || 'Not started';
+const opts = (values, selected, all = '') => (all ? '<option value="">' + e(all) + '</option>':'') + values.map(s => '<option'
++ (s === selected ? ' selected':'') + '>' + e(s) + '</option>').join('');
+const action = (key, label, cls = 'btn', ico = '', extra = '') => '<button type="button" class="' + cls + '" data-act="'
++ key + '" ' + extra + '>' + (ico ? icon(ico):'') + e(label) + '</button>';
+const secLink = (k, label = sections[k].name) => '<a href="#' + k + '">' + icon(sections[k].icon) + e(label) + '</a>';
+const tag = s => '<span class="pill ' + ( {'Done':'green', 'Learning':'blue', 'Needs revision':'clay', 'Easy':'green', 'Medium':'gold',
+'Hard':'clay'}[s] || 'neutral') + '">' + e(s) + '</span>';
+const tile = (ico, color, size = 20) => '<span class="tile ' + color + '">' + icon(ico, size) + '</span>';
+function message(s) {
+  $('#notice').textContent = s;
+  $('#notice').classList.add('show');
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => $('#notice').classList.remove('show'), 3800)
+}
+// Merge journal edits made in other tabs since our last read. In particular,
+ // independent session completions have independent keys in the work log.
+function mergeEdits(base, local, remote) {
+  if (JSON.stringify(local) === JSON.stringify(base)) return remote;
+  if (JSON.stringify(remote) === JSON.stringify(base)) return local;
+  if ([base ?? {},local,remote].every(v=>v && typeof v==='object' && !Array.isArray(v))) {
+    const result={...remote};
+    for (const key of new Set([...Object.keys(base || {}),...Object.keys(local)])) {
+      if (Object.hasOwn(local,key)) {
+        const value=mergeEdits(base?.[key],local[key],remote[key]);
+        if (value===undefined) delete result[key]; else result[key]=value;
+      } else delete result[key];
+    }
+    return result;
+  }
+  return local;
+}
+function save() {
+  if (storageBlocked)return;
+  try {
+    const raw=localStorage.getItem(KEY);
+    if (raw && persistedJournal && raw!==persistedJournal) state=mergeEdits(JSON.parse(persistedJournal),state,JSON.parse(raw));
+    const next=JSON.stringify(state);
+    localStorage.setItem(KEY,next);
+    persistedJournal=next;
+  }catch {
+    message('Browser storage is unavailable. Export a backup before closing.');
+    storageBlocked = true;
+    header()
+  }
+}
+function log() {
+  const t = day();
+  state.activity[t] = (state.activity[t] || 0) + 1
+}
+function visibleRoute() {
+  const hash = location.hash.slice(1);
+  return [...Object.keys(sections), 'today', 'revision', 'week', 'focus'].includes(hash) ? hash:'today'
+}
+function header() {
+  document.querySelector('meta[name="theme-color"]').content=document.documentElement.dataset.theme==='dark'?'#000000':'#f8faff';
+  const inRoad = ['backend', 'ai'].includes(route), inPractice = ['questions', 'dsa'].includes(route);
+  const nav = (key, label, ico, on, children = '') => children ? '<div class="navwrap"><button class="navlink ' + (on ? 'active':'')
+  + '" data-act="menu" data-menu="' + key + '" aria-expanded="' + (menu === key) + '">' + icon(ico) + label + icon('down', 13)
+  + '</button>' + (menu === key ? '<div class="dropdown">' + children + '</div>':'') + '</div>':'<a href="#' + key
+  + '" class="navlink ' + (on ? 'active':'') + '" ' + (on ? 'aria-current="page"':'') + '>' + icon(ico) + label + '</a>';
+  $('#header').innerHTML = '<div class="headwrap"><a class="brand" href="#today" aria-label="Folio home"><img src="./assets/mark.svg" width="34" height="34" alt="">Folio</a><nav aria-label="Main">'
+  + nav('today', 'Today', 'today', route === 'today') + nav('focus','Focus','clock',route==='focus') + nav('road', 'Roadmaps', 'tree', inRoad, secLink('backend')
+  + secLink('ai')) + nav('practice', 'Practice', 'layers', inPractice, secLink('dsa') + secLink('questions')) + nav('revision', 'Revision',
+  'repeat', route === 'revision') + '</nav><div class="headright"><button class="round" data-act="theme" aria-label="Switch to '
+  + (document.documentElement.dataset.theme === 'dark' ? 'light':'dark') + ' mode">' + icon(document.documentElement.dataset.theme === 'dark' ? 'sun':'moon',
+  19) + '</button><span class="vline"></span><button class="avatar" data-act="settings" title="Journal settings" aria-label="Journal settings">B</button></div></div>'
+  + (storageBlocked ? '<div class="storage-warning">Saving is paused. Export your journal in Settings to keep this session.</div>':'');
+  $('#footer').innerHTML = '<div class="foot"><span>' + icon('book', 16) + ' Folio <i> / </i> Study journal</span>'
+  + action('settings', 'Journal settings', 'text-btn', 'settings') + '</div>';
+}
+function top(k, title, desc, side = '') {
+  return '<div class="page-intro"><div><div class="eyebrow">' + k + '</div><h1>' + title + '</h1><p>' + e(desc) + '</p></div>'
+  + side + '</div>';
+}
+function focusCopy(item) {
+  if (item.id === '2.2')return ['SQL joins & aggregation', 'Practice join conditions, grouping, and HAVING from memory.'];
+  return [item.title, item.checklist?.[0] || item.firstSkill || 'Work through the topic, then test your recall.'];
+}
+function planRows(plan, date, interactive = true) {
+  return '<div class="planrows">' + plan.map(b => {
+    const it = data.index.get(b.id), s = sections[it.section], done = (state.checks[date] || []).includes(b.kind);
+    const labels = {study:'Focused study', practice:'Problem solving', recall:'Interview recall'};
+    const title = b.kind === 'study' ? focusCopy(it)[0]:b.kind === 'recall' ? 'Interview recall':it.title;
+    const detail = b.kind === 'study' ? s.name:b.kind === 'recall' ? it.group:s.short + ' · ' + it.group;
+    const color = b.kind === 'practice' ? s.color:( {study:'green', recall:'blue'}[b.kind]);
+    return '<div class="planrow ' + (done ? 'finished':'') + '">' + tile( {study:'book', practice:s.icon, recall:'cards'}[b.kind], color)
+    + '<button class="rowtext" data-act="' + (b.kind === 'recall' ? 'planned-mock':'item') + '" data-id="' + e(b.id)
+    + '"><strong>' + e(title) + '</strong><small>' + e(detail) + '</small></button><span class="duration">' + icon('clock', 14)
+    + b.minutes + ' min</span>' + (interactive ? '<button class="taskcheck ' + (done ? 'checked':'') + '" data-act="plan-check" data-kind="'
+    + b.kind + '" aria-label="' + (done ? 'Uncheck ':'Complete ') + e(labels[b.kind]) + '" aria-pressed="' + done + '">'
+    + (done ? icon('check', 14):'') + '</button>':'') + '</div>';
+  }).join('') + '</div>';
+}
+function totals(k) {
+  const a = data.sets[k];
+  return [a.filter(x => status(x.id) === 'Done').length, a.length]
+}
+function progressBox() {
+  return '<section class="panel progressbox"><div class="panel-head"><h2>Your progress</h2>' + icon('chart', 20) + '</div>'
+  + Object.entries(sections).map(([k, s]) => {
+    const [n, t] = totals(k), p = Math.round(100*n/t);
+    return '<a class="prog" href="#' + k + '"><span class="prog-info"><span class="ink-' + s.color + '">' + icon(s.icon, 17)
+    + '</span>' + s.name + '<small>' + p + '%</small></span><span class="track"><span class="fill ' + s.color + '" style="width:'
+    + p + '%"></span></span></a>'
+  }).join('') + '</section>';
+}
+function queueRow(it) {
+  const s = sections[it.section], r = rec(it.id);
+  return '<button class="qrow" data-act="item" data-id="' + e(it.id) + '">' + tile(s.icon, s.color, 17) + '<span><strong>'
+  + e(it.title) + '</strong><small>' + e(s.short + ' · ' + it.group) + '</small></span><span class="qdate">' + (r.due < day() ? 'Overdue':'Due today')
+  + '</span>' + icon('right', 14) + '</button>';
+}
+function heatmap() {
+  return rhythm(clock.history, state.activity, state.settings.minutes, heatMetric, heatDate);
+}
+function studyStreak() {
+  const first = clock.history[0]?.spans[0][0];
+  if (!first) return streak(state);
+  const logged = dailyFocus(clock.history,new Date(first),new Date());
+  return streak({activity:{...state.activity,...logged}});
+}
+function home() {
+  const t = day(), p = todayPlan(data, state, t), it = data.index.get(p[0].id), [title, desc] = focusCopy(it), due = dueItems(data, state),
+  count = studyStreak(), done = (state.checks[t] || []).length;
+  const hero = '<section class="focus-card"><img class="landscape" src="./assets/woodland.webp" srcset="./assets/woodland-mobile.webp 432w, ./assets/woodland.webp 984w" sizes="(max-width:720px) 46vw, (max-width:1200px) 50vw, 620px" alt="" width="1400" height="933" fetchpriority="high"><div class="focus-content"><div class="eyebrow focus-label">'
+  + icon('target', 15) + ' Current focus</div><h2>' + e(title) + '</h2><p>' + e(desc) + '</p><div class="focus-actions">'
+  + action('item', 'Continue studying', 'btn primary', 'book', 'data-id="' + e(it.id) + '"') + '<span class="focus-meta">'
+  + icon('tree', 15) + ' Backend · ' + e(it.id) + '</span></div></div></section>';
+  return top(icon('today', 15) + ' ' + e(nice(t, {weekday:'long', month:'long', day:'numeric', year:'numeric'})), 'Today’s <em>desk.</em>',
+  'Your personal study plan for backend engineering and interview prep.', '<span class="streak">' + icon('flame', 18)
+  + count + '-day streak</span>') + hero +
+  '<div class="home-grid"><div class="col"><section class="panel"><div class="panel-head"><h2>Today’s plan</h2><a class="quiet" href="#week">'
+  + icon('today', 15) + ' Weekly plan</a></div><div class="plan-summary"><span>' + icon('clock', 15) + state.settings.minutes
+  + ' minutes</span><i></i><span>' + done + ' of ' + p.length + ' complete</span></div>' + planRows(p, t) + '</section>' + timerPanel(clock,selectedMode) + '<section class="panel"><div class="panel-head"><h2>Revision queue <b class="count">'
+  + due.length + '</b></h2><a class="quiet" href="#revision">View all</a></div>' + (due.length ? due.slice(0, 3).map(queueRow).join(''):'<p class="empty">You’re caught up. Your next scheduled reviews will appear here.</p>')
+  + '</section></div><div class="col">' + progressBox() + heatmap() + '</div></div>';
+}
+function filterBar(k) {
+  const groups = [...new Set(data.sets[k].map(x => x.group))];
+  return '<div class="filters"><label class="search">' + icon('search', 17) + '<input id="search" autocomplete="off" type="search" placeholder="Search '
+  + (k === 'dsa' ? 'problems':k === 'questions' ? 'questions':'topics') + '…" aria-label="Search items" value="' + e(filters.query)
+  + '"></label><select id="group" aria-label="Filter by group">' + opts(groups, filters.group, 'All ' + (k === 'dsa' ? 'patterns':k === 'questions' ? 'domains':'branches'))
+  + '</select><select id="status" aria-label="Filter by status">' + opts(statuses, filters.status, 'All statuses')
+  + '</select>' + (['questions', 'dsa'].includes(k) ? '<select id="difficulty" aria-label="Filter by difficulty">'
+  + opts(['Easy', 'Medium', 'Hard'], filters.difficulty, 'All levels') + '</select>':'') + '<button class="round filter-save '
+  + (filters.saved ? 'selected':'') + '" data-act="saved" aria-pressed="' + filters.saved + '" title="Show bookmarks" aria-label="Show bookmarks">'
+  + icon('bookmark', 17) + '</button></div>';
+}
+const titleCache = new WeakMap();
+function nestedTitles(item) {
+  if (!titleCache.has(item)) titleCache.set(item, searchTitles(item.children));
+  return titleCache.get(item);
+}
+const match = item => (!filters.query || [item.title, item.id, item.group, ...(item.tags || []), ...(item.children ? nestedTitles(item) : [])].join(' ').toLowerCase().includes(filters.query.trim().toLowerCase()))
+&& (!filters.group || item.group === filters.group) && (!filters.status || status(item.id) === filters.status) && (!filters.difficulty
+|| item.difficulty === filters.difficulty) && (!filters.saved || rec(item.id).bookmark);
+function skillSummary(item) {
+  if (!item.children) return '';
+  const skills = item.children.flatMap(leaves);
+  const matched = filters.query.trim() && nestedTitles(item).find(t => t.toLowerCase().includes(filters.query.trim().toLowerCase()));
+  const checked = new Set(rec(item.id).skills || []);
+  return '<small class="tree-summary">' + (matched ? e(matched)+' · ' : '') +
+    skills.filter(n=>checked.has(n.id)).length + ' / ' + skills.length + ' skills</small>';
+}
+function catalogueRows() {
+  const k = route, road = k === 'backend' || k === 'ai', items = data.sets[k].filter(match), groups = Map.groupBy ? Map.groupBy(items,
+  x => x.group):items.reduce((m, x) => m.set(x.group, [...(m.get(x.group) || []), x]), new Map());
+  if (!items.length)return '<p class="empty">No matches. Try another filter.</p>';
+  return '<div class="results-count">' + items.length + ' ' + (road ? 'topics':k === 'dsa' ? 'problems':'questions')
+  + '</div><div class="' + (road ? 'roadtree':'collection') + '">' + [...groups].map(([group, list]) => {
+    const open = openGroups.has(group) || filters.query || filters.group || filters.status || filters.saved || filters.difficulty;
+    const rows = list.map(it => {
+      const r = rec(it.id);
+      return '<button class="itemrow" data-act="item" data-id="' + e(it.id) + '"><span class="item-main">' + (k === 'backend' ? '<small class="topic-id">'
+      + e(it.id) + '</small>':'') + e(it.title) + skillSummary(it) + (r.bookmark ? ' ' + icon('bookmark', 13):'') + '</span><span class="rowbadges">'
+      + (!road ? tag(it.difficulty):'') + tag(status(it.id)) + (r.revisit ? icon('flag', 14):'') + (k === 'dsa' && r.solved ? '<small>'
+      + e(nice(r.solved)) + '</small>':'') + icon('right', 14) + '</span></button>'
+    }).join('');
+    return '<details class="branch" data-group="' + e(group) + '" ' + (open ? 'open':'') + '><summary>' + (road ? '<span class="node">'
+    + icon(k === 'backend' ? 'tree':'spark', 17) + '</span>':'') + '<strong>' + e(group) + '</strong><small>' + list.filter(it => status(it.id) === 'Done').length
+    + ' / ' + list.length + '</small>' + icon('down', 17) + '</summary><div class="branchitems">' + rows + '</div></details>';
+  }).join('') + '</div>';
+}
+function catalogue() {
+  const k = route, s = sections[k], [n, t] = totals(k), titles = {
+    backend:'Backend <em>roadmap.</em>', ai:'AI <em>fundamentals.</em>', dsa:'DSA <em>tracker.</em>', questions:'Interview <em>bank.</em>'
+  };
+  const descriptions = {
+    backend:'Your Java-first path from foundations to a production-ready service.', ai:'From ML foundations to serving and evaluating a retrieval-augmented application.',
+    dsa:'Practice by pattern. Record your approach and return to the problems that need another pass.', questions:'Practice an answer aloud, then compare your reasoning and rate your recall.'
+  };
+  return top(icon(s.icon, 15) + ' ' + (k === 'ai' || k === 'backend' ? 'Roadmaps':'Practice'), titles[k], descriptions[k], k === 'questions' ? action('random',
+  'Mock interview', 'btn primary', 'shuffle'):k === 'ai' ? action('ai-mock', 'AI flashcards', 'btn secondary', 'cards'):'')
+  +
+  '<div class="collection-info"><span>' + icon('chart', 16) + n + ' of ' + t + ' complete</span>' + (k === 'backend' ? action('changes',
+  'Roadmap changelog', 'text-btn', 'book'):'') + '</div>' + filterBar(k) + '<div id="results">' + catalogueRows()
+  + '</div>';
+}
+function revision() {
+  const due = dueItems(data, state), later = data.items.filter(i => rec(i.id).due > day()).sort((a, b) => rec(a.id).due.localeCompare(rec(b.id).due)),
+  book = data.items.filter(i => rec(i.id).bookmark), flags = data.items.filter(i => rec(i.id).revisit || status(i.id) === 'Needs revision');
+  const bucket = (title, list) => '<details class="branch"><summary><strong>' + title + '</strong><small>' + list.length
+  + '</small>' + icon('down', 16) + '</summary><div class="branchitems">' + (list.length ? list.map(i => '<button class="itemrow" data-act="item" data-id="'
+  + e(i.id) + '"><span>' + e(i.title) + '</span><small>' + e(rec(i.id).due ? nice(rec(i.id).due):sections[i.section].short)
+  + '</small></button>').join(''):'<p class="empty">No items here yet.</p>') + '</div></details>';
+  return top(icon('repeat', 15) + ' Review', 'Revision <em>queue.</em>', 'Rate your recall to schedule the next review. Overdue items come first.',
+  due.length ? action('review-due', 'Start review', 'btn primary', 'cards'):'') + '<div class="home-grid"><div class="col"><section class="panel"><div class="panel-head"><h2>Due today</h2><span class="count">'
+  + due.length + '</span></div>' + (due.length ? due.map(queueRow).join(''):'<p class="empty">You’re caught up. Open a topic or question to schedule another review.</p>')
+  + '</section>' + bucket('Upcoming reviews', later) + bucket('Flagged for revision', flags) + bucket('Bookmarks', book)
+  + '</div><div class="col">' + heatmap() + progressBox() + '</div></div>';
+}
+function week() {
+  const t = day(), n = gap(t, state.settings.target), days = n > 0 ? Math.min(7, n):7;
+  return top(icon('today', 15) + ' Planner', 'Weekly <em>plan.</em>', 'Study time is split between a focused topic, independent practice, and cumulative recall.',
+  action('settings', 'Edit schedule', 'btn secondary', 'settings')) +
+  '<div class="collection-info"><span>' + icon('clock', 16) + state.settings.minutes + ' minutes per day</span><span>'
+  + icon('target', 16) + 'Practice target · ' + nice(state.settings.target, {month:'long', day:'numeric', year:'numeric'})
+  + '</span></div>' +
+  Array.from( {length:days}, (_, i) => {
+    const d = ahead(t, i), p = i === 0 ? todayPlan(data, state):makePlan(data, state, d, t);
+    return '<section class="week-day panel"><div class="panel-head"><h2>' + e(nice(d, {weekday:'long'})) + '</h2><span class="muted">'
+    + nice(d) + '</span></div>' + planRows(p, d, i === 0) + '</section>'
+  }).join('');
+}
+function paint() {
+  header();
+  const prev = route;
+  showTimerShortcut();
+  if (sections[route] && !data.ready.has(route)) { main.innerHTML = '<p class="loading">Opening '+e(sections[route].name)+'…</p>'; return; }
+  if (route==='focus') drawStudio();
+  else main.innerHTML = route === 'today' ? home():route === 'revision' ? revision():route === 'week' ? week():catalogue();
+  document.title = (sections[prev]?.name || ( {today:'Today', focus:'Focus', revision:'Revision', week:'Weekly plan'}[prev])) + ' · Folio';
+}
+function navigate() {
+  requestId++;
+  route = visibleRoute();
+  menu = '';
+  mock = null;
+  current = '';
+  if (sheet.open)sheet.close();
+  filters = {query:'', group:'', status:'', difficulty:'', saved:false};
+  openGroups = new Set(data.sets[route] ? [data.sets[route][0].group]:[]);
+  paint();
+  window.scrollTo(0, 0);
+  const requested = route;
+  if (sections[requested] && !data.ready.has(requested)) {
+    data.ensure(requested).then(() => { if (route === requested) paint(); }).catch(err => {
+      if (route === requested) main.innerHTML = '<p>'+e(err.message)+'</p>'+action('retry-page','Retry','btn primary');
+    });
+  }
+}
+function show(html) {
+  const previous = sheet.open ? document.activeElement:null;
+  const previousAction = previous?.dataset?.act;
+  const previousId = previous?.id;
+  body.innerHTML = '<div class="sheetbar"><span class="sheet-brand">' + icon('book', 16) + ' Folio</span><button class="round" data-act="close" aria-label="Close dialog">'
+  + icon('close', 19) + '</button></div>' + html;
+  sheet.setAttribute('aria-labelledby', 'dialog-title');
+  if (!sheet.open) {
+    sheet.showModal();
+    sheet.scrollTop = 0
+  }else if (previousId && document.getElementById(previousId)) {
+    document.getElementById(previousId).focus( {preventScroll:true})
+  }else if (previousAction) {
+    const candidates = [...body.querySelectorAll('[data-act]')];
+    const corresponding = candidates.find(b => b.dataset.act === previousAction && b.dataset.value === previous.dataset.value);
+    (corresponding || body.querySelector('.rating-buttons button,[data-act=next-card],[data-act=reveal]') || body.querySelector('button')).focus( {preventScroll:true})
+  }
+}
+function resourceLinks(it) {
+  return '<div class="resources">' + (it.resources || []).map(r => '<a href="' + e(r.url) + '" rel="noopener noreferrer" target="_blank">'
+  + icon('book', 15) + e(r.title) + icon('external', 13) + '</a>').join('') + '</div>';
+}
+function ratings(id) {
+  const r = rec(id);
+  return '<div class="rating-buttons">' + ['Hard', 'Medium', 'Easy'].map(v => action('rate', v + ' · ' + nextReview(r, v).interval
+  + 'd', 'rate ' + ( {Hard:'clay', Medium:'gold', Easy:'green'}[v]), '', 'data-value="' + v + '" data-id="' + e(id)
+  + '"')).join('') + '</div>';
+}
+function itemDetail(id, keep = false) {
+  const it = data.index.get(id);
+  if (!it)return;
+  current = id;
+  mock = null;
+  const r = rec(id), s = sections[it.section];
+  if (!keep)previewNotes = false;
+  const mark = action('bookmark', r.bookmark ? 'Bookmarked':'Bookmark', 'btn small ' + (r.bookmark ? 'selected':'secondary'), 'bookmark',
+  'aria-pressed="' + !!r.bookmark + '"');
+  const title = '<div class="eyebrow">' + icon(s.icon, 15) + e(s.name) + (it.section === 'backend' ? ' · ' + e(id):'')
+  + '</div><h2 id="dialog-title">' + e(it.title) + '</h2><div class="chips">' + tag(it.difficulty) + '<span class="subtle">'
+  + e(it.group) + '</span></div>';
+  const skills = it.children ? '<section class="detail-section"><h3>Skill tree</h3><div class="skill-tree">'+curriculumNodes(it.children, new Set(r.skills || []), filters.query)+'</div></section>' : '';
+  const checklist = it.checklist ? '<section class="detail-section"><h3>Topic exit check</h3><div class="checklist">'
+  + it.checklist.map((v, i) => '<label><input type="checkbox" data-tick="' + i + '" ' + ((r.ticks || []).includes(i) ? 'checked':'')
+  + '><span>' + e(v) + '</span></label>').join('') + '</div><h3>Resources</h3>' + resourceLinks(it) + '</section>':'';
+  const problem = it.url ? '<section class="detail-section"><a class="btn primary" href="' + e(it.url) + '" target="_blank" rel="noopener noreferrer">'
+  + icon('code', 17) + 'Open problem ' + icon('external', 14) + '</a><label class="solved-label">Solved date<input type="date" id="solved" value="'
+  + e(r.solved || '') + '" max="' + day() + '"></label></section>':'';
+  const answer = it.answer ? '<section class="detail-section"><h3>Short answer</h3><p class="answer">' + e(it.answer)
+  + '</p><details class="deeper"><summary>Go deeper ' + icon('down', 15) + '</summary><p>' + e(it.deeper) + '</p></details><div class="tags">'
+  + it.tags.map(v => '<span>' + e(v) + '</span>').join('') + '</div></section>':'';
+  const notes = '<section class="detail-section"><div class="panel-head"><h3>My notes</h3>' + action('notes-mode', previewNotes ? 'Edit notes':'Preview',
+  'quiet') + '</div>' + (previewNotes ? '<div class="markdown">' + (markdown(r.notes) || '<p class="muted">No notes yet.</p>')
+  + '</div>':'<textarea id="notes" aria-label="My notes in Markdown" placeholder="Write an explanation, a query, or a reminder…">'
+  + e(r.notes || '') + '</textarea><small class="muted">Markdown supported · Saved as you type</small>') + '</section>';
+  const live=clock.forWork();
+  const context=live?.status==='running' && isStudy(live.mode) ? '<p class="session-context">'+icon('clock',15)+'Recording work in '+e(labels[live.mode])+'</p>' : '';
+  show(title + context + '<div class="detail-controls"><label>Progress <select id="item-status">' + opts(statuses, status(id))
+  + '</select></label>' + mark + '</div>' + skills + checklist + problem + answer + '<section class="detail-section"><div class="panel-head"><h3>Recall rating</h3><small>'
+  + (r.due ? 'Next · ' + nice(r.due):'Schedule a review') + '</small></div>' + ratings(id) + '<label class="flagline"><input id="revisit" type="checkbox" '
+  + (r.revisit ? 'checked':'') + '>Flag for revision</label></section>' + notes);
+}
+function startMock(items) {
+  const unique = [...new Set(items.map(i => i?.id).filter(Boolean))];
+  if (!unique.length) {
+    message('No questions match your filters.');
+    return
+  }
+  current = '';
+  mock = {ids:unique, index:0, revealed:false, rated:false};
+  drawMock();
+}
+function shuffled(a) {
+  const list = [...a];
+  for (let i = list.length-1;i > 0;i--) {
+    const j = Math.floor(Math.random()*(i + 1));
+    [list[i], list[j]] = [list[j], list[i]]
+  }
+  return list
+}
+function drawMock() {
+  const m = mock;
+  if (m.index >= m.ids.length) {
+    show('<div class="eyebrow">' + icon('check', 15) + ' Session complete</div><h2 id="dialog-title">Recall complete.</h2><p>You reviewed '
+    + m.ids.length + ' ' + (m.ids.length === 1 ? 'item':'items') + '. Your next reviews are scheduled.</p>' + action('close', 'Back to journal',
+    'btn primary'));
+    return
+  }
+  const it = data.index.get(m.ids[m.index]), r = rec(it.id);
+  const answer = it.answer ? '<h3>Short answer</h3><p class="answer">' + e(it.answer) + '</p><details class="deeper"><summary>Go deeper '
+  + icon('down', 15) + '</summary><p>' + e(it.deeper) + '</p></details>':it.checklist ? '<h3>What to recall</h3><ul class="recall-list">'
+  + it.checklist.map(v => '<li>' + e(v) + '</li>').join('') + '</ul>':'<h3>Check your approach</h3><p>Explain your algorithm, its complexity, and an edge case. Compare it with your saved notes.</p><div class="markdown">'
+  + (markdown(r.notes) || '<p>No saved notes yet.</p>') + '</div><a class="quiet" rel="noopener noreferrer" target="_blank" href="'
+  + e(it.url) + '">Open problem ' + icon('external', 14) + '</a>';
+  show('<div class="eyebrow">' + icon('cards', 15) + ' Recall practice · ' + (m.index + 1) + ' / ' + m.ids.length
+  + '</div><h2 id="dialog-title">' + e(it.title) + '</h2><div class="chips">' + tag(it.difficulty) + '<span class="subtle">'
+  + e(it.group) + '</span></div>' + (m.revealed ? '<div class="detail-section">' + answer + '</div><div class="detail-section">'
+  + (m.rated ? '<p class="muted">Next review · ' + nice(r.due) + '</p>' + action('next-card', m.index + 1 === m.ids.length ? 'Finish session':'Next item',
+  'btn primary'): '<h3>How was your recall?</h3>' + ratings(it.id)) + '</div>':'<p class="mock-prompt">Answer aloud before checking your recall.</p>'
+  + action('reveal', it.section === 'questions' ? 'Reveal answer':'Reveal checklist', 'btn primary', 'cards')));
+}
+function settings() {
+  current = '';
+  mock = null;
+  show('<div class="eyebrow">' + icon('settings', 15) + ' Preferences</div><h2 id="dialog-title">Journal settings.</h2><form id="settings-form"><div class="form-grid"><label>Daily study minutes<input type="number" min="15" max="720" required id="minutes" value="'
+  + state.settings.minutes + '"></label><label>Practice target<input type="date" required id="target-date" value="'
+  + state.settings.target + '"></label></div><p class="hint">December 19 began as a practice deadline. Change it to match your interview timeline.</p>'
+  + action('apply-settings', 'Save schedule', 'btn primary') + '</form><div class="detail-section"><h3>Progress backup</h3><p>Progress belongs to this browser and address. Export a copy to move devices or recover your journal.</p><div class="button-line">'
+  + action('export', 'Export JSON', 'btn secondary', 'folder') + '<label class="btn secondary import">Import JSON<input type="file" id="import" accept="application/json,.json"></label></div><div id="import-prompt"></div></div><p class="hint" id="offline-status">Checking offline availability…</p><div class="detail-section"><h3>Study plan sources</h3><p>Your Java-first roadmap and seven-part SQL syllabus set the study order. Your recent practice supplied the starting SQL topic and three revision items.</p>'
+  + action('changes', 'Read roadmap changelog', 'quiet') + '</div>');
+  const setOffline = text => {
+    const label = $('#offline-status');
+    if (label)label.textContent = text
+  };
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistration().then(reg => {
+      if (reg?.active)setOffline('Available offline on this device.');
+      else {
+        setOffline('Open once online to prepare offline access.');
+        navigator.serviceWorker.ready.then(() => setOffline('Available offline on this device.'))
+      }
+    }).catch (() => setOffline('Offline storage unavailable in this browser.'));
+  }else setOffline('Offline storage unavailable in this browser.');
+}
+function changes() {
+  current = '';
+  mock = null;
+  show('<div class="eyebrow">' + icon('tree', 15) + ' Curriculum</div><h2 id="dialog-title">Roadmap changelog.</h2><ul class="change-list"><li><strong>Expanded the entire curriculum.</strong> The 81 backend and 24 AI topics now contain searchable skill trees. Each leaf can be checked independently. Topic exit checks and existing progress use their original records.</li><li><strong>Kept the original map.</strong> All 79 numbered topics retain their IDs. Frontend, data engineering, legacy Java and deeper infrastructure remain available for later study.</li><li><strong>Moved SQL to the front.</strong> Outer joins, NULL, self-joins and HAVING lead into Java collections and OOP, followed by Spring Boot and a project you can defend.</li><li><strong>Added two trackable milestones.</strong> Operating systems (0.6) covers a gap in the foundations. The finance API (10.4) turns the existing capstone into an independent build with tests.</li><li><strong>Added coding, interview and AI collections.</strong> The companion roadmaps were referenced but never supplied. These collections were curated separately for software, backend and AI-adjacent interviews.</li><li><strong>Made the sprint adjustable.</strong> The default is 90 minutes a day, with 30 minutes for cumulative recall. December 19, 2026 is a planning target.</li></ul>');
+}
+function setStatus(id, value) {
+  const r = record(id), old=status(id);
+  r.status = value;
+  if (value === 'Learning' || value === 'Not started') {
+    r.revisit = false
+  }
+  if (value === 'Not started') {
+    delete r.due;
+    delete r.interval;
+    delete r.rating;
+    delete r.lastRated;
+    delete r.solved;
+    r.review = false
+  }
+  if (value === 'Needs revision') {
+    r.revisit = true;
+    r.review = true;
+    r.due = day()
+  }
+  if (value === 'Done') {
+    r.revisit = false;
+    if (data.index.get(id).section === 'dsa')r.solved ??= day();
+    if (!r.due || r.due <= day())Object.assign(r, nextReview(r, 'Medium'));
+  }
+  noteStatus(id,old,value);
+  log();
+  save();
+  paint();
+  itemDetail(id, true);
+}
+function rate(id, value) {
+  const r = record(id), old=status(id);
+  Object.assign(r, nextReview(r, value));
+  if (data.index.get(id).section === 'questions') {
+    r.status = value === 'Easy' ? 'Done':value === 'Hard' ? 'Needs revision':'Learning'
+  }
+  if (value === 'Hard') {
+    r.revisit = true
+  }else {
+    r.revisit = false;
+    if (r.status === 'Needs revision')r.status = 'Learning'
+  }
+  noteStatus(id,old,status(id));
+  const s=clock.forWork();
+  const credited=s && entriesFor(state,s).some(entry=>entry.key==='item:'+id);
+  noteWork(id,'review:'+id,'review',data.index.get(id).title,!credited);
+  log();
+  save();
+  paint();
+  if (mock) {
+    mock.rated = true;
+    drawMock()
+  }else itemDetail(id, true);
+  message('Next review · ' + nice(r.due));
+}
+function exportData() {
+  const a = document.createElement('a'), url = URL.createObjectURL(new Blob([JSON.stringify({...state, focusSessions:clock.snapshot()}, null, 2)], {type:'application/json'}));
+  a.href = url;
+  a.download = 'folio-progress-' + day() + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function applySettings() {
+  const form = $('#settings-form');
+  if (!form.reportValidity())return;
+  const target = $('#target-date').value, minutes = Number($('#minutes').value);
+  if (!validDate(target) || !Number.isInteger(minutes) || minutes < 15 || minutes > 720)return;
+  if (state.settings.minutes !== minutes || state.settings.target !== target) {
+    const t = day(), old = todayPlan(data, state, t);
+    state.settings = {...state.settings, target, minutes};
+    delete state.plans[t];
+    const updated = todayPlan(data, state, t);
+    state.checks[t] = (state.checks[t] || []).filter(k => old.some(b => b.kind === k && updated.some(n => n.kind === k
+    && n.id === b.id)));
+    save();
+    paint()
+  }
+  sheet.close();
+  message('Schedule saved');
+}
+async function routeAction(el) {
+  const a = el.dataset.act, id = el.dataset.id;
+  const ticket = ++requestId;
+  const needed = a === 'item' ? [data.index.get(id)?.section] :
+    a === 'planned-mock' || a === 'ai-mock' ? ['questions'] :
+    a === 'review-due' ? [...new Set(dueItems(data,state).map(i=>i.section))] : [];
+  if (needed.some(k => !data.ready.has(k))) {
+    try { await Promise.all(needed.map(data.ensure)); } catch (err) { message(err.message); return; }
+    if (ticket !== requestId) return;
+  }
+  if (a === 'retry-page') { navigate(); return; }
+  if (a === 'menu') {
+    menu = menu === el.dataset.menu ? '':el.dataset.menu;
+    header();
+    $('#header [data-menu="' + el.dataset.menu + '"]')?.focus();
+    return
+  }
+  if (menu) {
+    menu = '';
+    header()
+  }
+  switch (a) {
+    case 'theme': {
+      const v = document.documentElement.dataset.theme === 'dark' ? 'light':'dark';
+      document.documentElement.dataset.theme = v;
+      state.settings.theme = v;
+      save();
+      try {
+        localStorage.setItem('folio-theme', v)
+      }catch {
+      }
+      header();
+      $('#header [data-act="theme"]')?.focus();
+      break
+    }
+    case 'timer-settings':show(settingsForm(prefs()));break;
+    case 'settings':settings();
+    break;
+    case 'changes':changes();
+    break;
+    case 'item':itemDetail(id);
+    break;
+    case 'close':sheet.close();
+    break;
+    case 'apply-settings':applySettings();
+    break;
+    case 'export':exportData();
+    break;
+    case 'import-confirm':if (editingBackup) {
+      const {focusSessions, ...journal} = editingBackup;
+      const applyJournal = () => {
+        if (!focusSessions && !journal.focusWork && state.focusWork) journal.focusWork=state.focusWork;
+        const raw=JSON.stringify(journal);
+        localStorage.setItem(KEY, raw);
+        persistedJournal=raw;
+        state = journal;
+        storageBlocked = false;
+        if (state.settings.theme) {
+          document.documentElement.dataset.theme = state.settings.theme;
+          try { localStorage.setItem('folio-theme', state.settings.theme); } catch {}
+        }
+        previousTimer=null;selectedMode=suggestedMode(focusSessions||clock.history,prefs());
+        editingBackup = null; sheet.close(); navigate(); message('Progress imported');
+      };
+      if (focusSessions) void clock.control('import',focusSessions,applyJournal);
+      else try { applyJournal(); } catch { message('Import could not be saved.'); }
+
+    }
+    break;
+    case 'saved':filters.saved = !filters.saved;
+    paint();
+    $('.filter-save')?.focus();
+    break;
+    case 'bookmark':record(current).bookmark = !rec(current).bookmark;
+    save();
+    paint();
+    itemDetail(current, true);
+    break;
+    case 'notes-mode':previewNotes = !previewNotes;
+    itemDetail(current, true);
+    break;
+    case 'rate':rate(id, el.dataset.value);
+    break;
+    case 'plan-check': {
+      const k = el.dataset.kind, t = day(), v = state.checks[t] ??= [];
+      if (v.includes(k)) {
+        state.checks[t] = v.filter(x => x !== k)
+      }else {
+        v.push(k);
+        log()
+      }
+      const block=todayPlan(data,state,t).find(b=>b.kind===k);
+      if (block) noteWork(block.id,'block:'+t+':'+k,'block',data.index.get(block.id).title,state.checks[t].includes(k));
+      save();
+      paint();
+      main.querySelector('[data-kind="' + k + '"]')?.focus();
+      break
+    }
+    case 'random':startMock(shuffled(data.sets.questions.filter(match)));
+    break;
+    case 'ai-mock':startMock(shuffled(data.sets.questions.filter(x => x.group === 'AI & ML')));
+    break;
+    case 'review-due':startMock(dueItems(data, state));
+    break;
+    case 'planned-mock': {
+      const it = data.index.get(id), due = dueItems(data, state).filter(x => x.section === 'questions' && x.id !== id), used = new Set([id,
+      ...due.map(x => x.id)]);
+      const minutes = todayPlan(data, state).find(b => b.kind === 'recall').minutes;
+      startMock([it, ...due, ...shuffled(data.sets.questions.filter(x => !used.has(x.id)))].slice(0, Math.max(1, Math.floor(minutes/5))));
+      break
+    }
+    case 'reveal':mock.revealed = true;
+    drawMock();
+    break;
+    case 'next-card':mock.index++;
+    mock.rated = false;
+    mock.revealed = false;
+    drawMock();
+    break;
+  }
+}
+document.addEventListener('click', evt => {
+  const ctl = evt.target.closest('[data-timer],[data-metric],[data-calendar]');
+  if (ctl?.dataset.timer) {
+    if (['start','resume'].includes(ctl.dataset.timer)) openAudio();
+    void clock.control(ctl.dataset.timer,selectedMode,null,prefs()); return;
+  }
+  const chartDay=evt.target.closest('[data-focus-day]')?.dataset.focusDay;
+  if (chartDay) {
+    selectedFocusDay=chartDay;
+    $('#focus-analytics').outerHTML=analytics(clock,state,selectedFocusDay);
+    main.querySelector('[data-focus-day="'+chartDay+'"]').focus({preventScroll:true});
+    return;
+  }
+  const mode=evt.target.closest('[data-mode]')?.dataset.mode;
+  if (mode && !active(clock.history)) {selectedMode=mode;drawStudio();main.querySelector('[data-mode="'+mode+'"]').focus({preventScroll:true});return;}
+  if (evt.target.closest('[data-history-more]')) {historyCount+=10;drawStudio();return;}
+  if (ctl?.dataset.metric) { heatMetric = ctl.dataset.metric; refreshRhythm(); $('#rhythm [data-metric="'+heatMetric+'"]').focus(); return; }
+  if (ctl?.dataset.calendar) { heatDate = ctl.dataset.calendar; refreshRhythm(); return; }
+  if (evt.target.closest('.skip')) {
+    evt.preventDefault();
+    main.focus();
+    return
+  }
+  const el = evt.target.closest('[data-act]');
+  if (el) {
+    routeAction(el);
+    return
+  }
+  if (evt.target === sheet) {
+    const b = sheet.getBoundingClientRect();
+    if (evt.clientX < b.left || evt.clientX > b.right || evt.clientY < b.top || evt.clientY > b.bottom)sheet.close()
+  }
+  if (menu && !evt.target.closest('.navwrap')) {
+    menu = '';
+    header()
+  }
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape' && menu) {
+    const last = menu;
+    menu = '';
+    header();
+    $('[data-menu="' + last + '"]')?.focus()
+  }
+});
+main.addEventListener('toggle', ev => {
+  const g = ev.target.dataset?.group;
+  if (g) {
+    if (ev.target.open)openGroups.add(g);
+    else openGroups.delete(g)
+  }
+}, true);
+document.addEventListener('input', ev => {
+  if (ev.target.id === 'search') {
+    filters.query = ev.target.value;
+    $('#results').innerHTML = catalogueRows()
+  }
+  if (ev.target.id === 'notes' && current) {
+    record(current).notes = ev.target.value;
+    save()
+  }
+});
+document.addEventListener('submit', ev => {
+  if (ev.target.id === 'focus-form') {
+    ev.preventDefault();
+    const form=ev.target;
+    if (!form.reportValidity()) return;
+    const values=Object.fromEntries(['pomodoro','break','longBreak','rounds'].map(k=>[k,Number(form.elements[k].value)]));
+    values.sound=form.elements.sound.checked;
+    state.settings.focus=validatePrefs(values);save();openAudio();sheet.close();paint();message('Timer settings saved');return;
+  }
+  if (ev.target.id === 'settings-form') {
+    ev.preventDefault();
+    applySettings()
+  }
+});
+document.addEventListener('change', async ev => {
+  const el = ev.target, id = el.id;
+  if (['group', 'status', 'difficulty'].includes(id)) {
+    filters[id] = el.value;
+    $('#results').innerHTML = catalogueRows();
+    return
+  }
+  if (id==='history-filter') {historyFilter=el.value;historyCount=10;drawStudio();$('#history-filter').focus({preventScroll:true});return;}
+  if (el.dataset.skill && current) {
+    const r = record(current), skills = new Set(r.skills || []);
+    if (el.checked) { skills.add(el.dataset.skill); log(); if(status(current)==='Not started') r.status='Learning'; }
+    else skills.delete(el.dataset.skill);
+    r.skills = [...skills];
+    noteWork(current,'skill:'+el.dataset.skill,'skill',el.nextElementSibling.textContent,el.checked);
+    for(const branch of body.querySelectorAll('.skill-branch')) {
+      const boxes = [...branch.querySelectorAll('[data-skill]')];
+      branch.querySelector('[data-branch-count]').textContent = boxes.filter(b=>b.checked).length+' / '+boxes.length;
+    }
+    $('#item-status').value = status(current);
+    save(); paint(); return;
+  }
+  if (id === 'item-status') {
+    setStatus(current, el.value);
+    return
+  }
+  if (el.dataset.tick !== undefined && current) {
+    const r = record(current), n = Number(el.dataset.tick), old = r.ticks || [];
+    noteWork(current,'check:'+current+':'+n,'check',data.index.get(current).checklist[n],el.checked);
+    r.ticks = el.checked ? [...new Set([...old, n])]:old.filter(x => x !== n);
+    if (el.checked) {
+      log();
+      if (status(current) === 'Not started')r.status = 'Learning'
+    }
+    save();
+    paint();
+    const select = $('#item-status');
+    if (select)select.value = status(current);
+    return;
+  }
+  if (id === 'solved' && current) {
+    if (!el.value) {
+      delete record(current).solved;
+      if (status(current) === 'Done')setStatus(current, 'Learning');
+      else save()
+    }else if (validDate(el.value) && el.value <= day()) {
+      record(current).solved = el.value;
+      if (el.value!==day()) noteWork(current,'item:'+current,'dsa',null,false);
+      setStatus(current, 'Done')
+    }else {
+      message('Choose today or an earlier date.');
+      el.value = rec(current).solved || ''
+    }
+    return
+  }
+  if (id === 'revisit') {
+    const r = record(current);
+    if (el.checked) noteStatus(current,status(current),'Needs revision');
+    r.revisit = el.checked;
+    if (el.checked) {
+      r.review = true;
+      r.due = day();
+      r.status = 'Needs revision'
+    }else if (r.status === 'Needs revision') {
+      r.status = 'Learning';
+      if (!r.lastRated)delete r.due
+    }
+    save();
+    paint();
+    itemDetail(current, true);
+    return
+  }
+  if (id === 'import' && el.files[0]) {
+    try {
+      const f = el.files[0];
+      if (f.size > 12*1024*1024)throw Error('Choose a backup smaller than 12 MB.');
+      editingBackup = validate(JSON.parse(await f.text()));
+      if (editingBackup.focusSessions !== undefined) validateSessions(editingBackup.focusSessions);
+      $('#import-prompt').innerHTML = '<p>Replace this journal with the imported backup (' + Object.keys(editingBackup.records).length
+      + ' tracked items)?</p>' + action('import-confirm', 'Replace with backup', 'btn primary')
+    }catch (err) {
+      editingBackup = null;
+      $('#import-prompt').textContent = err instanceof SyntaxError ? 'Invalid JSON. Your journal is intact.':err.message
+    }
+    el.value = ''
+  }
+});
+sheet.addEventListener('close', () => {
+  current = '';
+  mock = null;
+  editingBackup = null
+});
+document.addEventListener('keydown', event => {
+  const direction = {ArrowLeft:-7,ArrowRight:7,ArrowUp:-1,ArrowDown:1}[event.key];
+  if (event.target.dataset.calendar && direction) {
+    event.preventDefault();
+    const next = ahead(event.target.dataset.calendar,direction);
+    if ($('#rhythm [data-calendar="'+next+'"]')) {heatDate=next;refreshRhythm();}
+  }
+});
+window.addEventListener('hashchange', () => {
+  if (data) {
+    navigate();
+    main.focus( {preventScroll:true})
+  }
+});
+window.addEventListener('storage', ev => {
+  if (ev.key === KEY && ev.newValue && data) {
+    try {
+      clock.heartbeat(true);
+      persistedJournal=localStorage.getItem(KEY);
+      state = validate(JSON.parse(persistedJournal));
+      paint();
+      if (current && sheet.open && document.activeElement?.id !== 'notes')itemDetail(current, true)
+    }catch {
+    }
+  }
+  if (ev.key === 'folio-theme' && ['dark', 'light'].includes(ev.newValue)) {
+    document.documentElement.dataset.theme = ev.newValue;
+    header()
+  }
+});
+function advanceDay() {
+  if (data && day() !== currentDay) {
+    if (selectedFocusDay===currentDay) selectedFocusDay=day();
+    currentDay = day();
+    todayPlan(data, state);
+    save();
+    paint()
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden)advanceDay()
+});
+setInterval(advanceDay, 60000);
+async function boot() {
+  try {
+    data = await getData();
+    state = initial();
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw)state = validate(JSON.parse(raw));
+      persistedJournal=raw;
+    }catch {
+      storageBlocked = true;
+      message('Saved progress could not be opened. Import a backup in Settings.')
+    }
+    selectedMode=suggestedMode(clock.history,prefs());
+    state.settings.theme ??= document.documentElement.dataset.theme;
+    todayPlan(data, state);
+    save();
+    navigate();
+    if ('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch (() => {
+    });
+  }catch (err) {
+    main.innerHTML = '<h1>Journal unavailable.</h1><p>Reconnect and reload to finish loading the study collection.</p><p>'
+    + e(err.message) + '</p>'
+  }
+}
+boot();

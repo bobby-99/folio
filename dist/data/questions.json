@@ -1,0 +1,1923 @@
+[
+  {
+    "id": "q-request-path",
+    "group": "Backend",
+    "title": "What happens between POST /expenses and the JSON response?",
+    "answer": "Spring MVC maps the request to a controller, converts the body to a Java object, and invokes the handler. The handler calls the application logic and returns a value that a message converter can serialize.",
+    "deeper": "For an expense, validate an input DTO, call a service that records the expense, then return a response DTO with the generated ID. A handler for a missing account can translate the domain error into a stable HTTP response.",
+    "difficulty": "Easy",
+    "tags": [
+      "Spring MVC",
+      "REST"
+    ]
+  },
+  {
+    "id": "q-dependency-injection",
+    "group": "Backend",
+    "title": "Why pass a repository into a service constructor?",
+    "answer": "The constructor makes a required dependency explicit. Spring can supply the production implementation, and a test can construct the service with a fake.",
+    "deeper": "An ExpenseService that accepts an ExpenseRepository can be tested with an in-memory fake. A missing dependency is visible at construction time, and the service can hold the reference in a final field.",
+    "difficulty": "Easy",
+    "tags": [
+      "Spring",
+      "testing"
+    ]
+  },
+  {
+    "id": "q-auto-config",
+    "group": "Backend",
+    "title": "How does Spring Boot decide what to configure?",
+    "answer": "Auto-configuration registers beans when conditions match the classpath, configuration, and beans already present. Starters supply compatible dependencies for common features.",
+    "deeper": "Adding JDBC support and a suitable driver gives Boot the ingredients for a DataSource when connection settings are available. Check the conditions report when a bean you expect is missing or a custom bean changes the result.",
+    "difficulty": "Easy",
+    "tags": [
+      "Spring Boot",
+      "configuration"
+    ]
+  },
+  {
+    "id": "q-http-retries",
+    "group": "Backend",
+    "title": "A client times out after sending PUT. What makes a retry sensible?",
+    "answer": "PUT is defined to be idempotent. Repeating the same request should leave the target resource in the same intended state, even if the client receives a different response.",
+    "deeper": "Replacing a profile with the same representation twice should leave one profile with those values. Logs may record both attempts. When concurrent edits matter, use a version or ETag precondition to guard against overwrites.",
+    "difficulty": "Medium",
+    "tags": [
+      "HTTP",
+      "idempotency"
+    ]
+  },
+  {
+    "id": "q-async-status",
+    "group": "Backend",
+    "title": "Which response fits a report that will take five minutes to generate?",
+    "answer": "Return 202 Accepted after durably accepting the work. Give the client a job identifier and a way to inspect its status.",
+    "deeper": "Expose a status resource with queued, running, succeeded, and failed states. If the request instead creates a finished expense immediately, 201 Created with its resource URI communicates that outcome.",
+    "difficulty": "Easy",
+    "tags": [
+      "HTTP",
+      "jobs"
+    ]
+  },
+  {
+    "id": "q-validation",
+    "group": "Backend",
+    "title": "Where should a service validate a new expense?",
+    "answer": "Validate request shape at the boundary, business rules in the service or domain model, and data integrity in the database.",
+    "deeper": "A DTO can require a positive amount. The service checks whether the account permits new expenses. A foreign key ensures the account exists even when another writer bypasses the HTTP endpoint.",
+    "difficulty": "Easy",
+    "tags": [
+      "validation",
+      "Spring MVC"
+    ]
+  },
+  {
+    "id": "q-error-response",
+    "group": "Backend",
+    "title": "What makes an API error useful to a client?",
+    "answer": "Use an appropriate HTTP status and a consistent machine-readable body. Give the caller enough information to correct a request and a correlation ID for unexpected failures.",
+    "deeper": "RFC 9457 provides a problem-details format. A validation failure can identify the invalid field. Keep internal query text and stack traces in protected logs so the public error contract stays stable.",
+    "difficulty": "Easy",
+    "tags": [
+      "HTTP",
+      "errors"
+    ]
+  },
+  {
+    "id": "q-authn-authz",
+    "group": "Backend",
+    "title": "A signed-in user asks for an expense by ID. What must the server check?",
+    "answer": "Authenticate the caller, then authorize access to that particular expense. A valid login establishes identity and a permission check establishes scope.",
+    "deeper": "Fetch using the caller's account or tenant scope as part of the predicate. Test that a member can read their own expense and a member of another tenant receives the application's chosen denial response.",
+    "difficulty": "Easy",
+    "tags": [
+      "authorization",
+      "security"
+    ]
+  },
+  {
+    "id": "q-jwt-session",
+    "group": "Backend",
+    "title": "When would you choose a server-side login session over a signed JWT?",
+    "answer": "A server-side session makes immediate revocation straightforward. A signed, self-contained JWT can let several services validate access locally until its expiration.",
+    "deeper": "A session cookie can carry an opaque identifier with Secure, HttpOnly, and an appropriate SameSite policy. For JWTs, validate the expected algorithm, signature, issuer, audience, and lifetime. An ordinary signed token exposes its payload to its holder.",
+    "difficulty": "Medium",
+    "tags": [
+      "JWT",
+      "sessions"
+    ]
+  },
+  {
+    "id": "q-oauth",
+    "group": "Backend",
+    "title": "How do OAuth 2.0 and OpenID Connect fit a sign-in flow?",
+    "answer": "OAuth 2.0 delegates authorization. OpenID Connect adds an identity layer and an ID token that a client can validate for sign-in.",
+    "deeper": "A browser-based client can use the authorization-code flow with PKCE. It presents the access token to the resource server and validates the ID token for its own client audience. Choose scopes that fit the requested operation.",
+    "difficulty": "Medium",
+    "tags": [
+      "OAuth 2.0",
+      "identity"
+    ]
+  },
+  {
+    "id": "q-contracts",
+    "group": "Backend",
+    "title": "How would you choose an API style for a new service?",
+    "answer": "Use the needs of the client and the deployment environment. Resource-oriented HTTP suits many public APIs, GraphQL lets clients select fields, and gRPC offers typed RPC contracts and streaming.",
+    "deeper": "A mobile app querying several related views may benefit from GraphQL with query-cost limits. Two internal services under one team's control may prefer protobuf contracts and generated gRPC clients. All three still need authorization and observability.",
+    "difficulty": "Medium",
+    "tags": [
+      "REST",
+      "GraphQL",
+      "gRPC"
+    ]
+  },
+  {
+    "id": "q-pagination",
+    "group": "Backend",
+    "title": "How would you page through expenses while new rows arrive?",
+    "answer": "Order on a stable, unique tuple such as creation time and ID. A cursor encodes the last tuple, and the next query requests rows after it in the chosen ordering.",
+    "deeper": "With descending order, request tuples smaller than the cursor and use a matching index. Bound page size. A cursor limits shifting offsets, but rows edited between requests still need an explicit consistency policy.",
+    "difficulty": "Medium",
+    "tags": [
+      "pagination",
+      "SQL"
+    ]
+  },
+  {
+    "id": "q-post-dedup",
+    "group": "Backend",
+    "title": "How can a payment endpoint handle a retried POST safely?",
+    "answer": "Associate the client's idempotency key with its caller, request fingerprint, and result. Enforce uniqueness and coordinate the key and payment creation atomically.",
+    "deeper": "A repeated matching request can return the original outcome. Reject reuse with changed input. For an external charge, also pass a provider-supported idempotency key or reconcile its result after a timeout.",
+    "difficulty": "Hard",
+    "tags": [
+      "retries",
+      "transactions"
+    ]
+  },
+  {
+    "id": "q-transaction-proxy",
+    "group": "Backend",
+    "title": "Why might @Transactional appear to do nothing on a method call?",
+    "answer": "With Spring's default proxy-based transaction management, interception happens when a call enters through the proxy. A direct call from one method to another on the same object skips that interception.",
+    "deeper": "If the caller already has a transaction, the callee may execute inside it, but a requested new boundary will not be applied. Put the boundary on an externally called service method or use TransactionTemplate explicitly.",
+    "difficulty": "Medium",
+    "tags": [
+      "Spring",
+      "transactions"
+    ]
+  },
+  {
+    "id": "q-rollback",
+    "group": "Backend",
+    "title": "Will every exception cause Spring to roll back a transaction?",
+    "answer": "Under the usual defaults, an escaping RuntimeException or Error marks the transaction for rollback. Checked exceptions require a matching rollback rule or a configured alternative default.",
+    "deeper": "If a checked import exception should undo all inserted lines, declare rollbackFor for that exception and test the failure. Catching an exception inside the method can also hide it from the proxy, so define who owns recovery.",
+    "difficulty": "Medium",
+    "tags": [
+      "Spring",
+      "rollback"
+    ]
+  },
+  {
+    "id": "q-orm-loading",
+    "group": "Backend",
+    "title": "Why does listing 30 orders sometimes run 31 queries?",
+    "answer": "An initial query loads the orders, then each access to an unloaded association can trigger another query. This is the N+1 query pattern.",
+    "deeper": "Inspect SQL for a realistic page. For one view, fetch the needed association or select a DTO projection. Join-fetching a collection multiplies database rows, so a separate page-of-IDs query or batch fetching can be a better fit.",
+    "difficulty": "Medium",
+    "tags": [
+      "Hibernate",
+      "JPA"
+    ]
+  },
+  {
+    "id": "q-jpa-state",
+    "group": "Backend",
+    "title": "Why can changing a loaded entity update the database without an explicit update call?",
+    "answer": "A persistence context tracks managed entities. The provider detects changed state and synchronizes it with the database on flush, normally as part of a successful transaction.",
+    "deeper": "Flush can occur before commit, including before relevant queries. Commit makes the transaction durable. An object that has become detached no longer benefits from automatic tracking.",
+    "difficulty": "Medium",
+    "tags": [
+      "JPA",
+      "persistence context"
+    ]
+  },
+  {
+    "id": "q-unit-integration",
+    "group": "Backend",
+    "title": "Which tests would you write for an expense endpoint?",
+    "answer": "Unit-test the service's business rules, test HTTP mapping and validation at the web layer, and exercise persistence against a database compatible with production.",
+    "deeper": "Use a mock gateway for an external exchange-rate service. Use PostgreSQL integration tests for uniqueness, joins, and rollback. A mocked repository returning a fixed object cannot reveal whether a SQL predicate excludes the wrong account.",
+    "difficulty": "Easy",
+    "tags": [
+      "JUnit",
+      "Mockito"
+    ]
+  },
+  {
+    "id": "q-jdbc-pool",
+    "group": "Backend",
+    "title": "Why use a connection pool, and what happens when it fills?",
+    "answer": "A pool reuses connections and limits the number held concurrently. When all are busy, new borrowers wait up to the configured timeout.",
+    "deeper": "Close JDBC resources with try-with-resources so pooled connections are returned promptly. Inspect wait time, query duration, and long transactions before increasing the pool, because the database also has a concurrency limit.",
+    "difficulty": "Medium",
+    "tags": [
+      "JDBC",
+      "pooling"
+    ]
+  },
+  {
+    "id": "q-cache-aside",
+    "group": "Backend",
+    "title": "How does cache-aside work for an expense summary?",
+    "answer": "Read the cache first. On a miss, compute from the database and store the result for a bounded time. After a write commits, invalidate or refresh the cached value.",
+    "deeper": "Include the tenant and query parameters in the key. A concurrent miss can repopulate an old value after invalidation, so pick a tolerated stale interval and use stronger coordination for data that must be immediately current.",
+    "difficulty": "Medium",
+    "tags": [
+      "Redis",
+      "caching"
+    ]
+  },
+  {
+    "id": "q-queue-delivery",
+    "group": "Backend",
+    "title": "Why should a background job tolerate duplicate delivery?",
+    "answer": "A worker may complete its side effect and crash before acknowledging the message. A broker offering at-least-once delivery may deliver it again.",
+    "deeper": "For a database-only job, store a processed-job ID and the effect in one transaction, then acknowledge. Use limited retries with backoff for transient failures and inspect jobs that repeatedly fail.",
+    "difficulty": "Medium",
+    "tags": [
+      "queues",
+      "background jobs"
+    ]
+  },
+  {
+    "id": "q-outbox",
+    "group": "Backend",
+    "title": "How would you publish an event after saving an expense reliably?",
+    "answer": "Insert the expense and an outbox event in the same database transaction. A separate relay publishes committed outbox rows.",
+    "deeper": "If the relay publishes and stops before marking the row sent, it may publish again. Give each event a stable ID and make downstream effects idempotent. Monitor the age of the oldest unpublished event.",
+    "difficulty": "Hard",
+    "tags": [
+      "messaging",
+      "transactions"
+    ]
+  },
+  {
+    "id": "q-ci-pipeline",
+    "group": "Backend",
+    "title": "What should a small Spring service do on every pull request?",
+    "answer": "Run a reproducible build, execute unit and integration tests, and report results before merge. Package the resulting version with traceable metadata.",
+    "deeper": "A Jenkinsfile can use the Maven wrapper, start PostgreSQL for integration tests, and build a container image tagged with the commit. Promote the same tested image and supply environment-specific settings at deployment.",
+    "difficulty": "Easy",
+    "tags": [
+      "Docker",
+      "Jenkins"
+    ]
+  },
+  {
+    "id": "q-slow-api",
+    "group": "Backend",
+    "title": "How would you investigate an API whose p95 latency just doubled?",
+    "answer": "Check which route, version, time window, and request volume changed. Use traces to separate time spent waiting on the pool, running SQL, calling dependencies, and doing application work.",
+    "deeper": "If database spans dominate, inspect plans on representative inputs. If pool waits dominate while CPU is low, look for held connections or slow dependencies inside transactions. Compare the same latency percentile and error rate after the change.",
+    "difficulty": "Medium",
+    "tags": [
+      "observability",
+      "performance"
+    ]
+  },
+  {
+    "id": "q-left-cardinality",
+    "group": "Databases & SQL",
+    "title": "Two customers place three and zero orders. How many rows does a left join return?",
+    "answer": "Four. The first customer matches three order rows. The second contributes one row with NULLs for the order columns.",
+    "deeper": "For each left row, count its matches and use one when the count is zero. An inner join over the same rows returns three. This counting rule also explains why joining two one-to-many relationships can inflate totals.",
+    "difficulty": "Easy",
+    "tags": [
+      "joins",
+      "cardinality"
+    ]
+  },
+  {
+    "id": "q-where-on",
+    "group": "Databases & SQL",
+    "title": "How do you list every department alongside only its active employees?",
+    "answer": "LEFT JOIN employees and include the active-employee predicate in the ON clause. This lets a department survive even when it has no qualifying employee.",
+    "deeper": "SELECT d.id, e.id FROM departments d LEFT JOIN employees e ON e.dept_id = d.id AND e.active = TRUE. Moving e.active = TRUE into WHERE removes the NULL-extended rows because that expression must evaluate to true there.",
+    "difficulty": "Medium",
+    "tags": [
+      "outer joins",
+      "filters"
+    ]
+  },
+  {
+    "id": "q-count-null",
+    "group": "Databases & SQL",
+    "title": "How do COUNT(*), COUNT(column), and COUNT(DISTINCT column) differ?",
+    "answer": "COUNT(*) counts rows. COUNT(column) counts rows with a non-NULL value in that column. COUNT(DISTINCT column) counts distinct non-NULL values.",
+    "deeper": "For department IDs 7, 7, NULL, the three answers are 3, 2, and 1. After a left join, count the child table's non-nullable primary key to return zero for a parent without matching children.",
+    "difficulty": "Easy",
+    "tags": [
+      "aggregates",
+      "NULL"
+    ]
+  },
+  {
+    "id": "q-group-having",
+    "group": "Databases & SQL",
+    "title": "Which departments have at least three employees and an average salary above 45,000?",
+    "answer": "Group employees by department, then apply both aggregate conditions in HAVING.",
+    "deeper": "SELECT department, COUNT(*) AS headcount, AVG(salary) AS avg_salary FROM employees GROUP BY department HAVING COUNT(*) >= 3 AND AVG(salary) > 45000. COUNT(*) includes every employee row. AVG(salary) excludes NULL salaries.",
+    "difficulty": "Easy",
+    "tags": [
+      "GROUP BY",
+      "HAVING"
+    ]
+  },
+  {
+    "id": "q-self-join",
+    "group": "Databases & SQL",
+    "title": "How would you return employee 42 with their manager, including a missing manager?",
+    "answer": "Join employees to itself with distinct aliases. Match the employee's manager_id to the manager's primary key and preserve the employee with a left join.",
+    "deeper": "SELECT e.name AS employee, m.name AS manager FROM employees e LEFT JOIN employees m ON e.manager_id = m.emp_id WHERE e.emp_id = 42. An employee ID selects one person even if several people share a name.",
+    "difficulty": "Easy",
+    "tags": [
+      "aliases",
+      "self join"
+    ]
+  },
+  {
+    "id": "q-null-equality",
+    "group": "Databases & SQL",
+    "title": "Why does WHERE manager_id = NULL return no rows?",
+    "answer": "Ordinary equality with NULL yields unknown. A WHERE clause keeps rows for which its predicate is true. Use IS NULL to find a missing manager ID.",
+    "deeper": "A join on a.col = b.col also skips NULL-to-NULL pairs. In PostgreSQL use IS NOT DISTINCT FROM when the business rule deliberately treats two missing values as equal.",
+    "difficulty": "Easy",
+    "tags": [
+      "NULL",
+      "three-valued logic"
+    ]
+  },
+  {
+    "id": "q-cross-join",
+    "group": "Databases & SQL",
+    "title": "What result does a cross join of four sizes and three colours produce?",
+    "answer": "Twelve rows, one for every size and colour combination. An inner join with ON TRUE produces the same pairs.",
+    "deeper": "Use a cross join to generate a small product catalogue grid or a report calendar. When a join unexpectedly multiplies payments, inspect the matching keys before trying DISTINCT to conceal duplicates.",
+    "difficulty": "Easy",
+    "tags": [
+      "joins",
+      "CROSS JOIN"
+    ]
+  },
+  {
+    "id": "q-set-operators",
+    "group": "Databases & SQL",
+    "title": "When combining two monthly expense feeds, when should you use UNION ALL?",
+    "answer": "Use UNION ALL when both inputs should contribute every row. UNION removes duplicate output rows across all selected columns, which can discard legitimate expenses.",
+    "deeper": "Two payments for the same amount can look identical if you select only amount. Include stable event IDs and apply an explicit business deduplication rule when feeds overlap.",
+    "difficulty": "Easy",
+    "tags": [
+      "UNION",
+      "duplicates"
+    ]
+  },
+  {
+    "id": "q-anti-join",
+    "group": "Databases & SQL",
+    "title": "How can you select customers who have never placed an order?",
+    "answer": "Use a correlated NOT EXISTS subquery that looks for an order with the customer's ID.",
+    "deeper": "SELECT c.id FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id). A NOT IN subquery containing NULL can cause rows without a match to evaluate to unknown.",
+    "difficulty": "Medium",
+    "tags": [
+      "subqueries",
+      "NULL"
+    ]
+  },
+  {
+    "id": "q-windows",
+    "group": "Databases & SQL",
+    "title": "How do you show every expense alongside its account's average?",
+    "answer": "Use AVG(amount) OVER (PARTITION BY account_id). A window function computes over related rows while retaining a result for each input row.",
+    "deeper": "SELECT id, amount, AVG(amount) OVER (PARTITION BY account_id) AS account_avg FROM expenses. A GROUP BY account_id query gives one row per account, which serves a summary view.",
+    "difficulty": "Medium",
+    "tags": [
+      "window functions",
+      "aggregation"
+    ]
+  },
+  {
+    "id": "q-rank",
+    "group": "Databases & SQL",
+    "title": "How would you find everyone earning the second-highest distinct salary in each department?",
+    "answer": "Rank non-NULL salaries within each department using DENSE_RANK ordered by salary descending, then filter rank 2 in an outer query.",
+    "deeper": "WITH r AS (SELECT e.*, DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS pos FROM employees e WHERE salary IS NOT NULL) SELECT * FROM r WHERE pos = 2. Equal salaries share a rank, and the next distinct salary gets the next integer.",
+    "difficulty": "Medium",
+    "tags": [
+      "window functions",
+      "ties"
+    ]
+  },
+  {
+    "id": "q-join-fanout",
+    "group": "Databases & SQL",
+    "title": "An order has two items and three payments. Why does its sum change after joining both?",
+    "answer": "Joining both children by order ID forms six item-payment pairs. Each item amount appears three times. Aggregate each child to one row per order before combining totals.",
+    "deeper": "An items subquery can group by order_id and SUM(amount), and a payments subquery can do the same. Left join both summaries to orders. SUM(DISTINCT amount) would incorrectly merge two legitimate items with the same price.",
+    "difficulty": "Hard",
+    "tags": [
+      "aggregation",
+      "joins"
+    ]
+  },
+  {
+    "id": "q-db-constraints",
+    "group": "Databases & SQL",
+    "title": "Which constraints belong on an expense that references an account?",
+    "answer": "Give each expense a primary key, require its account ID if ownership is mandatory, and use a foreign key referencing accounts. A CHECK can enforce a positive amount when the business rule requires it.",
+    "deeper": "Use both NOT NULL and CHECK (amount > 0) for mandatory positive amounts. PostgreSQL accepts a CHECK result of unknown, so the positive-value check alone permits a NULL amount.",
+    "difficulty": "Easy",
+    "tags": [
+      "keys",
+      "integrity"
+    ]
+  },
+  {
+    "id": "q-normalization",
+    "group": "Databases & SQL",
+    "title": "Why place department details in a separate table?",
+    "answer": "Store a fact once under the key that determines it. A department rename then changes one row, and foreign keys keep employee references consistent.",
+    "deeper": "If every employee row copies its department's current phone number, a partial update can create conflicting facts. A historical invoice address is different: storing the address used at purchase can preserve an intentional historical snapshot.",
+    "difficulty": "Easy",
+    "tags": [
+      "schema",
+      "normalization"
+    ]
+  },
+  {
+    "id": "q-indexes",
+    "group": "Databases & SQL",
+    "title": "Why might adding an index speed up reads and slow down writes?",
+    "answer": "An index provides an extra access path for qualifying rows or ordering. Each inserted row and many updates also require index maintenance and storage.",
+    "deeper": "For recent expenses of one account, consider a B-tree index on (account_id, created_at DESC, id DESC). Test the actual query distribution, because an index adds little value when the query reads most of a small table.",
+    "difficulty": "Medium",
+    "tags": [
+      "indexes",
+      "PostgreSQL"
+    ]
+  },
+  {
+    "id": "q-explain",
+    "group": "Databases & SQL",
+    "title": "How do you tell whether a PostgreSQL query plan is doing unnecessary work?",
+    "answer": "Compare estimated and actual rows, loops, filters, and buffer usage in EXPLAIN (ANALYZE, BUFFERS). Look for where work grows much faster than the final result.",
+    "deeper": "An inner scan showing 1,000 loops can dominate a nested loop even if one execution is cheap. ANALYZE executes the statement, so measure writes only in a controlled environment with effects you can manage.",
+    "difficulty": "Medium",
+    "tags": [
+      "EXPLAIN",
+      "performance"
+    ]
+  },
+  {
+    "id": "q-acid",
+    "group": "Databases & SQL",
+    "title": "Which transaction properties matter for a balance transfer?",
+    "answer": "Atomicity keeps the debit and credit together. Consistency concerns declared invariants. Isolation controls interactions with concurrent work, and durability protects acknowledged commits under the database's persistence guarantees.",
+    "deeper": "Wrap the debit and credit in one transaction, enforce allowed balances, and check concurrent access separately. A transaction alone cannot correct a business rule that credits the wrong account.",
+    "difficulty": "Easy",
+    "tags": [
+      "ACID",
+      "transactions"
+    ]
+  },
+  {
+    "id": "q-read-committed",
+    "group": "Databases & SQL",
+    "title": "Can a balance change between two SELECTs inside one PostgreSQL transaction?",
+    "answer": "Yes, under the default Read Committed isolation level. Each ordinary SELECT sees a snapshot taken at the start of that statement, plus the transaction's own changes.",
+    "deeper": "If another transaction commits a deposit between the reads, the second read can see it. Repeatable Read gives a transaction-level snapshot for ordinary reads. Serializable also detects unsafe combinations of transactions and can require retries.",
+    "difficulty": "Medium",
+    "tags": [
+      "isolation",
+      "MVCC"
+    ]
+  },
+  {
+    "id": "q-inventory-race",
+    "group": "Databases & SQL",
+    "title": "Two clients reserve the last unit. How do you prevent overselling?",
+    "answer": "Make the availability check part of the update and check the affected-row count. Use a transaction for related changes such as recording the reservation.",
+    "deeper": "UPDATE inventory SET stock = stock - 1 WHERE sku = ? AND stock > 0. With a unique SKU, one affected row means success and zero means no unit was reserved. A retry after a lost response still needs an idempotent reservation identity.",
+    "difficulty": "Hard",
+    "tags": [
+      "concurrency",
+      "updates"
+    ]
+  },
+  {
+    "id": "q-deadlock",
+    "group": "Databases & SQL",
+    "title": "Why might two transfers deadlock, and how would you handle it?",
+    "answer": "A transaction can hold one account lock while waiting for another held by a transaction waiting on the first. Use a consistent locking order and keep transactions short.",
+    "deeper": "Always lock the smaller account ID first, regardless of transfer direction. If PostgreSQL aborts a transaction as a deadlock victim, retry the entire logical transaction with a bounded policy.",
+    "difficulty": "Medium",
+    "tags": [
+      "locking",
+      "retries"
+    ]
+  },
+  {
+    "id": "q-optimistic-locking",
+    "group": "Databases & SQL",
+    "title": "How can two editors detect that they changed the same expense?",
+    "answer": "Store a version and include the expected version in the update predicate. A successful change increments the version. Zero matching rows signals a stale edit or missing row.",
+    "deeper": "JPA's @Version can supply this check. Show the latest record and let the caller reconcile changes. Automatically overwriting a newer edit would discard the conflict information.",
+    "difficulty": "Medium",
+    "tags": [
+      "versioning",
+      "JPA"
+    ]
+  },
+  {
+    "id": "q-prepared-statement",
+    "group": "Databases & SQL",
+    "title": "What does a JDBC PreparedStatement do for a user-supplied account ID?",
+    "answer": "Keep SQL structure fixed and bind the ID as a parameter with the appropriate type. The database driver treats that value as data.",
+    "deeper": "Prepare SELECT amount FROM expenses WHERE account_id = ? and bind with setLong. Parameter placeholders represent values. For a selectable sort column, map user choices to an allowlist of known column names.",
+    "difficulty": "Easy",
+    "tags": [
+      "JDBC",
+      "parameters"
+    ]
+  },
+  {
+    "id": "q-db-choice",
+    "group": "Databases & SQL",
+    "title": "Would you choose PostgreSQL or a document store for orders and payments?",
+    "answer": "Start from access patterns and invariants. Relational joins, constraints, and multi-row transactions make PostgreSQL a natural fit for related orders, payments, and reconciliation reports.",
+    "deeper": "A document model can suit a product catalogue read as whole products with different attributes. Both families can support transactions. Compare their actual consistency, query, and scaling capabilities for the workload.",
+    "difficulty": "Medium",
+    "tags": [
+      "NoSQL",
+      "modeling"
+    ]
+  },
+  {
+    "id": "q-migration",
+    "group": "Databases & SQL",
+    "title": "How would you rename a heavily used database field during a rolling release?",
+    "answer": "Use an expand-and-contract migration so old and new application versions can run together. Add the new column, coordinate writes to both, backfill, validate, then switch readers.",
+    "deeper": "Wait until all old writers and rollback candidates have retired before dropping the old column. Backfill in bounded batches and reconcile values while writes continue to avoid copying an older value over a newer update.",
+    "difficulty": "Hard",
+    "tags": [
+      "migrations",
+      "compatibility"
+    ]
+  },
+  {
+    "id": "q-hashmap",
+    "group": "Java",
+    "title": "What happens when you put a key in a HashMap?",
+    "answer": "The map uses the key's hash to locate a bucket and equality to identify an existing key there. A match replaces the value. A new key adds an entry.",
+    "deeper": "Two unequal keys can have the same hash. OpenJDK can organize crowded buckets as trees under certain conditions and resize as the map grows. Well-distributed hashes give expected constant-time basic operations. Iteration order is unspecified.",
+    "difficulty": "Medium",
+    "tags": [
+      "collections",
+      "hashing"
+    ]
+  },
+  {
+    "id": "q-mutable-key",
+    "group": "Java",
+    "title": "Why can a mutable key appear to vanish from a HashMap?",
+    "answer": "Changing a field used by equals or hashCode can change how the map searches for the key after insertion. The stored entry can then become unreachable through the expected lookup.",
+    "deeper": "A CustomerKey based on an editable email is risky. Use a stable customer ID or an immutable value object. Equal keys must have equal hash codes, while unequal keys may share a hash.",
+    "difficulty": "Medium",
+    "tags": [
+      "equals",
+      "hashCode"
+    ]
+  },
+  {
+    "id": "q-iterator-remove",
+    "group": "Java",
+    "title": "How would you remove even numbers from a mutable ArrayList while traversing it?",
+    "answer": "Use numbers.removeIf(n -> n % 2 == 0), assuming non-null elements. An explicit iterator also supports removal after its next() call.",
+    "deeper": "Calling list.remove directly inside a for-each loop may invalidate the iterator even in one thread. Fail-fast detection is best effort. With an iterator, use its own remove once per returned element when the collection supports it.",
+    "difficulty": "Easy",
+    "tags": [
+      "iterators",
+      "collections"
+    ]
+  },
+  {
+    "id": "q-arraylist-linked",
+    "group": "Java",
+    "title": "Which list fits frequent indexed reads and appends?",
+    "answer": "ArrayList offers constant-time indexed access and amortized constant-time append. Its contiguous reference array is usually suitable for this workload.",
+    "deeper": "ArrayList middle insertions shift elements. LinkedList can insert cheaply at an existing iterator position, but finding an arbitrary index may require a linear traversal and each node has allocation overhead.",
+    "difficulty": "Easy",
+    "tags": [
+      "collections",
+      "complexity"
+    ]
+  },
+  {
+    "id": "q-checked",
+    "group": "Java",
+    "title": "What is the compiler asking for when it flags an unhandled IOException?",
+    "answer": "A checked exception that can escape must be caught or declared. RuntimeException and Error subclasses are unchecked and do not create this compile-time obligation.",
+    "deeper": "An import method may declare throws IOException and let its caller decide how to report a file failure. A throw statement actually raises an exception. Preserve the original cause when translating failures across layers.",
+    "difficulty": "Easy",
+    "tags": [
+      "exceptions",
+      "API design"
+    ]
+  },
+  {
+    "id": "q-resources",
+    "group": "Java",
+    "title": "Why use try-with-resources around JDBC objects?",
+    "answer": "It closes successfully initialized AutoCloseable resources as the scope exits, including exceptional exits. Resources declared together close in reverse acquisition order.",
+    "deeper": "Declare a Connection, PreparedStatement, and ResultSet in ownership order. If processing throws and closing also throws, the processing failure remains primary and the closing failure is available as a suppressed exception.",
+    "difficulty": "Medium",
+    "tags": [
+      "exceptions",
+      "JDBC"
+    ]
+  },
+  {
+    "id": "q-generics",
+    "group": "Java",
+    "title": "Why can't a List<Integer> be passed where a List<Number> is required?",
+    "answer": "Generic classes such as List are invariant. Otherwise the receiver could insert a Double into a list whose contract allows only Integer values.",
+    "deeper": "A method that reads numbers can accept List<? extends Number>. One that writes integers can accept List<? super Integer>. At runtime, erasure removes most type-argument information from objects, while the compiler enforces type-safe source operations.",
+    "difficulty": "Medium",
+    "tags": [
+      "generics",
+      "erasure"
+    ]
+  },
+  {
+    "id": "q-streams",
+    "group": "Java",
+    "title": "When does a stream pipeline do its work?",
+    "answer": "Intermediate operations such as map and filter build a lazy pipeline. A terminal operation such as collect or count triggers the traversal needed to compute its result.",
+    "deeper": "findFirst can stop early. A stream is single use, so create a fresh one for a second traversal. Avoid essential side effects in intermediate steps because an implementation may skip steps that do not affect the result.",
+    "difficulty": "Medium",
+    "tags": [
+      "streams",
+      "laziness"
+    ]
+  },
+  {
+    "id": "q-optional",
+    "group": "Java",
+    "title": "When would you return Optional<Expense>?",
+    "answer": "Use it when a single result can legitimately be absent and callers need to handle that case. An empty Optional expresses absence explicitly.",
+    "deeper": "A lookup by ID may return Optional.empty(). An endpoint can map absence to its chosen response. orElseGet loads a fallback lazily, whereas the argument passed to orElse is evaluated before the call.",
+    "difficulty": "Easy",
+    "tags": [
+      "Optional",
+      "API design"
+    ]
+  },
+  {
+    "id": "q-string-equality",
+    "group": "Java",
+    "title": "Two strings print the same text. Can == still be false?",
+    "answer": "Yes. For object references, == compares identity. String.equals compares the character sequence.",
+    "deeper": "A name read from a file and a literal may occupy different objects. Use Objects.equals(a, b) for a null-safe content comparison. Interning can make == appear to work for some literals.",
+    "difficulty": "Easy",
+    "tags": [
+      "strings",
+      "equality"
+    ]
+  },
+  {
+    "id": "q-thread-start",
+    "group": "Java",
+    "title": "What changes when you call start() instead of run() on a platform Thread?",
+    "answer": "start() schedules a new thread to execute its run method. A direct run() call on a conventional platform Thread runs like an ordinary call on the caller's thread.",
+    "deeper": "Prepare the task before start. Actions in the starting thread before start become visible to the new thread. Use join to wait for termination when you need to observe the finished work. A Thread object can be started only once.",
+    "difficulty": "Easy",
+    "tags": [
+      "threads",
+      "concurrency"
+    ]
+  },
+  {
+    "id": "q-locks",
+    "group": "Java",
+    "title": "Can two synchronized instance methods execute at the same time?",
+    "answer": "They can when called on different instances. A synchronized instance method acquires its receiver's monitor. Two threads calling such methods on the same receiver contend for that monitor.",
+    "deeper": "A static synchronized method instead acquires the defining Class object's monitor. Protecting shared static state with different instance locks leaves a race. Identify which lock every access to the same invariant will use.",
+    "difficulty": "Medium",
+    "tags": [
+      "synchronized",
+      "monitors"
+    ]
+  },
+  {
+    "id": "q-volatile",
+    "group": "Java",
+    "title": "Does making a counter volatile make counter++ safe across threads?",
+    "answer": "No. Volatile provides visibility and ordering guarantees, but an increment still reads, adds, and writes. Concurrent increments can read the same old value.",
+    "deeper": "Use AtomicInteger.incrementAndGet for a single counter or synchronize the entire operation. A volatile boolean works well for a simple stop signal when other state does not need to change atomically with it.",
+    "difficulty": "Medium",
+    "tags": [
+      "visibility",
+      "atomicity"
+    ]
+  },
+  {
+    "id": "q-map-concurrent",
+    "group": "Java",
+    "title": "Why can get followed by put lose increments in a ConcurrentHashMap?",
+    "answer": "Each operation is thread-safe, but another thread can update the value between them. Use an atomic per-key operation such as merge.",
+    "deeper": "For a word count, counts.merge(word, 1, Integer::sum) combines the update for that key. Keep the function short. A per-key operation does not make a transfer involving two keys atomic.",
+    "difficulty": "Medium",
+    "tags": [
+      "ConcurrentHashMap",
+      "atomicity"
+    ]
+  },
+  {
+    "id": "q-immutable-record",
+    "group": "Java",
+    "title": "Is a Java record containing List<String> automatically immutable?",
+    "answer": "Its component reference is final, but the referenced list may still change. Record-generated accessors expose the component value.",
+    "deeper": "Copy the list with List.copyOf in the constructor when the record owns a snapshot. Strings are immutable. With mutable element types, the application may also need defensive copies of each element.",
+    "difficulty": "Medium",
+    "tags": [
+      "records",
+      "immutability"
+    ]
+  },
+  {
+    "id": "q-heap-gc",
+    "group": "Java",
+    "title": "Why can a Java service run out of heap even though it has garbage collection?",
+    "answer": "Objects stay live while reachable from roots such as active threads or static references. Garbage collection cannot reclaim objects still retained by a growing cache or listener registry.",
+    "deeper": "Compare heap usage after collections, then inspect a heap dump for retained size and paths to GC roots. Bound the cache or fix the reference lifetime. Raising the heap cap alone only extends the time before exhaustion.",
+    "difficulty": "Medium",
+    "tags": [
+      "JVM",
+      "memory"
+    ]
+  },
+  {
+    "id": "q-constructor",
+    "group": "OOP & patterns",
+    "title": "How does a Java constructor differ from a method named after the class?",
+    "answer": "A constructor has the class name and no return type. It initializes a newly created instance. Declaring void with that name creates an ordinary method.",
+    "deeper": "For an ordinary class the compiler supplies a default constructor only if the source declares none. Once a class declares a constructor that accepts an ID, callers need an explicitly declared no-argument constructor to keep using new Account().",
+    "difficulty": "Easy",
+    "tags": [
+      "constructors",
+      "initialization"
+    ]
+  },
+  {
+    "id": "q-constructor-chain",
+    "group": "OOP & patterns",
+    "title": "How can two constructors share initialization without duplicating it?",
+    "answer": "Delegate from one constructor to another in the same class using this(...). A chain ultimately invokes a superclass constructor, and recursive constructor chains are illegal.",
+    "deeper": "An Account() constructor can delegate to Account(String currency) with this(\"INR\"). If a superclass has only a constructor taking a name, the subclass must supply that argument on the constructor path that enters the superclass.",
+    "difficulty": "Medium",
+    "tags": [
+      "constructors",
+      "inheritance"
+    ]
+  },
+  {
+    "id": "q-overload",
+    "group": "OOP & patterns",
+    "title": "When does Java choose between print(Object) and print(String)?",
+    "answer": "Overload resolution happens at compile time using the available declarations and the expression types. Declaring only a different return type cannot create another overload.",
+    "deeper": "Given Object value = \"hi\", print(value) selects print(Object). If the selected instance method is overridden, runtime dispatch still chooses the receiver's implementation of that selected signature.",
+    "difficulty": "Easy",
+    "tags": [
+      "overloading",
+      "dispatch"
+    ]
+  },
+  {
+    "id": "q-override",
+    "group": "OOP & patterns",
+    "title": "What can change when a subclass overrides an instance method?",
+    "answer": "The overriding declaration has a matching signature or subsignature. It may use a covariant reference return type, widen access, and narrow or omit checked exceptions.",
+    "deeper": "A public method returning Animal and declaring IOException may be overridden by a public method returning Dog and declaring no checked exception. Calling it through an AnimalFactory reference still invokes the receiver's override.",
+    "difficulty": "Medium",
+    "tags": [
+      "overriding",
+      "polymorphism"
+    ]
+  },
+  {
+    "id": "q-static-hide",
+    "group": "OOP & patterns",
+    "title": "What happens when a subclass declares a static method with the same signature?",
+    "answer": "The subclass method hides the inherited static method. The referenced type at the call site determines which method is selected.",
+    "deeper": "With Parent p = new Child(), p.label() resolves to Parent.label() if label is static. Write Parent.label() for clarity. An overridable instance method on p would instead dispatch to the child's implementation.",
+    "difficulty": "Medium",
+    "tags": [
+      "static methods",
+      "dispatch"
+    ]
+  },
+  {
+    "id": "q-interfaces",
+    "group": "OOP & patterns",
+    "title": "When would you choose an interface over an abstract class?",
+    "answer": "Use an interface to express a capability or contract across unrelated types. Use an abstract class when related implementations need shared instance state, construction, or protected behavior.",
+    "deeper": "EmailSender and SmsSender can implement a Notifier interface. An abstract base class can enforce initialization of a shared connection configuration. Java allows multiple implemented interfaces and one direct superclass.",
+    "difficulty": "Easy",
+    "tags": [
+      "interfaces",
+      "abstraction"
+    ]
+  },
+  {
+    "id": "q-encapsulation",
+    "group": "OOP & patterns",
+    "title": "Why keep an account's balance private if a getter exposes it?",
+    "answer": "Encapsulation lets the object control state transitions and enforce invariants. Observing a value and freely assigning it are different capabilities.",
+    "deeper": "Expose withdraw(amount) to check the amount and allowed balance before making the change. A general setBalance call would make every caller responsible for those rules.",
+    "difficulty": "Easy",
+    "tags": [
+      "encapsulation",
+      "invariants"
+    ]
+  },
+  {
+    "id": "q-composition",
+    "group": "OOP & patterns",
+    "title": "Why give a report generator a formatter instead of subclassing it for every format?",
+    "answer": "Composition separates generating report data from formatting it. A formatter can vary independently, and the generator keeps one implementation of report assembly.",
+    "deeper": "A ReportGenerator constructed with CsvFormatter can later use JsonFormatter. Add a new formatter implementation without duplicating the SQL query or changing subclasses that mix formatting and data access.",
+    "difficulty": "Easy",
+    "tags": [
+      "composition",
+      "reuse"
+    ]
+  },
+  {
+    "id": "q-liskov",
+    "group": "OOP & patterns",
+    "title": "How can a subtype compile successfully but still break callers?",
+    "answer": "A subtype breaks substitutability when it violates promises callers rely on, such as accepted inputs, results, or invariants.",
+    "deeper": "If Writer promises to append valid input but ReadOnlyWriter always rejects write, a function accepting Writer can fail with an otherwise valid argument. Split readable and writable contracts to represent actual capabilities.",
+    "difficulty": "Medium",
+    "tags": [
+      "SOLID",
+      "substitution"
+    ]
+  },
+  {
+    "id": "q-strategy",
+    "group": "OOP & patterns",
+    "title": "How would you add multiple discount rules without growing a checkout switch?",
+    "answer": "Define a discount strategy with one operation, inject the selected implementation, and let checkout delegate the calculation.",
+    "deeper": "A flat discount and a percentage discount can each be unit-tested with the same cart. Decide where strategy selection belongs, such as campaign configuration, so pricing rules stay separate from the checkout workflow.",
+    "difficulty": "Easy",
+    "tags": [
+      "strategy",
+      "polymorphism"
+    ]
+  },
+  {
+    "id": "q-factory",
+    "group": "OOP & patterns",
+    "title": "When is a factory preferable to constructing implementations throughout the application?",
+    "answer": "A factory centralizes a decision about which type to construct or how to configure it. Callers can depend on the returned contract.",
+    "deeper": "Choose an ObjectStorage implementation from validated deployment settings at startup. Report configuration errors there and inject the result, so domain logic does not repeatedly inspect environment variables.",
+    "difficulty": "Easy",
+    "tags": [
+      "factory",
+      "construction"
+    ]
+  },
+  {
+    "id": "q-adapter",
+    "group": "OOP & patterns",
+    "title": "How can an application adopt a payment SDK with an incompatible interface?",
+    "answer": "Wrap the SDK in an adapter that implements the application's payment interface. Translate amounts, identifiers, and error semantics at the boundary.",
+    "deeper": "If the domain stores decimal currency amounts but the SDK needs minor units, the adapter can convert using the currency's scale and validate rounding. Test this conversion independently from the network.",
+    "difficulty": "Medium",
+    "tags": [
+      "adapter",
+      "interfaces"
+    ]
+  },
+  {
+    "id": "q-decorator",
+    "group": "OOP & patterns",
+    "title": "How can you add timing to several repository implementations?",
+    "answer": "Wrap a repository in another object implementing the same interface. Record timing around each delegated call and preserve the return values and error behavior.",
+    "deeper": "A TimedRepository can wrap a SqlRepository in production and a fake in a test. Use a finally block to record elapsed time on errors as well as successes. Keep the wrapped implementation replaceable.",
+    "difficulty": "Medium",
+    "tags": [
+      "decorator",
+      "composition"
+    ]
+  },
+  {
+    "id": "q-singleton",
+    "group": "OOP & patterns",
+    "title": "Does a Spring singleton bean make a mutable field thread-safe?",
+    "answer": "No. Singleton scope usually means one instance per bean definition per container. Multiple request threads may call the same instance concurrently.",
+    "deeper": "A stateless service holding final dependencies works well in that scope. Keep a request's current user and expense in method-local state or a correctly scoped object so one request cannot overwrite another's state.",
+    "difficulty": "Medium",
+    "tags": [
+      "singleton",
+      "Spring"
+    ]
+  },
+  {
+    "id": "q-dependency-inversion",
+    "group": "OOP & patterns",
+    "title": "How do dependency inversion and dependency injection work together?",
+    "answer": "Dependency inversion makes core logic depend on a contract designed around its needs. Injection supplies the implementation from outside that logic.",
+    "deeper": "An ExpenseService can depend on an ExpenseStore defining save and findForAccount. A JDBC adapter implements the contract, and the composition root injects it. Passing a concrete JDBC driver into the service is injection alone and still couples the core to that detail.",
+    "difficulty": "Medium",
+    "tags": [
+      "SOLID",
+      "boundaries"
+    ]
+  },
+  {
+    "id": "q-design-01",
+    "group": "System design",
+    "title": "Where would you start when asked to design an expense tracker?",
+    "answer": "Clarify who records expenses, which queries matter, and what must stay correct. Start with an API and a relational database, then follow a single write and read through the design.",
+    "deeper": "If the first release supports one currency per ledger, store amounts as fixed-point values or integer minor units with a currency code. Add an index on owner and date for the usual history query. Discuss sharing, volume and availability before adding services.",
+    "difficulty": "Easy",
+    "tags": [
+      "requirements",
+      "system boundaries"
+    ]
+  },
+  {
+    "id": "q-design-02",
+    "group": "System design",
+    "title": "How do you turn daily traffic into a capacity estimate?",
+    "answer": "Divide requests per day by 86,400 for average requests per second, estimate a peak multiplier, and size reads and writes separately.",
+    "deeper": "At 8.64 million requests per day the average is 100 per second. An observed tenfold peak implies 1,000 per second. If 5% are writes, size the peak write path for roughly 50 per second and verify the assumption with measurements.",
+    "difficulty": "Easy",
+    "tags": [
+      "capacity",
+      "estimation"
+    ]
+  },
+  {
+    "id": "q-design-03",
+    "group": "System design",
+    "title": "What changes when you put two API instances behind a load balancer?",
+    "answer": "Requests can reach either instance. Both instances must see the same durable data, and any session data needed by the next request must be available there.",
+    "deeper": "A login session stored only in instance A can disappear from the user's perspective on the next request to B. A shared session store addresses that issue. Health checks and connection draining help rotate instances during deployment.",
+    "difficulty": "Easy",
+    "tags": [
+      "load balancing",
+      "sessions"
+    ]
+  },
+  {
+    "id": "q-design-04",
+    "group": "System design",
+    "title": "How would you design a URL shortener?",
+    "answer": "Create a unique short key and store its destination. Resolve keys on the read path, return an HTTP redirect, and cache frequently requested mappings.",
+    "deeper": "For random keys, enforce uniqueness in the database and retry collisions. Set the redirect and cache policy according to whether links can change. Count clicks asynchronously if losing or delaying a few events is acceptable.",
+    "difficulty": "Medium",
+    "tags": [
+      "key generation",
+      "read path"
+    ]
+  },
+  {
+    "id": "q-design-05",
+    "group": "System design",
+    "title": "How would you cache a product catalog?",
+    "answer": "Use cache-aside. Read the cache, fetch from the source on a miss, then populate the cache with an expiry. Define how quickly edits must appear.",
+    "deeper": "A price update can commit to the database and invalidate the cache. A concurrent stale reader can still refill the old value, so choose a bounded lifetime or versioned values where freshness matters. Use the authoritative price at checkout.",
+    "difficulty": "Medium",
+    "tags": [
+      "cache-aside",
+      "freshness"
+    ]
+  },
+  {
+    "id": "q-design-06",
+    "group": "System design",
+    "title": "How do you stop a popular expired cache entry from overwhelming the database?",
+    "answer": "Coalesce simultaneous fills for the same key. Where stale data is acceptable, serve the old value while one worker refreshes it.",
+    "deeper": "Jittering expiry times spreads refreshes across different keys. A single hot key still needs coordination or stale-while-revalidate. Bound how long clients wait if the refreshing worker fails.",
+    "difficulty": "Medium",
+    "tags": [
+      "caching",
+      "load"
+    ]
+  },
+  {
+    "id": "q-design-07",
+    "group": "System design",
+    "title": "How would you handle a slow dependency inside a request?",
+    "answer": "Set a deadline and bound each downstream call by the remaining time. Retry only eligible transient failures when the operation can safely repeat and budget remains.",
+    "deeper": "If ten milliseconds remain, a call that needs fifty cannot finish on time. Return a defined fallback or error. Use capped backoff with jitter and keep retry ownership at one layer to avoid multiplying attempts.",
+    "difficulty": "Medium",
+    "tags": [
+      "timeouts",
+      "retries"
+    ]
+  },
+  {
+    "id": "q-design-08",
+    "group": "System design",
+    "title": "A job may be delivered twice. How would you avoid applying the effect twice?",
+    "answer": "Give each event a stable ID. For a database-owned effect, record the ID and apply the change in one transaction with a uniqueness constraint on the ID. Acknowledge the job after commit.",
+    "deeper": "A crash after commit but before acknowledgement causes redelivery. The ID lets the worker recognize the finished job. For an external effect such as charging a card, pass an idempotency key supported by that provider and reconcile uncertain outcomes.",
+    "difficulty": "Hard",
+    "tags": [
+      "idempotency",
+      "queues"
+    ]
+  },
+  {
+    "id": "q-design-09",
+    "group": "System design",
+    "title": "When would a read replica disappoint a user?",
+    "answer": "An asynchronously replicated copy may lag after a successful write. A user who edits a profile can briefly read its old value from that replica.",
+    "deeper": "Route a read requiring read-your-writes semantics to the primary or wait for a replica to reach the write position. Keep the faster, potentially stale path for views where that behavior is acceptable.",
+    "difficulty": "Medium",
+    "tags": [
+      "consistency",
+      "replication"
+    ]
+  },
+  {
+    "id": "q-design-10",
+    "group": "System design",
+    "title": "What choice does CAP force during a network partition?",
+    "answer": "If replicas cannot communicate, a system cannot guarantee both linearizable operations and a successful response to every request received by a non-failing node.",
+    "deeper": "An isolated replica serving an old balance can violate linearizability. Refusing a withdrawal until it can reach the required replicas sacrifices availability for that operation. Different operations can make different choices.",
+    "difficulty": "Hard",
+    "tags": [
+      "CAP",
+      "partitions"
+    ]
+  },
+  {
+    "id": "q-design-11",
+    "group": "System design",
+    "title": "How would you pick a shard key for an order service?",
+    "answer": "Start with frequent queries and the distribution of writes. A good shard key spreads load and keeps commonly accessed data together.",
+    "deeper": "Sharding by customer makes a customer's order history local, but one unusually busy customer can create a hot shard. A date-only key sends current writes together. Test with realistic skew before committing to a layout.",
+    "difficulty": "Medium",
+    "tags": [
+      "partitioning",
+      "hot keys"
+    ]
+  },
+  {
+    "id": "q-design-12",
+    "group": "System design",
+    "title": "How would you enforce a per-user API rate limit?",
+    "answer": "A token bucket refills at a fixed rate up to a capacity. Each request spends a token. When none are available, reject or delay according to policy.",
+    "deeper": "A capacity of ten tokens with a refill of one per second permits a short burst and then about one request per second. Across replicas, use an atomic shared counter or coordinated local allocations. Set behavior for limiter outages explicitly.",
+    "difficulty": "Medium",
+    "tags": [
+      "rate limits",
+      "overload"
+    ]
+  },
+  {
+    "id": "q-design-13",
+    "group": "System design",
+    "title": "How would you avoid selling the last seat twice?",
+    "answer": "Enforce the availability condition at the database write. For one inventory row, an atomic conditional decrement succeeds only if stock is positive. Check the affected row count.",
+    "deeper": "Two separate reads can each see one seat. The conditional write makes one booking win. For assigned seats, a unique constraint on the show and seat gives another enforcement point. Expiring reservations need explicit state transitions.",
+    "difficulty": "Hard",
+    "tags": [
+      "concurrency",
+      "invariants"
+    ]
+  },
+  {
+    "id": "q-design-14",
+    "group": "System design",
+    "title": "What should a client receive from a long-running export API?",
+    "answer": "Persist the requested work and return a job ID with a status endpoint. A worker processes it, records progress, and exposes the completed result through an authorized download.",
+    "deeper": "HTTP 202 signals accepted work. Return failure details and expiration rules on the job resource. To handle a crash between saving the job and publishing to the queue, use a transactional outbox or poll the durable job table.",
+    "difficulty": "Medium",
+    "tags": [
+      "background jobs",
+      "API design"
+    ]
+  },
+  {
+    "id": "q-design-15",
+    "group": "System design",
+    "title": "Which signals would you watch after launching a search endpoint?",
+    "answer": "Track request rate, error rate, latency percentiles and resource saturation. Record search quality separately, for example the fraction of searches with a useful result.",
+    "deeper": "A median of 60 ms can hide a p99 of two seconds. Split latency by operation and request size, then use a slow request's trace to identify where the time went. Avoid putting raw user queries in routine logs.",
+    "difficulty": "Medium",
+    "tags": [
+      "observability",
+      "latency"
+    ]
+  },
+  {
+    "id": "q-design-16",
+    "group": "System design",
+    "title": "How would you roll out a breaking schema change safely?",
+    "answer": "Expand the schema first, deploy code compatible with old and new forms, backfill and verify existing rows, then switch readers. Remove the old form only after the rollback window.",
+    "deeper": "To replace a column, make the new field available before deploying any code that needs it. Keep concurrent writes consistent during backfill. Check old consumers and running jobs before tightening constraints or dropping the old column.",
+    "difficulty": "Hard",
+    "tags": [
+      "migrations",
+      "rollouts"
+    ]
+  },
+  {
+    "id": "q-os-01",
+    "group": "OS & networking",
+    "title": "What is the difference between a process and a thread?",
+    "answer": "A process owns an address space and resources such as open files. Threads in that process share its address space, while each thread has its own execution state and stack.",
+    "deeper": "Two request handlers can share an in-memory cache and race on updates. Separate processes can share data through explicit mechanisms such as sockets or shared memory. An uncaught native memory fault in one thread can bring down the process.",
+    "difficulty": "Easy",
+    "tags": [
+      "processes",
+      "threads"
+    ]
+  },
+  {
+    "id": "q-os-02",
+    "group": "OS & networking",
+    "title": "What does a context switch cost?",
+    "answer": "The scheduler saves one execution context and restores another. The cost includes scheduler work and may include reduced cache or translation-buffer locality.",
+    "deeper": "An I/O-bound server benefits when another runnable thread uses the CPU while a request waits. On a CPU-bound workload, continually adding runnable threads can increase switching and decrease throughput.",
+    "difficulty": "Medium",
+    "tags": [
+      "scheduling",
+      "performance"
+    ]
+  },
+  {
+    "id": "q-os-03",
+    "group": "OS & networking",
+    "title": "Why can a process allocate more virtual memory than the RAM it is using?",
+    "answer": "Virtual addresses describe mappings in the process's address space. Some pages may be unallocated physically, shared, file-backed, or paged out.",
+    "deeper": "Compare resident memory with virtual size when investigating a service. A large reserved region alone does not prove a memory leak. Watch how resident memory and allocation profiles change under sustained load.",
+    "difficulty": "Medium",
+    "tags": [
+      "virtual memory",
+      "paging"
+    ]
+  },
+  {
+    "id": "q-os-04",
+    "group": "OS & networking",
+    "title": "What happens on a page fault?",
+    "answer": "The processor transfers control to the OS because an access could not be satisfied by the current page-table mapping or permissions. The OS resolves the fault if the access is valid.",
+    "deeper": "First access to a demand-zero page can be handled without disk I/O. Loading a missing file-backed page may require I/O. Invalid access can terminate the process, so page faults span several different cases.",
+    "difficulty": "Medium",
+    "tags": [
+      "memory",
+      "operating systems"
+    ]
+  },
+  {
+    "id": "q-os-05",
+    "group": "OS & networking",
+    "title": "How do a mutex and a semaphore differ?",
+    "answer": "A mutex provides exclusive ownership of a critical section. A counting semaphore represents a number of available permits and can bound concurrency.",
+    "deeper": "Use a mutex to protect a shared list during mutation. Use a semaphore with ten permits to limit simultaneous calls to a slow dependency. Release the lock or permit on failure as well as success.",
+    "difficulty": "Easy",
+    "tags": [
+      "synchronization",
+      "concurrency"
+    ]
+  },
+  {
+    "id": "q-os-06",
+    "group": "OS & networking",
+    "title": "Two workers each hold a lock and are waiting. How could you prevent a deadlock?",
+    "answer": "Acquire multiple locks in a consistent global order, keep critical sections short, and avoid waiting for remote I/O while holding them.",
+    "deeper": "For transfers between accounts, always lock the lower account ID first. Two transfers in opposite directions then contend for the same first lock. Add timeouts and diagnostics so unexpected stalls are visible.",
+    "difficulty": "Medium",
+    "tags": [
+      "deadlocks",
+      "locks"
+    ]
+  },
+  {
+    "id": "q-os-07",
+    "group": "OS & networking",
+    "title": "What makes an operation I/O-bound?",
+    "answer": "Most of its elapsed time is spent waiting for a resource such as storage, a network response, or a database connection. CPU-bound work spends most of its time computing.",
+    "deeper": "Profile wall-clock time alongside CPU time. A request taking 500 ms with little CPU usage may be waiting in a connection pool. More service threads can increase that queue if the database is already saturated.",
+    "difficulty": "Easy",
+    "tags": [
+      "I/O",
+      "profiling"
+    ]
+  },
+  {
+    "id": "q-os-08",
+    "group": "OS & networking",
+    "title": "What is a socket, and how does the server use it?",
+    "answer": "A socket is an OS endpoint for communication. A TCP server binds to an address and port, listens, and accepts connections, obtaining a separate connected socket for each accepted connection.",
+    "deeper": "The listening socket stays open for further clients. Connected sockets on the same server port can coexist because TCP distinguishes the local and remote address and port pairs.",
+    "difficulty": "Easy",
+    "tags": [
+      "sockets",
+      "TCP"
+    ]
+  },
+  {
+    "id": "q-os-09",
+    "group": "OS & networking",
+    "title": "What does TCP guarantee to an application?",
+    "answer": "TCP presents an ordered byte stream, detects losses and retransmits while the connection can make progress. Applications must supply their own message framing and handle connection failure.",
+    "deeper": "Two writes may arrive in one read, and one write may require several reads. A length prefix lets a receiver accumulate exactly one message. A TCP acknowledgement also does not prove an application committed an operation.",
+    "difficulty": "Medium",
+    "tags": [
+      "TCP",
+      "framing"
+    ]
+  },
+  {
+    "id": "q-os-10",
+    "group": "OS & networking",
+    "title": "Why might an application use UDP?",
+    "answer": "UDP preserves datagram boundaries with minimal transport machinery. Applications can choose how to handle loss, reordering, duplicate packets and congestion.",
+    "deeper": "In live audio, playing a later frame can be more useful than waiting for an old one. QUIC builds reliable streams and congestion control above UDP, illustrating that the application's transport behavior depends on the full protocol stack.",
+    "difficulty": "Easy",
+    "tags": [
+      "UDP",
+      "transport"
+    ]
+  },
+  {
+    "id": "q-os-11",
+    "group": "OS & networking",
+    "title": "What does DNS resolution do before an HTTPS request?",
+    "answer": "DNS turns the hostname into records that can identify reachable addresses. The client or recursive resolver may already have a valid cached result.",
+    "deeper": "On a miss, the recursive resolver follows referrals and obtains an authoritative answer. The resulting address may belong to a CDN or load balancer. DNS resolution alone does not authenticate the destination server.",
+    "difficulty": "Easy",
+    "tags": [
+      "DNS",
+      "resolution"
+    ]
+  },
+  {
+    "id": "q-os-12",
+    "group": "OS & networking",
+    "title": "What does the TLS handshake achieve in a typical HTTPS connection?",
+    "answer": "The client and server agree on cryptographic parameters and establish keys. The client normally verifies that the server's certificate chain and identity are valid for the requested hostname.",
+    "deeper": "Encrypted and authenticated records then protect application traffic to the TLS endpoint. A reverse proxy that terminates TLS handles plaintext there and may establish its own authenticated TLS connection to the backend.",
+    "difficulty": "Medium",
+    "tags": [
+      "TLS",
+      "HTTPS"
+    ]
+  },
+  {
+    "id": "q-os-13",
+    "group": "OS & networking",
+    "title": "What happens between entering an HTTPS URL and receiving the first response?",
+    "answer": "The browser checks relevant caches, resolves the host when needed, establishes or reuses a secure connection, and sends an HTTP request. A server or intermediary returns a response.",
+    "deeper": "On a new HTTP/2 connection, TCP setup and TLS negotiation precede the request. HTTP/3 runs over QUIC. A CDN hit can satisfy the request before it reaches the application's database.",
+    "difficulty": "Medium",
+    "tags": [
+      "HTTP",
+      "request lifecycle"
+    ]
+  },
+  {
+    "id": "q-os-14",
+    "group": "OS & networking",
+    "title": "How do a forward proxy and a reverse proxy differ?",
+    "answer": "A forward proxy accepts client traffic and contacts destinations on those clients' behalf. A reverse proxy receives traffic on behalf of one or more origin services.",
+    "deeper": "A corporate proxy can route outbound employee requests. A reverse proxy can terminate TLS, route paths to services and balance traffic. Treat forwarding headers as trustworthy only when supplied through a trusted proxy configuration.",
+    "difficulty": "Easy",
+    "tags": [
+      "proxies",
+      "routing"
+    ]
+  },
+  {
+    "id": "q-os-15",
+    "group": "OS & networking",
+    "title": "Why can reusing HTTP connections reduce latency?",
+    "answer": "Reuse can avoid repeated transport setup and TLS negotiation. Multiplexed protocols can carry multiple concurrent request streams on one connection.",
+    "deeper": "HTTP/2 multiplexes streams over TCP. Loss of a TCP segment can delay all streams waiting for later bytes on that connection. QUIC separates stream delivery so loss on one stream does not impose that same ordering dependency on the others.",
+    "difficulty": "Medium",
+    "tags": [
+      "HTTP/2",
+      "connections"
+    ]
+  },
+  {
+    "id": "q-os-16",
+    "group": "OS & networking",
+    "title": "A service reports too many open files. What would you check?",
+    "answer": "Inspect the process's file descriptor limit and the types and counts of open descriptors. Sockets, files and pipes all consume them.",
+    "deeper": "If socket counts climb after requests complete, inspect timeout and close paths and connection-pool lifetimes. Compare sustained workload and descriptor growth after correcting the leak before deciding whether to raise the limit.",
+    "difficulty": "Medium",
+    "tags": [
+      "Linux",
+      "resource limits"
+    ]
+  },
+  {
+    "id": "q-ml-01",
+    "group": "AI & ML",
+    "title": "How do supervised, unsupervised and reinforcement learning differ?",
+    "answer": "Supervised learning fits predictions to labeled examples. Unsupervised learning discovers structure without target labels. Reinforcement learning trains a policy through actions, rewards and their consequences.",
+    "deeper": "Predicting expense categories from manually tagged transactions is supervised. Grouping similar merchants from purchase patterns is unsupervised. Learning how to allocate resources from delayed rewards is a reinforcement-learning formulation.",
+    "difficulty": "Easy",
+    "tags": [
+      "learning paradigms",
+      "basics"
+    ]
+  },
+  {
+    "id": "q-ml-02",
+    "group": "AI & ML",
+    "title": "Why split data into training, validation and test sets?",
+    "answer": "Fit model parameters on training data, choose settings using validation data, and estimate final generalization on a held-out test set. Make the split resemble the intended deployment.",
+    "deeper": "For next month's expense prediction, test on a later time period. Fit the scaler only on training rows. If the same user appears many times, decide whether the product must generalize to future activity or to entirely new users.",
+    "difficulty": "Easy",
+    "tags": [
+      "data splits",
+      "leakage"
+    ]
+  },
+  {
+    "id": "q-ml-03",
+    "group": "AI & ML",
+    "title": "A classifier has 99% accuracy on rare fraud. Is it useful?",
+    "answer": "Compare it with a baseline and inspect the confusion matrix. If only 1% of transactions are fraudulent, predicting every transaction as legitimate also yields 99% accuracy.",
+    "deeper": "Precision asks how many alerts are genuine. Recall asks how many genuine cases were detected. Pick the decision threshold on validation data using the cost of missed fraud and the team's capacity to investigate alerts.",
+    "difficulty": "Easy",
+    "tags": [
+      "classification",
+      "metrics"
+    ]
+  },
+  {
+    "id": "q-ml-04",
+    "group": "AI & ML",
+    "title": "What does overfitting look like, and what would you try?",
+    "answer": "Overfitting means learned patterns generalize poorly. Strong training performance with weaker performance on a representative validation set is a clue. Compare against a simple baseline first.",
+    "deeper": "Look for leakage or a distribution mismatch before changing the model. Try regularization, early stopping, simpler features or more representative training data. Re-evaluate using the same split strategy.",
+    "difficulty": "Easy",
+    "tags": [
+      "generalization",
+      "regularization"
+    ]
+  },
+  {
+    "id": "q-ml-05",
+    "group": "AI & ML",
+    "title": "What are backpropagation and gradient descent doing?",
+    "answer": "Backpropagation uses the chain rule to compute derivatives of the loss with respect to network parameters. An optimizer uses those gradients to update the parameters.",
+    "deeper": "A training step performs a forward pass, computes a loss such as cross-entropy, backpropagates gradients and applies an update. A learning rate that is too high can make the loss oscillate or diverge.",
+    "difficulty": "Medium",
+    "tags": [
+      "deep learning",
+      "optimization"
+    ]
+  },
+  {
+    "id": "q-ml-06",
+    "group": "AI & ML",
+    "title": "How does self-attention help a transformer interpret a token?",
+    "answer": "Each token produces a query, key and value representation. Its query scores eligible keys, and those scores weight the values used to build its contextual representation.",
+    "deeper": "In a sentence containing “bank” and “river,” attention can draw information from nearby or distant tokens. In a causal language model, a mask prevents a position from attending to future tokens during training.",
+    "difficulty": "Medium",
+    "tags": [
+      "transformers",
+      "attention"
+    ]
+  },
+  {
+    "id": "q-ml-07",
+    "group": "AI & ML",
+    "title": "How does an autoregressive LLM generate an answer?",
+    "answer": "It tokenizes the input, predicts a distribution over the next token, chooses one according to a decoding rule, and repeats until a stopping condition is met.",
+    "deeper": "Greedy decoding chooses the highest-probability token at each step. Sampling can produce different continuations. A fluent sequence can still be factually wrong because the training objective rewards plausible next tokens.",
+    "difficulty": "Easy",
+    "tags": [
+      "LLMs",
+      "decoding"
+    ]
+  },
+  {
+    "id": "q-ml-08",
+    "group": "AI & ML",
+    "title": "What is an embedding, and what does a vector search score mean?",
+    "answer": "An embedding maps an item to a vector. A similarity measure ranks items based on the geometry learned by the embedding model.",
+    "deeper": "A search for “meal reimbursement” may retrieve a paragraph headed “food allowance.” Use compatible query and document encoders and a matching distance metric. Treat a high score as a retrieval signal that still needs evaluation.",
+    "difficulty": "Easy",
+    "tags": [
+      "embeddings",
+      "similarity"
+    ]
+  },
+  {
+    "id": "q-ml-09",
+    "group": "AI & ML",
+    "title": "When would you choose approximate nearest-neighbor search?",
+    "answer": "Choose it when scanning all vectors cannot meet the latency or throughput goal. An approximate index exchanges some retrieval recall for lower query cost.",
+    "deeper": "Compare approximate results with an exact top-k reference on representative queries. Tune index and search parameters, include metadata filters in the benchmark, and measure index memory, update cost and recall together.",
+    "difficulty": "Medium",
+    "tags": [
+      "vector databases",
+      "retrieval"
+    ]
+  },
+  {
+    "id": "q-ml-10",
+    "group": "AI & ML",
+    "title": "Walk through a RAG request for an internal policy assistant.",
+    "answer": "Authenticate the user, retrieve relevant passages they may access, and supply the question and passages to the generator. Return an answer with source references and a fallback for insufficient evidence.",
+    "deeper": "At ingestion, chunk documents and store document IDs, versions and access metadata with their representations. At query time, apply access constraints in retrieval and check citations against the returned passages.",
+    "difficulty": "Medium",
+    "tags": [
+      "RAG",
+      "backend integration"
+    ]
+  },
+  {
+    "id": "q-ml-11",
+    "group": "AI & ML",
+    "title": "What makes a prompt change an engineering change?",
+    "answer": "A prompt changes system behavior. Give it a clear task, input boundaries and an output contract, then version and evaluate it against representative cases.",
+    "deeper": "For expense categorization, allow a defined list of labels and an unknown option. Test ambiguous descriptions and missing amounts. Validate the returned structure in application code and handle unexpected output explicitly.",
+    "difficulty": "Easy",
+    "tags": [
+      "prompting",
+      "validation"
+    ]
+  },
+  {
+    "id": "q-ml-12",
+    "group": "AI & ML",
+    "title": "How would you evaluate a RAG system when answers look convincing?",
+    "answer": "Evaluate retrieval and generation separately. Measure whether relevant evidence reaches the prompt, whether the answer follows that evidence, and whether it solves the user's task.",
+    "deeper": "Use labeled queries with expected sources, plus unanswerable and access-restricted cases. If recall at k is low, improve retrieval first. If evidence is present and the answer contradicts it, inspect prompting, model behavior and abstention.",
+    "difficulty": "Hard",
+    "tags": [
+      "evaluation",
+      "RAG"
+    ]
+  },
+  {
+    "id": "q-ml-13",
+    "group": "AI & ML",
+    "title": "When would you use retrieval versus fine-tuning?",
+    "answer": "Retrieval supplies external material at request time and can reflect changing facts. Fine-tuning changes model parameters using examples to improve learned behavior for a task.",
+    "deeper": "Use retrieval for frequently updated policy text with citations. Consider fine-tuning for a stable output convention when a prompt baseline underperforms on held-out examples. A system can combine them and evaluate each contribution.",
+    "difficulty": "Medium",
+    "tags": [
+      "fine-tuning",
+      "RAG"
+    ]
+  },
+  {
+    "id": "q-ml-14",
+    "group": "AI & ML",
+    "title": "How would you release a new model behind an existing API?",
+    "answer": "Version the model, preprocessing, dependencies and output contract together. Test against a held-out set, then use a small rollout with quality and operational thresholds and a working rollback.",
+    "deeper": "A registry can record a model version and its provenance. A shadow deployment can compare predictions on live-shaped input before serving them. Monitor p95 latency and errors immediately, then evaluate business outcomes when labels arrive.",
+    "difficulty": "Medium",
+    "tags": [
+      "MLOps",
+      "serving"
+    ]
+  },
+  {
+    "id": "q-ml-15",
+    "group": "AI & ML",
+    "title": "What is the difference between data drift and concept drift?",
+    "answer": "Data drift is a change in the distribution of inputs. Concept drift is a change in the relationship between inputs and targets. Either can affect production quality.",
+    "deeper": "A new merchant changes transaction descriptions and may shift input statistics. A reimbursement policy change can alter the correct label on an unchanged description. Use delayed labels and slice-level errors to establish whether predictive quality changed.",
+    "difficulty": "Medium",
+    "tags": [
+      "monitoring",
+      "drift"
+    ]
+  },
+  {
+    "id": "q-ml-16",
+    "group": "AI & ML",
+    "title": "How would you keep a model-backed API usable during a traffic spike?",
+    "answer": "Separate web request handling from inference capacity. Bound admission, concurrency, input size and deadlines, and monitor queue delay as well as model execution time.",
+    "deeper": "For interactive work, reject early or offer a defined fallback when capacity runs out. For batch categorization, return a job ID and queue the work. Batching can improve throughput while increasing how long an individual request waits.",
+    "difficulty": "Hard",
+    "tags": [
+      "inference",
+      "backpressure"
+    ]
+  },
+  {
+    "id": "q-ml-17",
+    "group": "AI & ML",
+    "title": "Why can training and serving disagree for the same record?",
+    "answer": "Training-serving skew appears when feature computation, source data, preprocessing versions or available information differ between model development and inference.",
+    "deeper": "If training uses a customer's final monthly total but the API predicts mid-month, a useful offline feature is unavailable in production. Rebuild historical features as of prediction time and compare the offline and online paths on identical records.",
+    "difficulty": "Medium",
+    "tags": [
+      "features",
+      "training-serving skew"
+    ]
+  },
+  {
+    "id": "q-behavior-01",
+    "group": "Behavioral",
+    "title": "Tell me about a time you corrected a wrong assumption.",
+    "answer": "A real example from my SQL practice was assuming that a left join always returns exactly as many rows as its left table. I had overlooked the case where one left row matches several right rows.",
+    "deeper": "Complete the STAR story with the exercise you actually did and the result you observed. A follow-up demonstration can use one department with two employees and one empty department. Starting from departments, the left join returns three rows.",
+    "difficulty": "Easy",
+    "tags": [
+      "STAR",
+      "learning"
+    ]
+  },
+  {
+    "id": "q-behavior-02",
+    "group": "Behavioral",
+    "title": "Describe a project where your contribution was smaller than the final product suggests.",
+    "answer": "My finance project involved substantial AI assistance. I would describe which parts I implemented, which parts were suggested, and which I can now explain or rebuild independently.",
+    "deeper": "Pick one actual endpoint and trace its input, business rule and database effect. If you cannot explain a section, identify it directly. Only claim a later independent rebuild once you have done it and can show the change.",
+    "difficulty": "Medium",
+    "tags": [
+      "STAR",
+      "ownership"
+    ]
+  },
+  {
+    "id": "q-behavior-03",
+    "group": "Behavioral",
+    "title": "Tell me about a disagreement over a technical decision.",
+    "answer": "Give the decision, the two reasons that mattered, the evidence each person brought, and how the team reached a choice. State your personal contribution and the observed result.",
+    "deeper": "A small coursework decision is enough. For a database choice, explain the actual access patterns and constraints discussed. If you changed your mind, name the information that changed it. Avoid attributing motives to the other person.",
+    "difficulty": "Medium",
+    "tags": [
+      "STAR",
+      "collaboration"
+    ]
+  },
+  {
+    "id": "q-behavior-04",
+    "group": "Behavioral",
+    "title": "Give an example of learning a difficult tool.",
+    "answer": "When I moved from Python to Java, the unfamiliar syntax slowed me down. I spent time practicing it and became more comfortable writing Java. I can distinguish that progress from the Java topics I still need to study.",
+    "deeper": "Choose one short problem you genuinely worked through in both languages. Explain the specific obstacle, what you tried and how you could tell you understood the Java version. Save topics such as HashMap internals for follow-up if relevant.",
+    "difficulty": "Easy",
+    "tags": [
+      "STAR",
+      "adaptability"
+    ]
+  },
+  {
+    "id": "q-behavior-05",
+    "group": "Behavioral",
+    "title": "How did you manage competing deadlines?",
+    "answer": "Describe the two deliverables, their deadlines and consequences. Explain what you prioritized, what you communicated early and what actually happened to both commitments.",
+    "deeper": "A lab submission and a team deliverable can work. Describe the trade-off plainly if one slipped. A useful result is a revised delivery agreement or a key requirement completed on time, provided that is what happened.",
+    "difficulty": "Medium",
+    "tags": [
+      "STAR",
+      "prioritization"
+    ]
+  },
+  {
+    "id": "q-behavior-06",
+    "group": "Behavioral",
+    "title": "Tell me about a time you received critical feedback.",
+    "answer": "Name the specific behavior or error someone pointed out, how you checked the feedback, what you changed, and what evidence showed whether the change helped.",
+    "deeper": "A mock interview correction counts. For example, distinguish answering an overload question correctly from explaining why Java selects an overload at compile time. Describe a later retest only if it happened.",
+    "difficulty": "Easy",
+    "tags": [
+      "STAR",
+      "feedback"
+    ]
+  },
+  {
+    "id": "q-behavior-07",
+    "group": "Behavioral",
+    "title": "Describe how you approached a confusing bug.",
+    "answer": "Give the observable symptom and one reproducible input. Explain which layer you investigated, the hypothesis you tested, the correction and the verification.",
+    "deeper": "For a wrong SQL count, trace the rows before aggregation and check which join multiplies them. Tell the story around the actual evidence that changed your diagnosis. A deliberately small fixture can demonstrate the failure clearly.",
+    "difficulty": "Medium",
+    "tags": [
+      "STAR",
+      "debugging"
+    ]
+  },
+  {
+    "id": "q-behavior-08",
+    "group": "Behavioral",
+    "title": "Tell me about an outcome that fell short of your goal.",
+    "answer": "State the goal and the actual outcome, own one decision that contributed, and describe the adjustment you made or plan to test. Make clear which part has already happened.",
+    "deeper": "A project you could run but could not fully explain is a specific learning outcome. Follow it with one concrete independent task, such as rebuilding a query from memory, and an honest account of your present result.",
+    "difficulty": "Medium",
+    "tags": [
+      "STAR",
+      "accountability"
+    ]
+  },
+  {
+    "id": "q-behavior-09",
+    "group": "Behavioral",
+    "title": "Describe an unclear requirement you helped clarify.",
+    "answer": "Give the original request, the ambiguous decision it left open, the question you asked, and how the answer changed a deliverable or acceptance check.",
+    "deeper": "If a report needed “active users,” daily visitors and paying subscribers are different definitions. Use a genuine example and describe the sample record, sketch or test that made the agreed meaning concrete.",
+    "difficulty": "Medium",
+    "tags": [
+      "STAR",
+      "requirements"
+    ]
+  },
+  {
+    "id": "q-behavior-10",
+    "group": "Behavioral",
+    "title": "How have you helped a teammate who was stuck?",
+    "answer": "Explain what the teammate was trying to do, how you learned where they were stuck, what you contributed, and what they could do afterward.",
+    "deeper": "Help may be pairing on a failing test, sharing a relevant reference or writing down a setup step. Distinguish the work you did together from the teammate's own fix and give credit accurately.",
+    "difficulty": "Easy",
+    "tags": [
+      "STAR",
+      "teamwork"
+    ]
+  },
+  {
+    "id": "q-behavior-11",
+    "group": "Behavioral",
+    "title": "When did you improve a process, even on a small project?",
+    "answer": "Describe the recurring friction, one change within your control, and a before-and-after observation. A repeatable manual check can count as a process improvement.",
+    "deeper": "For example, a setup note can make a project reproducible on a second machine. State whether anyone actually used it and what happened. A precise qualitative outcome is better evidence than an invented percentage.",
+    "difficulty": "Easy",
+    "tags": [
+      "STAR",
+      "improvement"
+    ]
+  },
+  {
+    "id": "q-behavior-12",
+    "group": "Behavioral",
+    "title": "Tell me about working with limited time or resources.",
+    "answer": "Identify the constraint, the minimum useful result and the part you chose to defer. Explain what made the delivered portion usable and how you communicated the scope.",
+    "deeper": "A small CRUD feature with validation and a demonstrable database write may be a stronger release than several unfinished features. Use the real scope and state which checks you completed by the deadline.",
+    "difficulty": "Medium",
+    "tags": [
+      "STAR",
+      "scope"
+    ]
+  },
+  {
+    "id": "q-behavior-13",
+    "group": "Behavioral",
+    "title": "Describe a time you raised a risk early.",
+    "answer": "Name what you observed, who could be affected and how you communicated the risk and a practical next step. Close with the decision or response that followed.",
+    "deeper": "If you discovered inconsistent sample data, include one concrete mismatch and its effect on testing. Clearly separate what the evidence showed from what you thought might happen.",
+    "difficulty": "Medium",
+    "tags": [
+      "STAR",
+      "communication"
+    ]
+  },
+  {
+    "id": "q-behavior-14",
+    "group": "Behavioral",
+    "title": "How would you respond if you introduced a regression just before a demo?",
+    "answer": "I would tell the team what broke, reproduce the problem, and decide whether reverting or fixing it gives the safest demonstrable result in the time available. Then I would verify the affected flow.",
+    "deeper": "This is a hypothetical answer. For a past-tense follow-up, describe a real incident with the user impact, timeline and test added afterward. If a workaround leaves a problem open, state who owns the follow-up.",
+    "difficulty": "Medium",
+    "tags": [
+      "judgment",
+      "accountability"
+    ]
+  },
+  {
+    "id": "q-behavior-15",
+    "group": "Behavioral",
+    "title": "Tell me about explaining a technical concept to someone new to it.",
+    "answer": "State what the other person needed to understand, the example you used and how you checked whether the explanation landed.",
+    "deeper": "For a join, two tiny tables and a predicted output can reveal confusion faster than a definition. In a real story, give the listener's actual follow-up or use of the concept as your result.",
+    "difficulty": "Easy",
+    "tags": [
+      "STAR",
+      "communication"
+    ]
+  },
+  {
+    "id": "q-behavior-16",
+    "group": "Behavioral",
+    "title": "How do you handle a question you cannot answer in an interview?",
+    "answer": "I say which part I know, mark the part I am unsure about, and reason through a small example aloud. If a detail depends on the implementation, I explain how I would verify it.",
+    "deeper": "For a HashMap collision, explain key equality and shared buckets first. If a precise treeification threshold escapes you, say so and continue with the behavior you can justify. A concrete boundary of knowledge keeps the discussion productive.",
+    "difficulty": "Easy",
+    "tags": [
+      "uncertainty",
+      "interviews"
+    ]
+  },
+  {
+    "id": "q-hr-01",
+    "group": "HR",
+    "title": "Tell me about yourself in one minute.",
+    "answer": "I’m a B.Tech graduate in AI and ML. I started programming in Python, moved to Java, and am preparing for backend roles through Java and PostgreSQL practice. My next milestone is a Spring Boot service I can build and explain independently.",
+    "deeper": "For a particular opening, finish with one responsibility from its description and your strongest relevant example. Update the project sentence as your work progresses. Rehearse aloud and leave room for follow-up.",
+    "difficulty": "Easy",
+    "tags": [
+      "introduction",
+      "fresher"
+    ]
+  },
+  {
+    "id": "q-hr-02",
+    "group": "HR",
+    "title": "Why backend engineering after an AI and ML degree?",
+    "answer": "Working with Java and SQL gave me a concrete direction. I want to learn how requests become reliable database changes and how to test that behavior. Backend skills also apply to serving models and retrieving data for AI features.",
+    "deeper": "Pick one area you can discuss immediately, such as how a join handles missing rows. If the job includes AI, connect your backend goal to one actual responsibility in the posting.",
+    "difficulty": "Easy",
+    "tags": [
+      "motivation",
+      "career direction"
+    ]
+  },
+  {
+    "id": "q-hr-03",
+    "group": "HR",
+    "title": "Why are you interested in this company?",
+    "answer": "Connect one verifiable product or engineering problem to one responsibility in the job and a reason it interests you. Give a concrete skill or experience you can bring to that work.",
+    "deeper": "Read the job description and a first-party product or engineering page before answering. For a payments role, transaction correctness may be a genuine point of interest. Only use that example when it fits the employer.",
+    "difficulty": "Easy",
+    "tags": [
+      "role fit",
+      "research"
+    ]
+  },
+  {
+    "id": "q-hr-04",
+    "group": "HR",
+    "title": "Why should we consider you for a fresher role?",
+    "answer": "My starting strengths are Java fundamentals, PostgreSQL practice and a willingness to show how I reach an answer. I’m looking for junior backend work where I can build small, testable features and learn from code review.",
+    "deeper": "Strengthen this with one current piece of evidence. A query you can write during the interview or a tested endpoint you can run is more convincing than a list of technologies.",
+    "difficulty": "Easy",
+    "tags": [
+      "strengths",
+      "evidence"
+    ]
+  },
+  {
+    "id": "q-hr-05",
+    "group": "HR",
+    "title": "What is one development area you are actively working on?",
+    "answer": "SQL syntax under time pressure is a current development area for me. I’m working on writing grouped queries from memory and checking the result on small datasets, especially when conditions belong in HAVING.",
+    "deeper": "If asked for progress, give your most recent actual result. For example, explain why a department count filter follows grouping, then write the query on the spot.",
+    "difficulty": "Easy",
+    "tags": [
+      "self-awareness",
+      "learning"
+    ]
+  },
+  {
+    "id": "q-hr-06",
+    "group": "HR",
+    "title": "Why are you still applying after receiving an offer?",
+    "answer": "I received a TCS Digital offer and, as of my latest update, was awaiting a joining date. I’m continuing my preparation and considering roles that fit my interest in backend development.",
+    "deeper": "Confirm the current offer and joining status before each interview. Answer questions about any commitments plainly, and describe why this particular role interests you on its own terms.",
+    "difficulty": "Medium",
+    "tags": [
+      "offers",
+      "career history"
+    ]
+  },
+  {
+    "id": "q-hr-07",
+    "group": "HR",
+    "title": "How have you used the time since graduation?",
+    "answer": "I’ve been practicing Java and SQL and identifying the areas where I need independent hands-on experience. My current plan progresses from PostgreSQL to Java revision and then Spring Boot project work.",
+    "deeper": "Add dates and one demonstrable exercise from your own records. Distinguish courses, personal study and paid employment clearly. Present a project as planned, in progress or completed according to its actual state.",
+    "difficulty": "Medium",
+    "tags": [
+      "career history",
+      "growth"
+    ]
+  },
+  {
+    "id": "q-hr-08",
+    "group": "HR",
+    "title": "What are your salary expectations?",
+    "answer": "I’d like to understand the compensation range for this entry-level role and its responsibilities. I’m open to discussing the full package alongside the opportunity to contribute and grow.",
+    "deeper": "If a figure is required, give a range you researched for that location and employer. Ask what is fixed, variable or conditional so you can compare offers consistently. Decide your own acceptable terms before the call.",
+    "difficulty": "Easy",
+    "tags": [
+      "compensation",
+      "negotiation"
+    ]
+  },
+  {
+    "id": "q-hr-09",
+    "group": "HR",
+    "title": "When can you join?",
+    "answer": "Give the earliest date you can realistically commit to after accounting for existing obligations and any signed terms. If the date is provisional, state what needs confirming and when you can confirm it.",
+    "deeper": "Check the calendar before the call. If the recruiter needs an earlier date, explain any real flexibility. A self-imposed study deadline and an employer's confirmed joining commitment serve different purposes.",
+    "difficulty": "Easy",
+    "tags": [
+      "availability",
+      "commitments"
+    ]
+  },
+  {
+    "id": "q-hr-10",
+    "group": "HR",
+    "title": "Are you willing to relocate or work hybrid?",
+    "answer": "Answer for the specific location and work arrangement. State what you can accept now and what details you need, such as office frequency or relocation timing.",
+    "deeper": "A direct answer can distinguish two cities or two arrangements if your preferences differ. Ask for the actual office and schedule when those details affect the decision.",
+    "difficulty": "Easy",
+    "tags": [
+      "location",
+      "working arrangements"
+    ]
+  },
+  {
+    "id": "q-hr-11",
+    "group": "HR",
+    "title": "Where do you want to be in three years?",
+    "answer": "I want to be able to own a backend feature from requirements through deployment, explain its data model, and diagnose it in production. Over time I’d like to apply that foundation to AI-backed services as well.",
+    "deeper": "Describe the next two capabilities you need, such as writing integration tests and tracing a slow query. Adjust the answer to the engineering path of the role you are interviewing for.",
+    "difficulty": "Easy",
+    "tags": [
+      "career goals",
+      "ownership"
+    ]
+  },
+  {
+    "id": "q-hr-12",
+    "group": "HR",
+    "title": "How would you describe your use of AI in a project?",
+    "answer": "I used AI substantially on a finance project. I would identify the parts where I used it, show what I verified myself, and talk through the behavior I understand today.",
+    "deeper": "Prepare one honest walkthrough before an interview. If you independently rebuild a feature later, keep the commit and tests. Distinguish assisted development, personal understanding and independently verified work.",
+    "difficulty": "Medium",
+    "tags": [
+      "integrity",
+      "project discussion"
+    ]
+  },
+  {
+    "id": "q-hr-13",
+    "group": "HR",
+    "title": "What kind of team helps you do your best work?",
+    "answer": "For a first backend role, I value clear acceptance criteria, code review that explains trade-offs and the chance to own a small feature. I can contribute by asking specific questions and sharing progress early.",
+    "deeper": "Ask the interviewer how a new engineer's first change reaches production. The answer often shows how the team handles review, testing and collaboration. Tailor your response to your genuine working preferences.",
+    "difficulty": "Easy",
+    "tags": [
+      "collaboration",
+      "team fit"
+    ]
+  },
+  {
+    "id": "q-hr-14",
+    "group": "HR",
+    "title": "How do you assess whether you have actually learned something?",
+    "answer": "I try a short task without notes, check the result, and explain why it works. A topic like SQL joins gives me an observable test because I can predict the rows before running the query.",
+    "deeper": "Give a fresh example if asked. Predict the number of rows after joining a department to its employees, then explain the effects of duplicate matches and an empty department.",
+    "difficulty": "Easy",
+    "tags": [
+      "learning",
+      "independence"
+    ]
+  },
+  {
+    "id": "q-hr-15",
+    "group": "HR",
+    "title": "What other roles are you considering?",
+    "answer": "I’m focusing on junior software and backend roles that use programming, data modeling and APIs. I’m also interested in AI-adjacent roles where those backend responsibilities are a real part of the work.",
+    "deeper": "Share actual interview stages or deadlines when relevant. Keep the focus on your selection criteria and this opportunity. Update the answer if your priorities or commitments change.",
+    "difficulty": "Easy",
+    "tags": [
+      "job search",
+      "role fit"
+    ]
+  },
+  {
+    "id": "q-hr-16",
+    "group": "HR",
+    "title": "What questions do you have for us?",
+    "answer": "What would a successful first three months look like for a junior engineer on this team? Could you walk me through how a recent backend change went from an issue to production?",
+    "deeper": "Pick one follow-up from their answer. If they mention on-call, ask how junior engineers learn incident response. If they mention a model-backed feature, ask who owns its API, quality evaluation and monitoring.",
+    "difficulty": "Easy",
+    "tags": [
+      "interviewer questions",
+      "onboarding"
+    ]
+  }
+]

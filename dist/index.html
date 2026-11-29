@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8faff">
+<meta name="description" content="Folio is a personal study journal for backend engineering, algorithms and interview practice.">
+<title>Today · Folio</title>
+<link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="preload" href="./data/desk.json" as="fetch" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="./assets/fonts/google-sans-latin.woff" crossorigin>
+<link rel="modulepreload" href="./app.js">
+<link rel="modulepreload" href="./engine.js">
+<link rel="modulepreload" href="./icons.js">
+<link rel="modulepreload" href="./focus.js">
+<link rel="modulepreload" href="./study-view.js">
+<link rel="stylesheet" href="./style.css">
+<script>try{const t=localStorage.getItem('folio-theme');document.documentElement.dataset.theme=t||((matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light')}catch{}</script>
+<style>:root[data-theme=dark]{background:#000;color-scheme:dark}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="header"><div class="headwrap"><a class="brand" href="#today"><img src="./assets/mark.svg" width="33" height="33" alt="">Folio</a></div>
+</header>
+<main id="main" tabindex="-1">
+<p class="loading">Opening your journal…</p>
+</main>
+<footer id="footer">
+</footer>
+<dialog id="sheet">
+<div id="sheet-body">
+</div>
+</dialog>
+<a id="clock-shortcut" href="#focus" hidden></a>
+<div id="notice" aria-live="polite">
+</div>
+<noscript>Enable JavaScript to open your study journal.</noscript>
+<script type="module" src="./app.js">
+</script>
+</body>
+</html>

@@ -1,0 +1,2310 @@
+[
+  {
+    "id": "ai-problem-framing",
+    "title": "From product problem to ML task",
+    "group": "ML foundations",
+    "checklist": [
+      "Identify the prediction unit, the decision it supports and when its label becomes available.",
+      "Choose regression, classification or clustering for three concrete tasks.",
+      "Compare a learned model with a constant prediction and an existing business rule."
+    ],
+    "resources": [
+      {
+        "title": "Google ML · Problem framing",
+        "url": "https://developers.google.com/machine-learning/problem-framing"
+      },
+      {
+        "title": "scikit-learn · Dummy classifier",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html"
+      }
+    ],
+    "difficulty": "Easy",
+    "phase": 1,
+    "children": [
+      {
+        "id": "ai-problem-framing-decision-and-prediction-target",
+        "title": "Decision and prediction target",
+        "children": [
+          {
+            "id": "ai-problem-framing-decision-and-prediction-target-write-the-action-a-prediction-will-trigger",
+            "title": "Write the action a prediction will trigger"
+          },
+          {
+            "id": "ai-problem-framing-decision-and-prediction-target-define-one-training-row-and-the-time",
+            "title": "Define one training row and the time of prediction"
+          },
+          {
+            "id": "ai-problem-framing-decision-and-prediction-target-specify-when-the-target-becomes-observable",
+            "title": "Specify when the target becomes observable"
+          }
+        ],
+        "sources": [
+          {
+            "title": "developers.google.com",
+            "url": "https://developers.google.com/machine-learning/problem-framing"
+          }
+        ]
+      },
+      {
+        "id": "ai-problem-framing-learning-objective",
+        "title": "Learning objective",
+        "children": [
+          {
+            "id": "ai-problem-framing-learning-objective-frame-ticket-routing-as-multiclass-classification",
+            "title": "Frame ticket routing as multiclass classification"
+          },
+          {
+            "id": "ai-problem-framing-learning-objective-frame-time-to-resolution-as-regression",
+            "title": "Frame time-to-resolution as regression"
+          },
+          {
+            "id": "ai-problem-framing-learning-objective-choose-clustering-for-a-task-with-unlabeled",
+            "title": "Choose clustering for a task with unlabeled examples"
+          }
+        ],
+        "sources": [
+          {
+            "title": "developers.google.com",
+            "url": "https://developers.google.com/machine-learning/problem-framing"
+          }
+        ]
+      },
+      {
+        "id": "ai-problem-framing-baseline-and-success-criteria",
+        "title": "Baseline and success criteria",
+        "children": [
+          {
+            "id": "ai-problem-framing-baseline-and-success-criteria-fit-a-most-frequent-class-baseline",
+            "title": "Fit a most-frequent-class baseline"
+          },
+          {
+            "id": "ai-problem-framing-baseline-and-success-criteria-evaluate-a-hand-written-routing-rule-on",
+            "title": "Evaluate a hand-written routing rule on the same cases"
+          },
+          {
+            "id": "ai-problem-framing-baseline-and-success-criteria-set-a-minimum-improvement-tied-to-review",
+            "title": "Set a minimum improvement tied to review workload"
+          }
+        ],
+        "sources": [
+          {
+            "title": "scikit-learn.org",
+            "url": "https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-data-splits",
+    "title": "Splits, leakage and generalization",
+    "group": "ML foundations",
+    "checklist": [
+      "Choose random, grouped or chronological splits for a customer dataset.",
+      "Find features built using information unavailable at prediction time.",
+      "Use validation for model selection and reserve the test set for a final estimate."
+    ],
+    "resources": [
+      {
+        "title": "scikit-learn · Cross-validation",
+        "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+      },
+      {
+        "title": "scikit-learn · Common pitfalls",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      }
+    ],
+    "difficulty": "Easy",
+    "phase": 1,
+    "children": [
+      {
+        "id": "ai-data-splits-holdout-design",
+        "title": "Holdout design",
+        "children": [
+          {
+            "id": "ai-data-splits-holdout-design-assign-separate-training-validation-and-test-roles",
+            "title": "Assign separate training, validation and test roles"
+          },
+          {
+            "id": "ai-data-splits-holdout-design-reserve-the-test-set-before-comparing-candidate",
+            "title": "Reserve the test set before comparing candidate models"
+          },
+          {
+            "id": "ai-data-splits-holdout-design-check-rare-label-counts-across-splits",
+            "title": "Check rare label counts across splits"
+          }
+        ],
+        "sources": [
+          {
+            "title": "scikit-learn.org",
+            "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-data-splits-groups-and-time",
+        "title": "Groups and time",
+        "children": [
+          {
+            "id": "ai-data-splits-groups-and-time-keep-all-records-from-one-customer-in",
+            "title": "Keep all records from one customer in a single group split"
+          },
+          {
+            "id": "ai-data-splits-groups-and-time-use-an-expanding-training-window-for-a",
+            "title": "Use an expanding training window for a time-based task"
+          },
+          {
+            "id": "ai-data-splits-groups-and-time-add-a-time-gap-when-target-label",
+            "title": "Add a time gap when target-label windows overlap"
+          }
+        ],
+        "sources": [
+          {
+            "title": "scikit-learn.org",
+            "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-data-splits-leakage-audit",
+        "title": "Leakage audit",
+        "children": [
+          {
+            "id": "ai-data-splits-leakage-audit-identify-a-feature-derived-after-the-prediction",
+            "title": "Identify a feature derived after the prediction timestamp"
+          },
+          {
+            "id": "ai-data-splits-leakage-audit-fit-scaling-and-imputation-using-each-training",
+            "title": "Fit scaling and imputation using each training fold"
+          },
+          {
+            "id": "ai-data-splits-leakage-audit-detect-duplicate-records-shared-across-split-boundaries",
+            "title": "Detect duplicate records shared across split boundaries"
+          }
+        ],
+        "sources": [
+          {
+            "title": "scikit-learn.org",
+            "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-feature-pipelines",
+    "title": "Feature preparation and pipelines",
+    "group": "ML foundations",
+    "checklist": [
+      "Impute a numeric feature and encode a categorical feature with unseen values.",
+      "Fit preprocessing on training folds and apply the same transformations at inference.",
+      "Explain how scaling affects distance-based models and regularized linear models."
+    ],
+    "resources": [
+      {
+        "title": "scikit-learn · Preprocessing",
+        "url": "https://scikit-learn.org/stable/modules/preprocessing.html"
+      },
+      {
+        "title": "scikit-learn · Pipelines",
+        "url": "https://scikit-learn.org/stable/modules/compose.html"
+      }
+    ],
+    "difficulty": "Easy",
+    "phase": 1,
+    "children": [
+      {
+        "id": "ai-feature-pipelines-feature-types-and-encoders",
+        "title": "Feature types and encoders",
+        "children": [
+          {
+            "id": "ai-feature-pipelines-feature-types-and-encoders-separate-numeric-nominal-and-ordinal-columns",
+            "title": "Separate numeric, nominal and ordinal columns"
+          },
+          {
+            "id": "ai-feature-pipelines-feature-types-and-encoders-test-how-the-encoder-handles-a-category",
+            "title": "Test how the encoder handles a category first seen in production"
+          },
+          {
+            "id": "ai-feature-pipelines-feature-types-and-encoders-compare-standardization-and-min-max-scaling-on",
+            "title": "Compare standardization and min–max scaling on an outlier"
+          }
+        ],
+        "sources": [
+          {
+            "title": "scikit-learn.org",
+            "url": "https://scikit-learn.org/stable/modules/preprocessing.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-feature-pipelines-train-only-transformations",
+        "title": "Train-only transformations",
+        "children": [
+          {
+            "id": "ai-feature-pipelines-train-only-transformations-wrap-imputation-and-estimation-in-one-pipeline",
+            "title": "Wrap imputation and estimation in one pipeline"
+          },
+          {
+            "id": "ai-feature-pipelines-train-only-transformations-apply-column-specific-transformations-with-columntransformer",
+            "title": "Apply column-specific transformations with ColumnTransformer"
+          },
+          {
+            "id": "ai-feature-pipelines-train-only-transformations-run-cross-validation-on-the-entire-pipeline",
+            "title": "Run cross-validation on the entire pipeline"
+          }
+        ],
+        "sources": [
+          {
+            "title": "scikit-learn.org",
+            "url": "https://scikit-learn.org/stable/modules/compose.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-feature-pipelines-serving-parity",
+        "title": "Serving parity",
+        "children": [
+          {
+            "id": "ai-feature-pipelines-serving-parity-persist-the-fitted-preprocessing-and-estimator-together",
+            "title": "Persist the fitted preprocessing and estimator together"
+          },
+          {
+            "id": "ai-feature-pipelines-serving-parity-pass-a-missing-value-and-an-unseen",
+            "title": "Pass a missing value and an unseen category through the saved pipeline"
+          },
+          {
+            "id": "ai-feature-pipelines-serving-parity-compare-an-offline-prediction-with-a-serving",
+            "title": "Compare an offline prediction with a serving prediction for the same row"
+          }
+        ],
+        "sources": [
+          {
+            "title": "scikit-learn.org",
+            "url": "https://scikit-learn.org/stable/modules/compose.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-supervised-models",
+    "title": "Regression, classification and trees",
+    "group": "ML foundations",
+    "checklist": [
+      "Match linear regression, logistic regression and a decision tree to a target.",
+      "Describe how a feature changes a linear score and how a tree splits the data.",
+      "Identify underfitting or overfitting from training and validation results."
+    ],
+    "resources": [
+      {
+        "title": "scikit-learn · Linear models",
+        "url": "https://scikit-learn.org/stable/modules/linear_model.html"
+      },
+      {
+        "title": "scikit-learn · Decision trees",
+        "url": "https://scikit-learn.org/stable/modules/tree.html"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 1,
+    "children": [
+      {
+        "id": "ai-supervised-models-linear-and-logistic-baselines",
+        "title": "Linear and logistic baselines",
+        "children": [
+          {
+            "id": "ai-supervised-models-linear-and-logistic-baselines-interpret-a-linear-coefficient-with-other-inputs",
+            "title": "Interpret a linear coefficient with other inputs held fixed"
+          },
+          {
+            "id": "ai-supervised-models-linear-and-logistic-baselines-convert-a-binary-logistic-score-into-a",
+            "title": "Convert a binary logistic score into a class probability"
+          },
+          {
+            "id": "ai-supervised-models-linear-and-logistic-baselines-compare-coefficient-magnitudes-after-standardizing-features",
+            "title": "Compare coefficient magnitudes after standardizing features"
+          }
+        ],
+        "sources": [
+          {
+            "title": "scikit-learn.org",
+            "url": "https://scikit-learn.org/stable/modules/linear_model.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-supervised-models-decision-trees",
+        "title": "Decision trees",
+        "children": [
+          {
+            "id": "ai-supervised-models-decision-trees-trace-one-row-from-the-root-split",
+            "title": "Trace one row from the root split to its leaf prediction"
+          },
+          {
+            "id": "ai-supervised-models-decision-trees-explain-how-a-tree-represents-a-nonlinear",
+            "title": "Explain how a tree represents a nonlinear boundary"
+          },
+          {
+            "id": "ai-supervised-models-decision-trees-compare-validation-error-at-two-maximum-depths",
+            "title": "Compare validation error at two maximum depths"
+          }
+        ],
+        "sources": [
+          {
+            "title": "scikit-learn.org",
+            "url": "https://scikit-learn.org/stable/modules/tree.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-supervised-models-bias-and-variance",
+        "title": "Bias and variance",
+        "children": [
+          {
+            "id": "ai-supervised-models-bias-and-variance-plot-training-and-validation-scores-as-model",
+            "title": "Plot training and validation scores as model complexity increases"
+          },
+          {
+            "id": "ai-supervised-models-bias-and-variance-recognize-underfit-and-overfit-regimes-on-the",
+            "title": "Recognize underfit and overfit regimes on the plot"
+          },
+          {
+            "id": "ai-supervised-models-bias-and-variance-choose-the-next-experiment-using-a-learning",
+            "title": "Choose the next experiment using a learning curve"
+          }
+        ],
+        "sources": [
+          {
+            "title": "scikit-learn.org",
+            "url": "https://scikit-learn.org/stable/modules/learning_curve.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-classification-metrics",
+    "title": "Metrics and decision thresholds",
+    "group": "ML foundations",
+    "checklist": [
+      "Calculate precision and recall from a small confusion matrix.",
+      "Choose a threshold using the costs of false positives and false negatives.",
+      "Pick MAE or RMSE for a regression problem and explain the effect of a large error."
+    ],
+    "resources": [
+      {
+        "title": "scikit-learn · Evaluation metrics",
+        "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+      },
+      {
+        "title": "Google ML · Decision thresholds",
+        "url": "https://developers.google.com/machine-learning/crash-course/classification/thresholding"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 1,
+    "children": [
+      {
+        "id": "ai-classification-metrics-confusion-matrix",
+        "title": "Confusion matrix",
+        "children": [
+          {
+            "id": "ai-classification-metrics-confusion-matrix-count-true-positives-false-positives-and-false",
+            "title": "Count true positives, false positives and false negatives by hand"
+          },
+          {
+            "id": "ai-classification-metrics-confusion-matrix-calculate-precision-and-recall-for-the-positive",
+            "title": "Calculate precision and recall for the positive class"
+          },
+          {
+            "id": "ai-classification-metrics-confusion-matrix-compare-the-same-classifier-across-two-decision",
+            "title": "Compare the same classifier across two decision thresholds"
+          }
+        ],
+        "sources": [
+          {
+            "title": "developers.google.com",
+            "url": "https://developers.google.com/machine-learning/crash-course/classification/thresholding"
+          }
+        ]
+      },
+      {
+        "id": "ai-classification-metrics-ranking-and-threshold-selection",
+        "title": "Ranking and threshold selection",
+        "children": [
+          {
+            "id": "ai-classification-metrics-ranking-and-threshold-selection-pick-an-operating-threshold-consistent-with-a",
+            "title": "Pick an operating threshold consistent with a minimum recall target"
+          },
+          {
+            "id": "ai-classification-metrics-ranking-and-threshold-selection-read-a-precision-recall-curve-for-a",
+            "title": "Read a precision–recall curve for a rare positive class"
+          },
+          {
+            "id": "ai-classification-metrics-ranking-and-threshold-selection-report-support-and-per-class-scores-alongside",
+            "title": "Report support and per-class scores alongside an aggregate"
+          }
+        ],
+        "sources": [
+          {
+            "title": "scikit-learn.org",
+            "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-classification-metrics-continuous-target-error",
+        "title": "Continuous target error",
+        "children": [
+          {
+            "id": "ai-classification-metrics-continuous-target-error-compute-mae-and-rmse-for-a-short",
+            "title": "Compute MAE and RMSE for a short list of predictions"
+          },
+          {
+            "id": "ai-classification-metrics-continuous-target-error-explain-how-one-large-residual-changes-each",
+            "title": "Explain how one large residual changes each metric"
+          },
+          {
+            "id": "ai-classification-metrics-continuous-target-error-report-errors-in-the-units-of-the",
+            "title": "Report errors in the units of the predicted target"
+          }
+        ],
+        "sources": [
+          {
+            "title": "scikit-learn.org",
+            "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-unsupervised",
+    "title": "Clustering and dimensionality reduction",
+    "group": "ML foundations",
+    "checklist": [
+      "Describe what k-means optimizes and how feature scaling changes its clusters.",
+      "Explain what a principal component represents and how to choose how many to retain.",
+      "Name one practical check for whether a cluster is meaningful to the business."
+    ],
+    "resources": [
+      {
+        "title": "scikit-learn · Clustering",
+        "url": "https://scikit-learn.org/stable/modules/clustering.html"
+      },
+      {
+        "title": "scikit-learn · Matrix decomposition",
+        "url": "https://scikit-learn.org/stable/modules/decomposition.html"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 1,
+    "children": [
+      {
+        "id": "ai-unsupervised-distance-and-clustering",
+        "title": "Distance and clustering",
+        "children": [
+          {
+            "id": "ai-unsupervised-distance-and-clustering-choose-features-and-scale-them-before-a",
+            "title": "Choose features and scale them before a distance-based fit"
+          },
+          {
+            "id": "ai-unsupervised-distance-and-clustering-assign-a-sample-to-its-nearest-k",
+            "title": "Assign a sample to its nearest k-means centroid"
+          },
+          {
+            "id": "ai-unsupervised-distance-and-clustering-explain-a-failure-mode-with-non-spherical",
+            "title": "Explain a failure mode with non-spherical clusters"
+          }
+        ],
+        "sources": [
+          {
+            "title": "scikit-learn.org",
+            "url": "https://scikit-learn.org/stable/modules/clustering.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-unsupervised-principal-components",
+        "title": "Principal components",
+        "children": [
+          {
+            "id": "ai-unsupervised-principal-components-project-standardized-features-onto-two-principal-axes",
+            "title": "Project standardized features onto two principal axes"
+          },
+          {
+            "id": "ai-unsupervised-principal-components-interpret-cumulative-explained-variance",
+            "title": "Interpret cumulative explained variance"
+          },
+          {
+            "id": "ai-unsupervised-principal-components-check-whether-dimensionality-reduction-preserves-downstream-quality",
+            "title": "Check whether dimensionality reduction preserves downstream quality"
+          }
+        ],
+        "sources": [
+          {
+            "title": "scikit-learn.org",
+            "url": "https://scikit-learn.org/stable/modules/decomposition.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-unsupervised-cluster-validation",
+        "title": "Cluster validation",
+        "children": [
+          {
+            "id": "ai-unsupervised-cluster-validation-compute-silhouette-scores-for-two-candidate-cluster",
+            "title": "Compute silhouette scores for two candidate cluster counts"
+          },
+          {
+            "id": "ai-unsupervised-cluster-validation-inspect-representative-and-boundary-samples-from-each",
+            "title": "Inspect representative and boundary samples from each cluster"
+          },
+          {
+            "id": "ai-unsupervised-cluster-validation-test-stability-under-a-new-initialization",
+            "title": "Test stability under a new initialization"
+          }
+        ],
+        "sources": [
+          {
+            "title": "scikit-learn.org",
+            "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.silhouette_score.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-neural-networks",
+    "title": "Tensors, layers and backpropagation",
+    "group": "Neural networks & language models",
+    "checklist": [
+      "Trace batch, input and output dimensions through a dense layer.",
+      "Explain the roles of a nonlinear activation, a loss and a gradient.",
+      "Show which parameters one optimizer step updates after a backward pass."
+    ],
+    "resources": [
+      {
+        "title": "PyTorch · Learn the basics",
+        "url": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html"
+      },
+      {
+        "title": "PyTorch · Automatic differentiation",
+        "url": "https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 2,
+    "children": [
+      {
+        "id": "ai-neural-networks-tensor-shapes-and-batches",
+        "title": "Tensor shapes and batches",
+        "children": [
+          {
+            "id": "ai-neural-networks-tensor-shapes-and-batches-label-batch-feature-and-class-dimensions-on",
+            "title": "Label batch, feature and class dimensions on one batch"
+          },
+          {
+            "id": "ai-neural-networks-tensor-shapes-and-batches-flatten-an-image-without-mixing-separate-examples",
+            "title": "Flatten an image without mixing separate examples"
+          },
+          {
+            "id": "ai-neural-networks-tensor-shapes-and-batches-check-the-shape-of-a-classification-target",
+            "title": "Check the shape of a classification target tensor"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.pytorch.org",
+            "url": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-neural-networks-forward-computation",
+        "title": "Forward computation",
+        "children": [
+          {
+            "id": "ai-neural-networks-forward-computation-compute-the-output-width-and-parameter-count",
+            "title": "Compute the output width and parameter count of a dense layer"
+          },
+          {
+            "id": "ai-neural-networks-forward-computation-trace-activations-through-a-two-layer-network",
+            "title": "Trace activations through a two-layer network"
+          },
+          {
+            "id": "ai-neural-networks-forward-computation-explain-the-effect-of-omitting-nonlinearities-between",
+            "title": "Explain the effect of omitting nonlinearities between linear layers"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.pytorch.org",
+            "url": "https://docs.pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-neural-networks-gradient-flow",
+        "title": "Gradient flow",
+        "children": [
+          {
+            "id": "ai-neural-networks-gradient-flow-mark-which-tensors-require-gradients",
+            "title": "Mark which tensors require gradients"
+          },
+          {
+            "id": "ai-neural-networks-gradient-flow-compute-a-scalar-loss-and-inspect-a",
+            "title": "Compute a scalar loss and inspect a parameter gradient"
+          },
+          {
+            "id": "ai-neural-networks-gradient-flow-trace-how-backpropagation-applies-the-chain-rule",
+            "title": "Trace how backpropagation applies the chain rule"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.pytorch.org",
+            "url": "https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-optimization",
+    "title": "Training loops and model diagnostics",
+    "group": "Neural networks & language models",
+    "checklist": [
+      "Trace one minibatch from gradient reset through parameter update.",
+      "Use validation loss to decide when to stop training.",
+      "Distinguish evaluation mode from disabling gradient tracking in PyTorch."
+    ],
+    "resources": [
+      {
+        "title": "PyTorch · Optimization loop",
+        "url": "https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html"
+      },
+      {
+        "title": "PyTorch · Learn the basics",
+        "url": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 2,
+    "children": [
+      {
+        "id": "ai-optimization-loss-and-updates",
+        "title": "Loss and updates",
+        "children": [
+          {
+            "id": "ai-optimization-loss-and-updates-choose-a-loss-compatible-with-logits-and",
+            "title": "Choose a loss compatible with logits and labels"
+          },
+          {
+            "id": "ai-optimization-loss-and-updates-order-gradient-reset-backward-pass-and-optimizer",
+            "title": "Order gradient reset, backward pass and optimizer step"
+          },
+          {
+            "id": "ai-optimization-loss-and-updates-explain-how-learning-rate-changes-update-magnitude",
+            "title": "Explain how learning rate changes update magnitude"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.pytorch.org",
+            "url": "https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-optimization-validation-and-diagnosis",
+        "title": "Validation and diagnosis",
+        "children": [
+          {
+            "id": "ai-optimization-validation-and-diagnosis-log-mean-loss-over-examples-for-each",
+            "title": "Log mean loss over examples for each epoch"
+          },
+          {
+            "id": "ai-optimization-validation-and-diagnosis-compare-training-and-validation-curves-to-identify",
+            "title": "Compare training and validation curves to identify divergence"
+          },
+          {
+            "id": "ai-optimization-validation-and-diagnosis-test-a-smaller-learning-rate-after-unstable",
+            "title": "Test a smaller learning rate after unstable updates"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.pytorch.org",
+            "url": "https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-optimization-inference-behavior",
+        "title": "Inference behavior",
+        "children": [
+          {
+            "id": "ai-optimization-inference-behavior-save-the-validation-selected-state-dictionary",
+            "title": "Save the validation-selected state dictionary"
+          },
+          {
+            "id": "ai-optimization-inference-behavior-switch-dropout-and-batch-normalization-to-evaluation",
+            "title": "Switch dropout and batch normalization to evaluation behavior"
+          },
+          {
+            "id": "ai-optimization-inference-behavior-run-a-prediction-with-gradient-recording-disabled",
+            "title": "Run a prediction with gradient recording disabled"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.pytorch.org",
+            "url": "https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-tokenization",
+    "title": "Tokens, context windows and templates",
+    "group": "Neural networks & language models",
+    "checklist": [
+      "Compare token counts for prose, source code and a repeated phrase.",
+      "Allocate a context budget across instructions, history, evidence and output.",
+      "Format messages with the tokenizer's chat template and inspect the role boundaries."
+    ],
+    "resources": [
+      {
+        "title": "Hugging Face · Tokenizers",
+        "url": "https://huggingface.co/learn/llm-course/chapter2/4"
+      },
+      {
+        "title": "Hugging Face · Chat templates",
+        "url": "https://huggingface.co/docs/transformers/chat_templating"
+      }
+    ],
+    "difficulty": "Easy",
+    "phase": 2,
+    "children": [
+      {
+        "id": "ai-tokenization-subword-vocabulary",
+        "title": "Subword vocabulary",
+        "children": [
+          {
+            "id": "ai-tokenization-subword-vocabulary-inspect-the-token-ids-for-a-name",
+            "title": "Inspect the token IDs for a name, an identifier and a number"
+          },
+          {
+            "id": "ai-tokenization-subword-vocabulary-compare-token-counts-across-two-tokenizers",
+            "title": "Compare token counts across two tokenizers"
+          },
+          {
+            "id": "ai-tokenization-subword-vocabulary-distinguish-text-normalization-from-token-splitting",
+            "title": "Distinguish text normalization from token splitting"
+          }
+        ],
+        "sources": [
+          {
+            "title": "huggingface.co",
+            "url": "https://huggingface.co/learn/llm-course/chapter2/4"
+          }
+        ]
+      },
+      {
+        "id": "ai-tokenization-context-budgeting",
+        "title": "Context budgeting",
+        "children": [
+          {
+            "id": "ai-tokenization-context-budgeting-reserve-tokens-for-generated-output-before-adding",
+            "title": "Reserve tokens for generated output before adding documents"
+          },
+          {
+            "id": "ai-tokenization-context-budgeting-trim-the-least-useful-evidence-when-a",
+            "title": "Trim the least useful evidence when a prompt exceeds its budget"
+          },
+          {
+            "id": "ai-tokenization-context-budgeting-set-and-inspect-an-explicit-maximum-output",
+            "title": "Set and inspect an explicit maximum output length"
+          }
+        ],
+        "sources": [
+          {
+            "title": "huggingface.co",
+            "url": "https://huggingface.co/docs/transformers/llm_tutorial"
+          }
+        ]
+      },
+      {
+        "id": "ai-tokenization-role-aware-formatting",
+        "title": "Role-aware formatting",
+        "children": [
+          {
+            "id": "ai-tokenization-role-aware-formatting-render-system-user-and-assistant-turns-with",
+            "title": "Render system, user and assistant turns with the model's chat template"
+          },
+          {
+            "id": "ai-tokenization-role-aware-formatting-locate-the-generation-prompt-that-starts-an",
+            "title": "Locate the generation prompt that starts an assistant response"
+          },
+          {
+            "id": "ai-tokenization-role-aware-formatting-check-that-special-tokens-are-inserted-exactly",
+            "title": "Check that special tokens are inserted exactly once"
+          }
+        ],
+        "sources": [
+          {
+            "title": "huggingface.co",
+            "url": "https://huggingface.co/docs/transformers/chat_templating"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-transformer",
+    "title": "Attention and transformer architecture",
+    "group": "Neural networks & language models",
+    "checklist": [
+      "Identify the query, key and value in a self-attention layer.",
+      "Explain positional information, residual connections and causal masking.",
+      "Contrast encoder representations with autoregressive next-token generation."
+    ],
+    "resources": [
+      {
+        "title": "Hugging Face · How transformers work",
+        "url": "https://huggingface.co/learn/llm-course/chapter1/4"
+      },
+      {
+        "title": "Jay Alammar · The Illustrated Transformer",
+        "url": "https://jalammar.github.io/illustrated-transformer/"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 2,
+    "children": [
+      {
+        "id": "ai-transformer-token-representations",
+        "title": "Token representations",
+        "children": [
+          {
+            "id": "ai-transformer-token-representations-distinguish-token-ids-from-learned-embedding-vectors",
+            "title": "Distinguish token IDs from learned embedding vectors"
+          },
+          {
+            "id": "ai-transformer-token-representations-locate-positional-information-in-the-representation-pipeline",
+            "title": "Locate positional information in the representation pipeline"
+          },
+          {
+            "id": "ai-transformer-token-representations-describe-why-token-order-matters-to-a",
+            "title": "Describe why token order matters to a language model"
+          }
+        ],
+        "sources": [
+          {
+            "title": "huggingface.co",
+            "url": "https://huggingface.co/learn/llm-course/chapter1/4"
+          }
+        ]
+      },
+      {
+        "id": "ai-transformer-self-attention",
+        "title": "Self-attention",
+        "children": [
+          {
+            "id": "ai-transformer-self-attention-match-query-key-and-value-vectors-to",
+            "title": "Match query, key and value vectors to their roles in one head"
+          },
+          {
+            "id": "ai-transformer-self-attention-trace-attention-weights-from-scores-through-softmax",
+            "title": "Trace attention weights from scores through softmax"
+          },
+          {
+            "id": "ai-transformer-self-attention-explain-why-causal-masking-hides-future-positions",
+            "title": "Explain why causal masking hides future positions in a decoder"
+          }
+        ],
+        "sources": [
+          {
+            "title": "arxiv.org",
+            "url": "https://arxiv.org/abs/1706.03762"
+          }
+        ]
+      },
+      {
+        "id": "ai-transformer-architecture-families",
+        "title": "Architecture families",
+        "children": [
+          {
+            "id": "ai-transformer-architecture-families-select-an-encoder-for-representation-learning",
+            "title": "Select an encoder for representation learning"
+          },
+          {
+            "id": "ai-transformer-architecture-families-select-an-autoregressive-decoder-for-next-token",
+            "title": "Select an autoregressive decoder for next-token generation"
+          },
+          {
+            "id": "ai-transformer-architecture-families-identify-encoder-decoder-data-flow-in-a",
+            "title": "Identify encoder–decoder data flow in a translation task"
+          }
+        ],
+        "sources": [
+          {
+            "title": "huggingface.co",
+            "url": "https://huggingface.co/learn/llm-course/chapter1/4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-llm-generation",
+    "title": "LLM inference and decoding",
+    "group": "Neural networks & language models",
+    "checklist": [
+      "Walk through next-token prediction until a stopping condition is reached.",
+      "Choose greedy decoding or sampling for a concrete task.",
+      "Explain how output length and the key-value cache affect latency and memory."
+    ],
+    "resources": [
+      {
+        "title": "Hugging Face · Text generation",
+        "url": "https://huggingface.co/docs/transformers/llm_tutorial"
+      },
+      {
+        "title": "Hugging Face · Decoding strategies",
+        "url": "https://huggingface.co/docs/transformers/generation_strategies"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 2,
+    "children": [
+      {
+        "id": "ai-llm-generation-prefill-and-decoding",
+        "title": "Prefill and decoding",
+        "children": [
+          {
+            "id": "ai-llm-generation-prefill-and-decoding-trace-a-prompt-through-the-first-next",
+            "title": "Trace a prompt through the first next-token prediction"
+          },
+          {
+            "id": "ai-llm-generation-prefill-and-decoding-identify-the-stopping-token-and-length-limit",
+            "title": "Identify the stopping token and length limit"
+          },
+          {
+            "id": "ai-llm-generation-prefill-and-decoding-distinguish-time-to-first-token-from-total",
+            "title": "Distinguish time to first token from total generation time"
+          }
+        ],
+        "sources": [
+          {
+            "title": "huggingface.co",
+            "url": "https://huggingface.co/docs/transformers/llm_tutorial"
+          }
+        ]
+      },
+      {
+        "id": "ai-llm-generation-choosing-a-decoding-policy",
+        "title": "Choosing a decoding policy",
+        "children": [
+          {
+            "id": "ai-llm-generation-choosing-a-decoding-policy-compare-greedy-generation-with-sampling-for-the",
+            "title": "Compare greedy generation with sampling for the same prompt"
+          },
+          {
+            "id": "ai-llm-generation-choosing-a-decoding-policy-describe-temperature-scaling-and-top-p-filtering",
+            "title": "Describe temperature scaling and top-p filtering"
+          },
+          {
+            "id": "ai-llm-generation-choosing-a-decoding-policy-record-decoding-settings-when-comparing-response-quality",
+            "title": "Record decoding settings when comparing response quality"
+          }
+        ],
+        "sources": [
+          {
+            "title": "huggingface.co",
+            "url": "https://huggingface.co/docs/transformers/generation_strategies"
+          }
+        ]
+      },
+      {
+        "id": "ai-llm-generation-key-value-caching",
+        "title": "Key-value caching",
+        "children": [
+          {
+            "id": "ai-llm-generation-key-value-caching-identify-which-past-attention-values-are-cached",
+            "title": "Identify which past attention values are cached"
+          },
+          {
+            "id": "ai-llm-generation-key-value-caching-explain-how-cache-memory-grows-with-sequence",
+            "title": "Explain how cache memory grows with sequence length"
+          },
+          {
+            "id": "ai-llm-generation-key-value-caching-compare-memory-use-and-throughput-at-two",
+            "title": "Compare memory use and throughput at two context lengths"
+          }
+        ],
+        "sources": [
+          {
+            "title": "huggingface.co",
+            "url": "https://huggingface.co/docs/transformers/kv_cache"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-adaptation",
+    "title": "Pretraining, fine-tuning and adapters",
+    "group": "Neural networks & language models",
+    "checklist": [
+      "Distinguish learning general representations from supervised instruction tuning.",
+      "Explain what is frozen and what is trained in LoRA.",
+      "Choose a prompt, retrieval or fine-tuning for a change in facts, format or behavior."
+    ],
+    "resources": [
+      {
+        "title": "Hugging Face · Fine-tuning",
+        "url": "https://huggingface.co/docs/transformers/training"
+      },
+      {
+        "title": "Hu et al. · LoRA paper",
+        "url": "https://arxiv.org/abs/2106.09685"
+      }
+    ],
+    "difficulty": "Hard",
+    "phase": 2,
+    "children": [
+      {
+        "id": "ai-adaptation-training-objectives",
+        "title": "Training objectives",
+        "children": [
+          {
+            "id": "ai-adaptation-training-objectives-separate-pretraining-supervised-fine-tuning-and-inference",
+            "title": "Separate pretraining, supervised fine-tuning and inference"
+          },
+          {
+            "id": "ai-adaptation-training-objectives-prepare-an-instruction-response-example-in-the",
+            "title": "Prepare an instruction–response example in the expected format"
+          },
+          {
+            "id": "ai-adaptation-training-objectives-hold-out-a-task-specific-evaluation-set",
+            "title": "Hold out a task-specific evaluation set before training"
+          }
+        ],
+        "sources": [
+          {
+            "title": "huggingface.co",
+            "url": "https://huggingface.co/docs/transformers/training"
+          }
+        ]
+      },
+      {
+        "id": "ai-adaptation-parameter-efficient-tuning",
+        "title": "Parameter-efficient tuning",
+        "children": [
+          {
+            "id": "ai-adaptation-parameter-efficient-tuning-identify-frozen-base-weights-and-trainable-adapter",
+            "title": "Identify frozen base weights and trainable adapter parameters"
+          },
+          {
+            "id": "ai-adaptation-parameter-efficient-tuning-choose-the-layers-targeted-by-an-adapter",
+            "title": "Choose the layers targeted by an adapter"
+          },
+          {
+            "id": "ai-adaptation-parameter-efficient-tuning-explain-how-adapter-rank-changes-parameter-count",
+            "title": "Explain how adapter rank changes parameter count"
+          }
+        ],
+        "sources": [
+          {
+            "title": "huggingface.co",
+            "url": "https://huggingface.co/docs/peft/main/en/package_reference/lora"
+          }
+        ]
+      },
+      {
+        "id": "ai-adaptation-choosing-the-intervention",
+        "title": "Choosing the intervention",
+        "children": [
+          {
+            "id": "ai-adaptation-choosing-the-intervention-use-retrieval-for-frequently-changing-source-facts",
+            "title": "Use retrieval for frequently changing source facts"
+          },
+          {
+            "id": "ai-adaptation-choosing-the-intervention-try-task-examples-before-collecting-a-fine",
+            "title": "Try task examples before collecting a fine-tuning dataset"
+          },
+          {
+            "id": "ai-adaptation-choosing-the-intervention-measure-behavior-improvements-and-regressions-on-held",
+            "title": "Measure behavior improvements and regressions on held-out prompts"
+          }
+        ],
+        "sources": [
+          {
+            "title": "huggingface.co",
+            "url": "https://huggingface.co/docs/transformers/training"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-prompt-design",
+    "title": "Prompt design and structured output",
+    "group": "Neural networks & language models",
+    "checklist": [
+      "Specify the task, input, expected output and abstention rule.",
+      "Compare a zero-shot prompt with a few-shot prompt on the same examples.",
+      "Validate generated JSON against a schema and define a bounded retry path."
+    ],
+    "resources": [
+      {
+        "title": "Hugging Face · Prompt engineering",
+        "url": "https://huggingface.co/docs/transformers/tasks/prompting"
+      },
+      {
+        "title": "Spring AI · Output converters",
+        "url": "https://docs.spring.io/spring-ai/reference/api/structured-output/converters.html"
+      }
+    ],
+    "difficulty": "Easy",
+    "phase": 2,
+    "children": [
+      {
+        "id": "ai-prompt-design-task-and-examples",
+        "title": "Task and examples",
+        "children": [
+          {
+            "id": "ai-prompt-design-task-and-examples-state-the-requested-output-available-evidence-and",
+            "title": "State the requested output, available evidence and audience"
+          },
+          {
+            "id": "ai-prompt-design-task-and-examples-construct-one-representative-input-output-demonstration",
+            "title": "Construct one representative input–output demonstration"
+          },
+          {
+            "id": "ai-prompt-design-task-and-examples-compare-zero-shot-and-few-shot-performance",
+            "title": "Compare zero-shot and few-shot performance on the same cases"
+          }
+        ],
+        "sources": [
+          {
+            "title": "huggingface.co",
+            "url": "https://huggingface.co/docs/transformers/tasks/prompting"
+          }
+        ]
+      },
+      {
+        "id": "ai-prompt-design-failure-cases",
+        "title": "Failure cases",
+        "children": [
+          {
+            "id": "ai-prompt-design-failure-cases-include-an-ambiguous-input-and-a-missing",
+            "title": "Include an ambiguous input and a missing-information case"
+          },
+          {
+            "id": "ai-prompt-design-failure-cases-require-abstention-when-a-supplied-passage-cannot",
+            "title": "Require abstention when a supplied passage cannot answer a question"
+          },
+          {
+            "id": "ai-prompt-design-failure-cases-record-the-prompt-version-with-each-evaluation",
+            "title": "Record the prompt version with each evaluation result"
+          }
+        ],
+        "sources": [
+          {
+            "title": "huggingface.co",
+            "url": "https://huggingface.co/docs/transformers/tasks/prompting"
+          }
+        ]
+      },
+      {
+        "id": "ai-prompt-design-structured-responses",
+        "title": "Structured responses",
+        "children": [
+          {
+            "id": "ai-prompt-design-structured-responses-define-required-fields-types-and-allowed-values",
+            "title": "Define required fields, types and allowed values"
+          },
+          {
+            "id": "ai-prompt-design-structured-responses-validate-parsed-output-before-using-it-in",
+            "title": "Validate parsed output before using it in a backend workflow"
+          },
+          {
+            "id": "ai-prompt-design-structured-responses-bound-correction-retries-and-surface-a-typed",
+            "title": "Bound correction retries and surface a typed failure"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.spring.io",
+            "url": "https://docs.spring.io/spring-ai/reference/api/structured-output/converters.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-embeddings",
+    "title": "Embeddings and semantic similarity",
+    "group": "Retrieval & evaluation",
+    "checklist": [
+      "Choose an embedding model suited to document search and the corpus language.",
+      "Compute cosine similarity for a pair of short vectors.",
+      "Explain why embedding model versions must match between documents and queries."
+    ],
+    "resources": [
+      {
+        "title": "Sentence Transformers · Semantic search",
+        "url": "https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html"
+      },
+      {
+        "title": "Sentence Transformers · Similarity functions",
+        "url": "https://www.sbert.net/docs/sentence_transformer/usage/semantic_textual_similarity.html"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 3,
+    "children": [
+      {
+        "id": "ai-embeddings-representation-and-distance",
+        "title": "Representation and distance",
+        "children": [
+          {
+            "id": "ai-embeddings-representation-and-distance-calculate-cosine-similarity-for-two-short-vectors",
+            "title": "Calculate cosine similarity for two short vectors"
+          },
+          {
+            "id": "ai-embeddings-representation-and-distance-relate-dot-product-to-cosine-similarity-for",
+            "title": "Relate dot product to cosine similarity for unit-normalized vectors"
+          },
+          {
+            "id": "ai-embeddings-representation-and-distance-compare-a-paraphrase-and-an-unrelated-sentence",
+            "title": "Compare a paraphrase and an unrelated sentence using a real embedding"
+          }
+        ],
+        "sources": [
+          {
+            "title": "sbert.net",
+            "url": "https://www.sbert.net/docs/sentence_transformer/usage/semantic_textual_similarity.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-embeddings-query-and-document-encoding",
+        "title": "Query and document encoding",
+        "children": [
+          {
+            "id": "ai-embeddings-query-and-document-encoding-choose-an-embedding-model-with-the-right",
+            "title": "Choose an embedding model with the right language and task coverage"
+          },
+          {
+            "id": "ai-embeddings-query-and-document-encoding-use-the-model-s-query-and-document",
+            "title": "Use the model's query and document encoding conventions"
+          },
+          {
+            "id": "ai-embeddings-query-and-document-encoding-record-the-model-revision-and-embedding-dimension",
+            "title": "Record the model revision and embedding dimension for each index"
+          }
+        ],
+        "sources": [
+          {
+            "title": "sbert.net",
+            "url": "https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-embeddings-retrieval-sanity-checks",
+        "title": "Retrieval sanity checks",
+        "children": [
+          {
+            "id": "ai-embeddings-retrieval-sanity-checks-create-a-tiny-corpus-with-known-relevant",
+            "title": "Create a tiny corpus with known relevant passages"
+          },
+          {
+            "id": "ai-embeddings-retrieval-sanity-checks-include-abbreviations-and-near-miss-phrases-among",
+            "title": "Include abbreviations and near-miss phrases among test queries"
+          },
+          {
+            "id": "ai-embeddings-retrieval-sanity-checks-compare-top-results-from-two-embedding-models",
+            "title": "Compare top results from two embedding models on the same labels"
+          }
+        ],
+        "sources": [
+          {
+            "title": "sbert.net",
+            "url": "https://www.sbert.net/docs/package_reference/sentence_transformer/evaluation.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-vector-search",
+    "title": "Vector indexes with PostgreSQL",
+    "group": "Retrieval & evaluation",
+    "checklist": [
+      "Run an exact nearest-neighbor query against a small pgvector table.",
+      "Choose an operator and index operator class consistent with the distance metric.",
+      "Compare approximate recall and query time against exact search using the same queries."
+    ],
+    "resources": [
+      {
+        "title": "pgvector · Indexes and distance operators",
+        "url": "https://github.com/pgvector/pgvector"
+      },
+      {
+        "title": "Spring AI · PGvector store",
+        "url": "https://docs.spring.io/spring-ai/reference/api/vectordbs/pgvector.html"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 3,
+    "children": [
+      {
+        "id": "ai-vector-search-exact-search-and-schema",
+        "title": "Exact search and schema",
+        "children": [
+          {
+            "id": "ai-vector-search-exact-search-and-schema-choose-a-vector-dimension-matching-the-encoder",
+            "title": "Choose a vector dimension matching the encoder output"
+          },
+          {
+            "id": "ai-vector-search-exact-search-and-schema-write-a-nearest-neighbor-query-with-a",
+            "title": "Write a nearest-neighbor query with a distance operator and LIMIT"
+          },
+          {
+            "id": "ai-vector-search-exact-search-and-schema-compute-exact-top-k-results-to-use",
+            "title": "Compute exact top-k results to use as a reference"
+          }
+        ],
+        "sources": [
+          {
+            "title": "github.com",
+            "url": "https://github.com/pgvector/pgvector"
+          }
+        ]
+      },
+      {
+        "id": "ai-vector-search-approximate-indexes",
+        "title": "Approximate indexes",
+        "children": [
+          {
+            "id": "ai-vector-search-approximate-indexes-choose-an-operator-class-that-matches-the",
+            "title": "Choose an operator class that matches the query metric"
+          },
+          {
+            "id": "ai-vector-search-approximate-indexes-compare-hnsw-and-ivfflat-build-and-query",
+            "title": "Compare HNSW and IVFFlat build and query trade-offs"
+          },
+          {
+            "id": "ai-vector-search-approximate-indexes-measure-recall-and-latency-against-the-exact",
+            "title": "Measure recall and latency against the exact reference"
+          }
+        ],
+        "sources": [
+          {
+            "title": "github.com",
+            "url": "https://github.com/pgvector/pgvector"
+          }
+        ]
+      },
+      {
+        "id": "ai-vector-search-filtered-search-in-an-api",
+        "title": "Filtered search in an API",
+        "children": [
+          {
+            "id": "ai-vector-search-filtered-search-in-an-api-attach-document-identity-and-filterable-metadata-to",
+            "title": "Attach document identity and filterable metadata to each vector"
+          },
+          {
+            "id": "ai-vector-search-filtered-search-in-an-api-apply-corpus-scope-filters-to-the-retrieval",
+            "title": "Apply corpus-scope filters to the retrieval request"
+          },
+          {
+            "id": "ai-vector-search-filtered-search-in-an-api-test-how-a-selective-filter-affects-the",
+            "title": "Test how a selective filter affects the number of returned neighbors"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.spring.io",
+            "url": "https://docs.spring.io/spring-ai/reference/api/vectordbs/pgvector.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-ingestion",
+    "title": "Chunking and document ingestion",
+    "group": "Retrieval & evaluation",
+    "checklist": [
+      "Choose chunk boundaries and evaluate their effect on retrieved context.",
+      "Store stable document and chunk IDs, source locations and an embedding version.",
+      "Arrange ingestion so retrying a job avoids duplicate chunks and removes obsolete ones."
+    ],
+    "resources": [
+      {
+        "title": "Spring AI · Document ingestion",
+        "url": "https://docs.spring.io/spring-ai/reference/api/etl-pipeline.html"
+      },
+      {
+        "title": "Spring AI · PGvector store",
+        "url": "https://docs.spring.io/spring-ai/reference/api/vectordbs/pgvector.html"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 3,
+    "children": [
+      {
+        "id": "ai-ingestion-reading-and-chunking",
+        "title": "Reading and chunking",
+        "children": [
+          {
+            "id": "ai-ingestion-reading-and-chunking-parse-headings-and-source-locations-from-input",
+            "title": "Parse headings and source locations from input documents"
+          },
+          {
+            "id": "ai-ingestion-reading-and-chunking-split-a-long-passage-to-a-token",
+            "title": "Split a long passage to a token budget with controlled overlap"
+          },
+          {
+            "id": "ai-ingestion-reading-and-chunking-compare-chunks-across-a-section-boundary-for",
+            "title": "Compare chunks across a section boundary for lost context"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.spring.io",
+            "url": "https://docs.spring.io/spring-ai/reference/api/etl-pipeline.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-ingestion-identity-and-metadata",
+        "title": "Identity and metadata",
+        "children": [
+          {
+            "id": "ai-ingestion-identity-and-metadata-assign-stable-document-ids-and-reproducible-chunk",
+            "title": "Assign stable document IDs and reproducible chunk identifiers"
+          },
+          {
+            "id": "ai-ingestion-identity-and-metadata-attach-revision-source-uri-and-embedding-model",
+            "title": "Attach revision, source URI and embedding model version"
+          },
+          {
+            "id": "ai-ingestion-identity-and-metadata-resolve-one-retrieved-chunk-back-to-the",
+            "title": "Resolve one retrieved chunk back to the matching source passage"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.spring.io",
+            "url": "https://docs.spring.io/spring-ai/reference/api/etl-pipeline.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-ingestion-safe-refresh",
+        "title": "Safe refresh",
+        "children": [
+          {
+            "id": "ai-ingestion-safe-refresh-use-a-unique-key-for-idempotent-chunk",
+            "title": "Use a unique key for idempotent chunk upserts"
+          },
+          {
+            "id": "ai-ingestion-safe-refresh-retire-chunks-that-disappeared-from-a-newer",
+            "title": "Retire chunks that disappeared from a newer document revision"
+          },
+          {
+            "id": "ai-ingestion-safe-refresh-simulate-a-retried-ingestion-job-and-check",
+            "title": "Simulate a retried ingestion job and check visible chunk counts"
+          }
+        ],
+        "sources": [
+          {
+            "title": "postgresql.org",
+            "url": "https://www.postgresql.org/docs/current/sql-insert.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-rag",
+    "title": "RAG request flow and citations",
+    "group": "Retrieval & evaluation",
+    "checklist": [
+      "Trace a request through retrieval, context assembly, generation and citation lookup.",
+      "Use source metadata to link evidence back to the original passage.",
+      "Return an explicit insufficient-evidence response when the retrieved text cannot support an answer."
+    ],
+    "resources": [
+      {
+        "title": "Spring AI · Retrieval-augmented generation",
+        "url": "https://docs.spring.io/spring-ai/reference/api/retrieval-augmented-generation.html"
+      },
+      {
+        "title": "Spring AI · Document ingestion",
+        "url": "https://docs.spring.io/spring-ai/reference/api/etl-pipeline.html"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 3,
+    "children": [
+      {
+        "id": "ai-rag-retrieval-request",
+        "title": "Retrieval request",
+        "children": [
+          {
+            "id": "ai-rag-retrieval-request-carry-user-and-corpus-scope-from-the",
+            "title": "Carry user and corpus scope from the request to the retriever"
+          },
+          {
+            "id": "ai-rag-retrieval-request-select-top-k-documents-and-retain-their",
+            "title": "Select top-k documents and retain their source identifiers"
+          },
+          {
+            "id": "ai-rag-retrieval-request-inspect-empty-results-before-constructing-a-model",
+            "title": "Inspect empty results before constructing a model prompt"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.spring.io",
+            "url": "https://docs.spring.io/spring-ai/reference/api/retrieval-augmented-generation.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-rag-grounded-context-construction",
+        "title": "Grounded context construction",
+        "children": [
+          {
+            "id": "ai-rag-grounded-context-construction-fit-evidence-and-source-labels-into-a",
+            "title": "Fit evidence and source labels into a bounded token budget"
+          },
+          {
+            "id": "ai-rag-grounded-context-construction-ask-the-model-to-cite-passage-identifiers",
+            "title": "Ask the model to cite passage identifiers for factual claims"
+          },
+          {
+            "id": "ai-rag-grounded-context-construction-resolve-returned-identifiers-against-the-retrieved-set",
+            "title": "Resolve returned identifiers against the retrieved set in application code"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.spring.io",
+            "url": "https://docs.spring.io/spring-ai/reference/api/retrieval-augmented-generation.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-rag-unsupported-questions",
+        "title": "Unsupported questions",
+        "children": [
+          {
+            "id": "ai-rag-unsupported-questions-create-test-cases-whose-answers-are-absent",
+            "title": "Create test cases whose answers are absent from the corpus"
+          },
+          {
+            "id": "ai-rag-unsupported-questions-verify-the-fallback-for-empty-or-irrelevant",
+            "title": "Verify the fallback for empty or irrelevant contexts"
+          },
+          {
+            "id": "ai-rag-unsupported-questions-grade-whether-each-cited-passage-supports-its",
+            "title": "Grade whether each cited passage supports its associated claim"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.spring.io",
+            "url": "https://docs.spring.io/spring-ai/reference/api/testing.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-reranking",
+    "title": "Retrieval quality and reranking",
+    "group": "Retrieval & evaluation",
+    "checklist": [
+      "Compare lexical and dense retrieval on exact identifiers and paraphrases.",
+      "Use a bi-encoder to retrieve candidates and a cross-encoder to rerank them.",
+      "Measure recall@k and end-to-end latency as the candidate set grows."
+    ],
+    "resources": [
+      {
+        "title": "Sentence Transformers · Retrieve and rerank",
+        "url": "https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html"
+      },
+      {
+        "title": "Sentence Transformers · Semantic search",
+        "url": "https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html"
+      }
+    ],
+    "difficulty": "Hard",
+    "phase": 3,
+    "children": [
+      {
+        "id": "ai-reranking-candidate-retrieval",
+        "title": "Candidate retrieval",
+        "children": [
+          {
+            "id": "ai-reranking-candidate-retrieval-build-a-small-query-set-with-labeled",
+            "title": "Build a small query set with labeled relevant passages"
+          },
+          {
+            "id": "ai-reranking-candidate-retrieval-generate-top-k-dense-candidates-with-a",
+            "title": "Generate top-k dense candidates with a bi-encoder"
+          },
+          {
+            "id": "ai-reranking-candidate-retrieval-find-queries-where-the-correct-passage-never",
+            "title": "Find queries where the correct passage never enters the candidate pool"
+          }
+        ],
+        "sources": [
+          {
+            "title": "sbert.net",
+            "url": "https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-reranking-lexical-and-dense-candidates",
+        "title": "Lexical and dense candidates",
+        "children": [
+          {
+            "id": "ai-reranking-lexical-and-dense-candidates-index-terms-for-lexical-retrieval-in-postgresql",
+            "title": "Index terms for lexical retrieval in PostgreSQL"
+          },
+          {
+            "id": "ai-reranking-lexical-and-dense-candidates-compare-exact-product-codes-and-paraphrases-across",
+            "title": "Compare exact product codes and paraphrases across retrieval methods"
+          },
+          {
+            "id": "ai-reranking-lexical-and-dense-candidates-deduplicate-candidates-from-lexical-and-vector-searches",
+            "title": "Deduplicate candidates from lexical and vector searches by passage ID"
+          }
+        ],
+        "sources": [
+          {
+            "title": "postgresql.org",
+            "url": "https://www.postgresql.org/docs/current/textsearch.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-reranking-cross-encoder-reranking",
+        "title": "Cross-encoder reranking",
+        "children": [
+          {
+            "id": "ai-reranking-cross-encoder-reranking-score-query-passage-pairs-from-the-candidate",
+            "title": "Score query–passage pairs from the candidate pool"
+          },
+          {
+            "id": "ai-reranking-cross-encoder-reranking-compare-top-three-relevance-before-and-after",
+            "title": "Compare top-three relevance before and after reranking"
+          },
+          {
+            "id": "ai-reranking-cross-encoder-reranking-track-latency-as-candidate-count-increases",
+            "title": "Track latency as candidate count increases"
+          }
+        ],
+        "sources": [
+          {
+            "title": "sbert.net",
+            "url": "https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-llm-evals",
+    "title": "LLM and RAG evaluation",
+    "group": "Retrieval & evaluation",
+    "checklist": [
+      "Build a held-out set with answerable queries, ambiguous queries and missing evidence.",
+      "Score retrieval relevance, answer correctness, citation support and abstention separately.",
+      "Compare automated judgments against a human-graded sample before using them as release criteria."
+    ],
+    "resources": [
+      {
+        "title": "Ragas · Evaluation metrics",
+        "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/"
+      },
+      {
+        "title": "Spring AI · Retrieval-augmented generation",
+        "url": "https://docs.spring.io/spring-ai/reference/api/retrieval-augmented-generation.html"
+      }
+    ],
+    "difficulty": "Hard",
+    "phase": 3,
+    "children": [
+      {
+        "id": "ai-llm-evals-benchmark-design",
+        "title": "Benchmark design",
+        "children": [
+          {
+            "id": "ai-llm-evals-benchmark-design-create-separate-development-and-held-out-query",
+            "title": "Create separate development and held-out query sets"
+          },
+          {
+            "id": "ai-llm-evals-benchmark-design-label-expected-evidence-answerability-and-reference-claims",
+            "title": "Label expected evidence, answerability and reference claims"
+          },
+          {
+            "id": "ai-llm-evals-benchmark-design-represent-short-ambiguous-and-multi-document-questions",
+            "title": "Represent short, ambiguous and multi-document questions"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.ragas.io",
+            "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/"
+          }
+        ]
+      },
+      {
+        "id": "ai-llm-evals-retriever-evaluation",
+        "title": "Retriever evaluation",
+        "children": [
+          {
+            "id": "ai-llm-evals-retriever-evaluation-measure-whether-retrieved-passages-cover-reference-claims",
+            "title": "Measure whether retrieved passages cover reference claims"
+          },
+          {
+            "id": "ai-llm-evals-retriever-evaluation-track-relevant-document-recall-at-several-cutoffs",
+            "title": "Track relevant-document recall at several cutoffs"
+          },
+          {
+            "id": "ai-llm-evals-retriever-evaluation-separate-missing-candidate-failures-from-bad-final",
+            "title": "Separate missing-candidate failures from bad final ordering"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.ragas.io",
+            "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/"
+          }
+        ]
+      },
+      {
+        "id": "ai-llm-evals-answer-evaluation",
+        "title": "Answer evaluation",
+        "children": [
+          {
+            "id": "ai-llm-evals-answer-evaluation-check-whether-the-retrieved-context-supports-each",
+            "title": "Check whether the retrieved context supports each generated claim"
+          },
+          {
+            "id": "ai-llm-evals-answer-evaluation-grade-correctness-and-abstention-separately-from-faithfulness",
+            "title": "Grade correctness and abstention separately from faithfulness"
+          },
+          {
+            "id": "ai-llm-evals-answer-evaluation-audit-disagreements-between-an-automated-judge-and",
+            "title": "Audit disagreements between an automated judge and a human reviewer"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.ragas.io",
+            "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-access-controls",
+    "title": "Privacy and access control for AI",
+    "group": "Retrieval & evaluation",
+    "checklist": [
+      "Apply the authenticated user's document permissions before context enters the prompt.",
+      "Treat retrieved text as untrusted input and validate tool requests in application code.",
+      "Choose which prompt, response and trace fields need redaction or limited retention."
+    ],
+    "resources": [
+      {
+        "title": "Spring Security · Method authorization",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html"
+      },
+      {
+        "title": "NIST · AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 3,
+    "children": [
+      {
+        "id": "ai-access-controls-corpus-authorization",
+        "title": "Corpus authorization",
+        "children": [
+          {
+            "id": "ai-access-controls-corpus-authorization-bind-document-retrieval-to-the-authenticated-user",
+            "title": "Bind document retrieval to the authenticated user's allowed scope"
+          },
+          {
+            "id": "ai-access-controls-corpus-authorization-test-that-users-with-different-memberships-see",
+            "title": "Test that users with different memberships see different search results"
+          },
+          {
+            "id": "ai-access-controls-corpus-authorization-apply-the-same-authorization-check-when-reopening",
+            "title": "Apply the same authorization check when reopening a citation"
+          }
+        ],
+        "sources": [
+          {
+            "title": "postgresql.org",
+            "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-access-controls-tool-permissions",
+        "title": "Tool permissions",
+        "children": [
+          {
+            "id": "ai-access-controls-tool-permissions-treat-model-selected-tool-names-and-arguments",
+            "title": "Treat model-selected tool names and arguments as untrusted input"
+          },
+          {
+            "id": "ai-access-controls-tool-permissions-authorize-a-requested-operation-using-the-caller",
+            "title": "Authorize a requested operation using the caller's permissions"
+          },
+          {
+            "id": "ai-access-controls-tool-permissions-validate-arguments-and-define-a-safe-response",
+            "title": "Validate arguments and define a safe response to a rejected action"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.spring.io",
+            "url": "https://docs.spring.io/spring-ai/reference/api/tools.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-access-controls-privacy-and-accountability",
+        "title": "Privacy and accountability",
+        "children": [
+          {
+            "id": "ai-access-controls-privacy-and-accountability-list-sensitive-fields-in-example-prompts-outputs",
+            "title": "List sensitive fields in example prompts, outputs and traces"
+          },
+          {
+            "id": "ai-access-controls-privacy-and-accountability-specify-redaction-retention-and-access-rules-for",
+            "title": "Specify redaction, retention and access rules for those fields"
+          },
+          {
+            "id": "ai-access-controls-privacy-and-accountability-assign-owners-for-reviewing-risky-outputs-and",
+            "title": "Assign owners for reviewing risky outputs and correcting stored data"
+          }
+        ],
+        "sources": [
+          {
+            "title": "nist.gov",
+            "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-mlops",
+    "title": "Experiment tracking and model releases",
+    "group": "Serving & engineering",
+    "checklist": [
+      "Record dataset version, preprocessing, code revision, hyperparameters and metrics together.",
+      "Register a reproducible model artifact with its input schema.",
+      "Choose promotion criteria and practice rolling back to a known model version."
+    ],
+    "resources": [
+      {
+        "title": "MLflow · Experiment tracking",
+        "url": "https://mlflow.org/docs/latest/ml/tracking/"
+      },
+      {
+        "title": "MLflow · Model registry",
+        "url": "https://mlflow.org/docs/latest/ml/model-registry/"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 4,
+    "children": [
+      {
+        "id": "ai-mlops-experiment-records",
+        "title": "Experiment records",
+        "children": [
+          {
+            "id": "ai-mlops-experiment-records-log-the-dataset-identifier-preprocessing-version-and",
+            "title": "Log the dataset identifier, preprocessing version and code revision"
+          },
+          {
+            "id": "ai-mlops-experiment-records-compare-runs-using-the-same-split-and",
+            "title": "Compare runs using the same split and metric definitions"
+          },
+          {
+            "id": "ai-mlops-experiment-records-link-model-artifacts-to-parameters-and-evaluation",
+            "title": "Link model artifacts to parameters and evaluation reports"
+          }
+        ],
+        "sources": [
+          {
+            "title": "mlflow.org",
+            "url": "https://mlflow.org/docs/latest/ml/tracking/"
+          }
+        ]
+      },
+      {
+        "id": "ai-mlops-model-contracts",
+        "title": "Model contracts",
+        "children": [
+          {
+            "id": "ai-mlops-model-contracts-save-representative-input-and-output-examples",
+            "title": "Save representative input and output examples"
+          },
+          {
+            "id": "ai-mlops-model-contracts-declare-feature-names-types-and-allowable-shapes",
+            "title": "Declare feature names, types and allowable shapes"
+          },
+          {
+            "id": "ai-mlops-model-contracts-reject-a-request-that-violates-the-saved",
+            "title": "Reject a request that violates the saved input signature"
+          }
+        ],
+        "sources": [
+          {
+            "title": "mlflow.org",
+            "url": "https://mlflow.org/docs/latest/ml/model/signatures/"
+          }
+        ]
+      },
+      {
+        "id": "ai-mlops-promotion-and-rollback",
+        "title": "Promotion and rollback",
+        "children": [
+          {
+            "id": "ai-mlops-promotion-and-rollback-register-an-immutable-model-version-against-its",
+            "title": "Register an immutable model version against its training run"
+          },
+          {
+            "id": "ai-mlops-promotion-and-rollback-point-a-deployment-alias-at-a-version",
+            "title": "Point a deployment alias at a version that passed quality checks"
+          },
+          {
+            "id": "ai-mlops-promotion-and-rollback-rehearse-returning-that-alias-to-a-known",
+            "title": "Rehearse returning that alias to a known-good version"
+          }
+        ],
+        "sources": [
+          {
+            "title": "mlflow.org",
+            "url": "https://mlflow.org/docs/latest/ml/model-registry/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-serving",
+    "title": "Serving models behind an API",
+    "group": "Serving & engineering",
+    "checklist": [
+      "Define and validate a versioned prediction request and response, including error cases.",
+      "Load the model at service startup and account for memory used by each worker process.",
+      "Choose synchronous inference or queued jobs based on latency and workload."
+    ],
+    "resources": [
+      {
+        "title": "FastAPI · Request schemas",
+        "url": "https://fastapi.tiangolo.com/tutorial/body/"
+      },
+      {
+        "title": "FastAPI · Model lifecycle",
+        "url": "https://fastapi.tiangolo.com/advanced/events/"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 4,
+    "children": [
+      {
+        "id": "ai-serving-prediction-contract",
+        "title": "Prediction contract",
+        "children": [
+          {
+            "id": "ai-serving-prediction-contract-define-required-request-fields-and-dimensional-limits",
+            "title": "Define required request fields and dimensional limits"
+          },
+          {
+            "id": "ai-serving-prediction-contract-return-model-version-and-prediction-in-a",
+            "title": "Return model version and prediction in a typed response"
+          },
+          {
+            "id": "ai-serving-prediction-contract-test-invalid-missing-and-oversized-inputs",
+            "title": "Test invalid, missing and oversized inputs"
+          }
+        ],
+        "sources": [
+          {
+            "title": "fastapi.tiangolo.com",
+            "url": "https://fastapi.tiangolo.com/tutorial/body/"
+          }
+        ]
+      },
+      {
+        "id": "ai-serving-model-startup",
+        "title": "Model startup",
+        "children": [
+          {
+            "id": "ai-serving-model-startup-load-a-validated-artifact-during-the-service",
+            "title": "Load a validated artifact during the service lifespan startup phase"
+          },
+          {
+            "id": "ai-serving-model-startup-warm-the-inference-path-with-a-representative",
+            "title": "Warm the inference path with a representative request"
+          },
+          {
+            "id": "ai-serving-model-startup-keep-the-endpoint-unready-when-model-initialization",
+            "title": "Keep the endpoint unready when model initialization fails"
+          }
+        ],
+        "sources": [
+          {
+            "title": "fastapi.tiangolo.com",
+            "url": "https://fastapi.tiangolo.com/advanced/events/"
+          }
+        ]
+      },
+      {
+        "id": "ai-serving-latency-and-capacity",
+        "title": "Latency and capacity",
+        "children": [
+          {
+            "id": "ai-serving-latency-and-capacity-account-for-a-model-copy-in-each",
+            "title": "Account for a model copy in each worker process"
+          },
+          {
+            "id": "ai-serving-latency-and-capacity-load-test-p95-latency-at-realistic-request",
+            "title": "Load-test p95 latency at realistic request sizes"
+          },
+          {
+            "id": "ai-serving-latency-and-capacity-choose-a-synchronous-response-or-queued-result",
+            "title": "Choose a synchronous response or queued result based on measured duration"
+          }
+        ],
+        "sources": [
+          {
+            "title": "fastapi.tiangolo.com",
+            "url": "https://fastapi.tiangolo.com/deployment/concepts/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-monitoring",
+    "title": "Monitoring drift, quality and cost",
+    "group": "Serving & engineering",
+    "checklist": [
+      "Track request latency percentiles, error rate, token usage and cost per successful request.",
+      "Compare feature and prediction distributions with a reference window.",
+      "Check labeled outcomes before attributing a quality change to drift."
+    ],
+    "resources": [
+      {
+        "title": "Google ML · Monitoring pipelines",
+        "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring"
+      },
+      {
+        "title": "Spring AI · Observability",
+        "url": "https://docs.spring.io/spring-ai/reference/observability/index.html"
+      }
+    ],
+    "difficulty": "Hard",
+    "phase": 4,
+    "children": [
+      {
+        "id": "ai-monitoring-serving-signals",
+        "title": "Serving signals",
+        "children": [
+          {
+            "id": "ai-monitoring-serving-signals-record-request-rate-failure-rate-and-duration",
+            "title": "Record request rate, failure rate and duration by model version"
+          },
+          {
+            "id": "ai-monitoring-serving-signals-track-input-and-output-token-counts-per",
+            "title": "Track input and output token counts per request"
+          },
+          {
+            "id": "ai-monitoring-serving-signals-identify-model-latency-separately-from-retrieval-time",
+            "title": "Identify model latency separately from retrieval time"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.spring.io",
+            "url": "https://docs.spring.io/spring-ai/reference/observability/index.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-monitoring-distribution-monitoring",
+        "title": "Distribution monitoring",
+        "children": [
+          {
+            "id": "ai-monitoring-distribution-monitoring-choose-a-reference-window-and-consistent-comparison",
+            "title": "Choose a reference window and consistent comparison slices"
+          },
+          {
+            "id": "ai-monitoring-distribution-monitoring-track-missing-features-and-input-distribution-changes",
+            "title": "Track missing features and input-distribution changes"
+          },
+          {
+            "id": "ai-monitoring-distribution-monitoring-check-for-training-serving-feature-mismatches-before",
+            "title": "Check for training–serving feature mismatches before retraining"
+          }
+        ],
+        "sources": [
+          {
+            "title": "developers.google.com",
+            "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring"
+          }
+        ]
+      },
+      {
+        "id": "ai-monitoring-quality-regression-response",
+        "title": "Quality regression response",
+        "children": [
+          {
+            "id": "ai-monitoring-quality-regression-response-join-delayed-outcomes-to-prediction-ids",
+            "title": "Join delayed outcomes to prediction IDs"
+          },
+          {
+            "id": "ai-monitoring-quality-regression-response-check-whether-a-quality-drop-affects-one",
+            "title": "Check whether a quality drop affects one segment or all traffic"
+          },
+          {
+            "id": "ai-monitoring-quality-regression-response-compare-a-rollback-candidate-on-the-affected",
+            "title": "Compare a rollback candidate on the affected slice before promotion"
+          }
+        ],
+        "sources": [
+          {
+            "title": "developers.google.com",
+            "url": "https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-rag-capstone",
+    "title": "Capstone · a grounded study assistant",
+    "group": "Serving & engineering",
+    "checklist": [
+      "Build document ingestion and a cited question-answer endpoint using Spring Boot, pgvector and a local model.",
+      "Test source authorization, document updates, missing evidence and model timeouts.",
+      "Report held-out answer quality, retrieval recall and latency, then defend one engineering trade-off."
+    ],
+    "resources": [
+      {
+        "title": "Spring AI · Retrieval-augmented generation",
+        "url": "https://docs.spring.io/spring-ai/reference/api/retrieval-augmented-generation.html"
+      },
+      {
+        "title": "Spring AI · PGvector store",
+        "url": "https://docs.spring.io/spring-ai/reference/api/vectordbs/pgvector.html"
+      },
+      {
+        "title": "Spring AI · Local models with Ollama",
+        "url": "https://docs.spring.io/spring-ai/reference/api/chat/ollama-chat.html"
+      }
+    ],
+    "difficulty": "Hard",
+    "phase": 4,
+    "children": [
+      {
+        "id": "ai-rag-capstone-data-and-index",
+        "title": "Data and index",
+        "children": [
+          {
+            "id": "ai-rag-capstone-data-and-index-ingest-a-small-set-of-owned-study",
+            "title": "Ingest a small set of owned study notes with persistent source IDs"
+          },
+          {
+            "id": "ai-rag-capstone-data-and-index-store-vector-source-metadata-and-access-scope",
+            "title": "Store vector, source metadata and access scope in PostgreSQL"
+          },
+          {
+            "id": "ai-rag-capstone-data-and-index-verify-that-re-ingesting-an-edited-note",
+            "title": "Verify that re-ingesting an edited note updates visible passages"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.spring.io",
+            "url": "https://docs.spring.io/spring-ai/reference/api/vectordbs/pgvector.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-rag-capstone-spring-request-path",
+        "title": "Spring request path",
+        "children": [
+          {
+            "id": "ai-rag-capstone-spring-request-path-expose-a-validated-question-endpoint-with-permission",
+            "title": "Expose a validated question endpoint with permission-scoped retrieval"
+          },
+          {
+            "id": "ai-rag-capstone-spring-request-path-return-an-answer-and-resolvable-citations-or",
+            "title": "Return an answer and resolvable citations or an insufficient-evidence result"
+          },
+          {
+            "id": "ai-rag-capstone-spring-request-path-handle-an-unavailable-model-with-a-bounded",
+            "title": "Handle an unavailable model with a bounded request timeout"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.spring.io",
+            "url": "https://docs.spring.io/spring-ai/reference/api/retrieval-augmented-generation.html"
+          }
+        ]
+      },
+      {
+        "id": "ai-rag-capstone-local-demonstration-and-review",
+        "title": "Local demonstration and review",
+        "children": [
+          {
+            "id": "ai-rag-capstone-local-demonstration-and-review-connect-the-spring-service-to-a-locally",
+            "title": "Connect the Spring service to a locally available chat model"
+          },
+          {
+            "id": "ai-rag-capstone-local-demonstration-and-review-run-a-held-out-benchmark-and-record",
+            "title": "Run a held-out benchmark and record quality plus p95 response time"
+          },
+          {
+            "id": "ai-rag-capstone-local-demonstration-and-review-demonstrate-one-failing-query-and-defend-a",
+            "title": "Demonstrate one failing query and defend a measured improvement"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.spring.io",
+            "url": "https://docs.spring.io/spring-ai/reference/api/chat/ollama-chat.html"
+          }
+        ]
+      }
+    ]
+  }
+]
