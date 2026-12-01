@@ -1,5 +1,5 @@
 import {day, ahead, nice, escape as e} from './engine.js';
-import {active, defaults, duration, limit, elapsed, elapsedAt, entriesFor, isStudy, labels, roundCount, sessionId, workKinds} from './session-model.js';
+import {active, defaults, duration, limit, elapsed, elapsedAt, entriesFor, isStudy, labels, roundCount, sessionId, workKinds, maxSessionTitle, sessionTitle} from './session-model.js';
 import {dailyFocus} from './focus.js';
 import {clockValue, face, minutes} from './study-view.js';
 import {icon} from './icons.js';
@@ -21,18 +21,21 @@ export function updateDial(s) {
     output.classList.toggle('long-time',output.textContent.length>5);
   }
 }
-function timer(clock,selected,prefs) {
+function timer(clock,selected,prefs,draftTitle) {
   const s=active(clock.history), mode=s?.mode||selected, foreign=s?.status==='running'&&!clock.owns;
   const running=s?.status==='running', study=isStudy(mode), rounds=roundCount(clock.history);
   const controls = foreign ? '<p class="other-clock">Timer controls are open in another tab.</p>' : s
     ? (running?ctl('pause','Pause',true):ctl('resume','Resume',true))+ctl('finish',study?'Finish session':'End break')
     : ctl('start',study?'Start focus':'Start break',true);
+  const title = s?.title ? '<strong class="session-name" style="max-width:100%;overflow-wrap:anywhere">'+e(s.title)+'</strong>'
+    : !s && study ? '<label>Session title <small>(optional)</small><input id="session-title" type="text" maxlength="'+maxSessionTitle+'" value="'+e(draftTitle)+'" placeholder="What are you working on?"></label>'
+    : '';
   return '<section class="desk-timer"><div class="mode-bar" role="group" aria-label="Timer mode">'+Object.entries(labels).map(([key,label])=>
     '<button type="button" data-mode="'+key+'" aria-pressed="'+(mode===key)+'" '+(s&&mode!==key?'disabled':'')+'>'+label+'</button>').join('')+
     '</div><div class="dial" style="--sweep:'+pct(s,Date.now(),mode)+'%"><div class="dial-inner"><span class="dial-status">'+
     (s?running?'In progress':'Paused':'Ready')+'</span><span id="clock-value" class="'+(clockValue(s,selected,prefs).length>5?'long-time':'')+'" role="timer">'+clockValue(s,selected,prefs)+'</span><span class="dial-label">'+
     (mode==='free'?'Counting up':(s?limit(s):duration(mode,prefs))/60000+' minute '+(study?'focus':'break'))+
-    '</span></div></div><div class="studio-controls">'+controls+'</div>'+
+    '</span></div></div>'+title+'<div class="studio-controls">'+controls+'</div>'+
     '<div class="cycle-line">'+(mode==='free'?'Open timer · finish when you’re ready':mode==='longBreak'?'Long break · your next focus starts a new cycle':mode==='break'?'Short break · resume with another focus session':'Round '+Math.min(rounds+1,prefs.rounds)+' of '+prefs.rounds+' · '+(rounds+1>=prefs.rounds?prefs.longBreak+' min long':prefs.break+' min short')+' break next')+'</div></section>';
 }
 function workList(work) {
@@ -43,7 +46,7 @@ function workPane(clock,journal,plan,data) {
   const s=current&&isStudy(current.mode)?current:recent;
   const work=s?entriesFor(journal,s):[], live=current&&isStudy(current.mode);
   return '<section class="studio-card work-pane"><div class="studio-section-heading"><h2>'+(live?'This session':s?'Last focus session':'Session plan')+'</h2>'+icon('list',19)+'</div>'+
-    (s?'<p class="section-note">'+e(labels[s.mode])+' · '+e(time(s.spans[0][0]))+' · '+(live?(current.status==='paused'?'Paused':'Recording'):'Finished')+'</p>':'')+
+    (s?'<p class="section-note">'+e(sessionTitle(s))+' · '+e(time(s.spans[0][0]))+' · '+(live?(current.status==='paused'?'Paused':'Recording'):'Finished')+'</p>':'')+
     (work.length?workList(work):'<p class="work-empty">'+(s&&!live?(s.id?'No work was checked off during this session.':'This session predates work tracking.'):live&&current.status==='paused'?'Resume to record more work.':'Check off a topic, skill or problem while the timer runs. It appears here with its completion time.')+'</p>')+
     '<div class="study-links"><small>From today’s plan</small>'+plan.map(b=>{const it=data.index.get(b.id);return '<button data-act="item" data-id="'+e(it.id)+'">'+icon(b.kind==='practice'?'code':b.kind==='recall'?'cards':'book',15)+'<span>'+e(it.title)+'</span>'+icon('right',14)+'</button>';}).join('')+'</div></section>';
 }
@@ -72,14 +75,14 @@ function historyPanel(clock,journal,filter,count) {
     (finished.length?finished.slice(0,count).map(s=>{
       const work=entriesFor(journal,s),start=s.spans[0][0], end=s.spans.at(-1)[1];
       const note=!isStudy(s.mode)?'Break time is excluded from focus totals.':s.id?'No items checked off.':'This session predates work tracking.';
-      return '<details class="history-row" data-history="'+e(sessionId(s))+'"><summary><span class="history-icon">'+icon(isStudy(s.mode)?'clock':'leaf',18)+'</span><span class="history-name"><strong>'+e(labels[s.mode])+'</strong><small>'+e(when(start)+' · '+time(start))+'</small></span><span class="history-numbers"><strong>'+face(elapsed(s))+'</strong><small>'+(isStudy(s.mode)?work.length+(work.length===1?' entry':' entries'):'Break')+'</small></span>'+icon('down',15)+'</summary><div class="history-body"><p class="section-note">'+e(time(start)+' – '+(day(new Date(start))===day(new Date(end))?'':when(end)+' ')+time(end))+' · '+plural(s.spans.length-1,'pause')+'</p>'+(work.length?workList(work):'<p>'+note+'</p>')+'</div></details>';
+      return '<details class="history-row" data-history="'+e(sessionId(s))+'"><summary><span class="history-icon">'+icon(isStudy(s.mode)?'clock':'leaf',18)+'</span><span class="history-name"><strong>'+e(sessionTitle(s))+'</strong><small>'+(s.title?e(labels[s.mode])+' · ':'')+e(when(start)+' · '+time(start))+'</small></span><span class="history-numbers"><strong>'+face(elapsed(s))+'</strong><small>'+(isStudy(s.mode)?work.length+(work.length===1?' entry':' entries'):'Break')+'</small></span>'+icon('down',15)+'</summary><div class="history-body"><p class="section-note">'+e(time(start)+' – '+(day(new Date(start))===day(new Date(end))?'':when(end)+' ')+time(end))+' · '+plural(s.spans.length-1,'pause')+'</p>'+(work.length?workList(work):'<p>'+note+'</p>')+'</div></details>';
     }).join(''):'<p class="history-empty">'+(filter==='breaks'?'Your finished breaks will appear here.':'Finish a session to see its time and work here.')+'</p>')+
     (finished.length>count?'<button class="btn secondary" data-history-more>Show more sessions</button>':'')+'</section>';
 }
-export function focusPage(clock,state,selected,plan,data,filter,count,selectedDay) {
+export function focusPage(clock,state,selected,plan,data,filter,count,selectedDay,draftTitle='') {
   const prefs=state.settings.focus||defaults;
   return '<div class="studio"><div class="studio-intro"><div><div class="eyebrow">'+icon('clock',15)+e(nice(day(),{weekday:'long',month:'long',day:'numeric'}))+'</div><h1>Focus</h1></div><button class="btn secondary" data-act="timer-settings">'+icon('settings',16)+'Timer settings</button></div>'+
-    '<div class="studio-grid">'+timer(clock,selected,prefs)+'<aside>'+workPane(clock,state,plan,data)+analytics(clock,state,selectedDay)+'</aside></div>'+historyPanel(clock,state,filter,count)+'</div>';
+    '<div class="studio-grid">'+timer(clock,selected,prefs,draftTitle)+'<aside>'+workPane(clock,state,plan,data)+analytics(clock,state,selectedDay)+'</aside></div>'+historyPanel(clock,state,filter,count)+'</div>';
 }
 export function settingsForm(prefs) {
   return '<h2 id="dialog-title">Timer settings</h2><p class="section-note">Saved lengths apply to your next session.</p><form id="focus-form"><div class="focus-inputs">'+[['pomodoro','Focus minutes',180],['break','Short break minutes',60],['longBreak','Long break minutes',120],['rounds','Rounds before a long break',12]].map(([k,l,m])=>'<label>'+l+'<input name="'+k+'" type="number" min="1" max="'+m+'" step="1" required value="'+prefs[k]+'"></label>').join('')+'</div><label class="flagline"><input type="checkbox" name="sound" '+(prefs.sound?'checked':'')+'>Play a chime when the timer ends</label><button type="submit" class="btn primary">Save timer settings</button></form>';

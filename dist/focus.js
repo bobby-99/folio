@@ -1,4 +1,4 @@
-import {active, elapsed, duration, limit, defaults, labels, updateClock, isStudy} from './session-model.js';
+import {active, elapsed, duration, limit, defaults, labels, updateClock, isStudy, maxSessionTitle} from './session-model.js';
 export {active, elapsed, labels, updateClock} from './session-model.js';
 export const FOCUS_KEY = 'folio-focus-v1';
 export function validateSessions(book) {
@@ -10,6 +10,8 @@ export function validateSessions(book) {
         || (session.status !== 'done' && i !== book.length - 1) || !Array.isArray(session.spans) || !session.spans.length) {
       throw Error('Invalid focus session.');
     }
+    if (session.title !== undefined && (typeof session.title !== 'string' || session.title.length > maxSessionTitle ||
+        !session.title.trim() || /[\r\n]/.test(session.title))) throw Error('Invalid session title.');
     if (session.id !== undefined) {
       if (typeof session.id !== 'string' || !/^[a-f0-9-]{36}$/.test(session.id) || ids.has(session.id)) throw Error('Invalid session ID.');
       ids.add(session.id);
@@ -57,7 +59,7 @@ export function createClock(onChange, onError) {
 
   // The browser releases this exclusive lock if the owner tab crashes. The next
   // owner resumes from the last durable heartbeat rather than adding the time away.
-  async function control(command, mode, importJournal, prefs = defaults) {
+  async function control(command, mode, importJournal, prefs = defaults, title = '') {
     if (broken && command !== 'import') return onError('Focus storage is unavailable.');
     if (!navigator.locks) return onError('The timer needs a browser with Web Locks on HTTPS or localhost.');
     if (busy) return;
@@ -78,7 +80,8 @@ export function createClock(onChange, onError) {
         if (session?.status === 'running') session.status = 'paused';
       } else if (command === 'start' && !session && Object.hasOwn(labels, mode)) {
         const length = duration(mode,prefs);
-        history.push({id:crypto.randomUUID(), mode, ...(Number.isFinite(length) ? {limitMs:length} : {}), status:'running', spans:[[now,now]]});
+        const name = isStudy(mode) ? title.replace(/[\r\n]+/g, ' ').trim().slice(0,maxSessionTitle).trimEnd() : '';
+        history.push({id:crypto.randomUUID(), mode, ...(name ? {title:name} : {}), ...(Number.isFinite(length) ? {limitMs:length} : {}), status:'running', spans:[[now,now]]});
       } else if (command === 'resume' && session?.status === 'paused') {
         session.spans.push([now, now]); session.status = 'running';
       } else if (session && (command === 'pause' || command === 'finish')) {

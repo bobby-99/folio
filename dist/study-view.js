@@ -1,6 +1,6 @@
-import {defaults, duration, limit, elapsedAt, isStudy} from './session-model.js';
+import {defaults, duration, limit, elapsedAt, isStudy, sessionTitle} from './session-model.js';
 import {day, ahead, dateObj, nice, escape as e} from './engine.js';
-import {active, elapsed, labels, dailyFocus} from './focus.js';
+import {active, elapsed, dailyFocus} from './focus.js';
 import {icon} from './icons.js';
 
 export function minutes(ms) {
@@ -22,7 +22,7 @@ export function clockValue(session, selected, prefs = defaults) {
 export function timerPanel(clock) {
   const session = active(clock.history);
   return '<a class="panel focus-entry" id="focus-panel" href="#focus"><span class="focus-entry-icon">'+icon('clock',24)+'</span><span><strong>Focus</strong><small>'+
-    (session ? e(labels[session.mode]+' · '+session.status) : 'Pomodoro, open timer & session history')+'</small></span>'+icon('right',18)+'</a>';
+    (session ? e(sessionTitle(session)+' · '+session.status) : 'Pomodoro, open timer & session history')+'</small></span>'+icon('right',18)+'</a>';
 }
 export function rhythm(book, activity, goal, metric, selectedDate) {
   const today = day(), weekday = (dateObj(today).getDay()+6)%7;
@@ -53,7 +53,7 @@ export function rhythm(book, activity, goal, metric, selectedDate) {
     '<div class="calendar"><div class="months">'+months.join('')+'</div><div class="weekdays" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span></div><div class="squares" role="group" aria-label="Daily study calendar. Use arrow keys to explore.">'+marks.join('')+'</div></div>'+
     '<div class="cal-caption">'+dateLabel(current)+' · '+e(minutes(totals[current]||0))+' focus · '+(activity[current]||0)+' actions</div>'+
     '<div class="cal-key">'+(metric==='time'?'Focus minutes':'Study actions')+['0',metric==='time'?'&lt;15':'1',metric==='time'?'15+':'2',metric==='time'?'30+':'3',metric==='time'?'60+':'4+'].map((v,i)=>'<span><i class="day-square l'+i+'"></i>'+v+'</span>').join('')+'</div>'+
-    '<details class="session-log"><summary>Recent focus sessions</summary>'+(history.length?history.map(s=>'<div><span>'+dateLabel(day(new Date(s.spans[0][0])))+' · '+labels[s.mode]+'</span><strong>'+e(minutes(elapsed(s)))+'</strong></div>').join(''):'<p>Finish a focus session to add it here.</p>')+'</details></section>';
+    '<details class="session-log"><summary>Recent focus sessions</summary>'+(history.length?history.map(s=>'<div><span>'+dateLabel(day(new Date(s.spans[0][0])))+' · '+e(sessionTitle(s))+'</span><strong>'+e(minutes(elapsed(s)))+'</strong></div>').join(''):'<p>Finish a focus session to add it here.</p>')+'</details></section>';
 }
 export function curriculumNodes(nodes, checked, query='') {
   const q=query.trim().toLowerCase();

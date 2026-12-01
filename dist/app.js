@@ -32,10 +32,13 @@ function chime() {
     tone.connect(volume).connect(audio.destination);tone.start(at);tone.stop(at+.45);
   }
 }
+let sessionTitleDraft = '';
 function drawStudio() {
+  const titleInput = main.querySelector('#session-title');
+  if (titleInput) sessionTitleDraft = titleInput.value;
   const expanded = [...main.querySelectorAll('[data-history][open]')].map(el=>el.dataset.history);
   const focused = document.activeElement;
-  main.innerHTML = focusPage(clock,state,selectedMode,todayPlan(data,state),data,historyFilter,historyCount,selectedFocusDay);
+  main.innerHTML = focusPage(clock,state,selectedMode,todayPlan(data,state),data,historyFilter,historyCount,selectedFocusDay,sessionTitleDraft);
   for (const el of main.querySelectorAll('[data-history]')) el.open=expanded.includes(el.dataset.history);
   if (focused?.dataset.timer) (main.querySelector('[data-timer="'+focused.dataset.timer+'"]') || main.querySelector('[data-timer]'))?.focus({preventScroll:true});
 }
@@ -683,7 +686,12 @@ document.addEventListener('click', evt => {
   const ctl = evt.target.closest('[data-timer],[data-metric],[data-calendar]');
   if (ctl?.dataset.timer) {
     if (['start','resume'].includes(ctl.dataset.timer)) openAudio();
-    void clock.control(ctl.dataset.timer,selectedMode,null,prefs()); return;
+    const command = ctl.dataset.timer;
+    const title = command === 'start' ? $('#session-title')?.value || '' : '';
+    void clock.control(command,selectedMode,null,prefs(),title).then(()=>{
+      if (command === 'start' && active(clock.history) && isStudy(active(clock.history).mode)) sessionTitleDraft = '';
+    });
+    return;
   }
   const chartDay=evt.target.closest('[data-focus-day]')?.dataset.focusDay;
   if (chartDay) {

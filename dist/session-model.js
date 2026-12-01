@@ -1,6 +1,8 @@
 export const defaults = Object.freeze({pomodoro:25, break:5, longBreak:15, rounds:4, sound:false});
 export const labels = {pomodoro:'Pomodoro', free:'Open timer', break:'Short break', longBreak:'Long break'};
 export const isStudy = mode => mode === 'pomodoro' || mode === 'free';
+export const maxSessionTitle = 100;
+export const sessionTitle = session => session.title || labels[session.mode];
 export const elapsed = session => session.spans.reduce((ms, [start, end]) => ms + end - start, 0);
 export const active = book => book.at(-1)?.status !== 'done' ? book.at(-1) : undefined;
 export const duration = (mode, prefs = defaults) => mode === 'free' ? Infinity : (prefs[mode] ?? defaults[mode]) * 60000;

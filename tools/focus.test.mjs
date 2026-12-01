@@ -99,10 +99,11 @@ test('real controller survives pause, reload, resume, expiration and JSON restor
     locks.add(key);try {await fn({name:key});} finally {locks.delete(key);}
   }}});
   const clock=createClock(()=>{},text=>errors.push(text));
-  const task=clock.control('start','pomodoro',null,{...defaults,pomodoro:1});
+  const task=clock.control('start','pomodoro',null,{...defaults,pomodoro:1},'  SQL joins practice  ');
   assert.equal(clock.owns,true);
   now+=17000;clock.heartbeat(true);
   assert.equal(clock.snapshot()[0].status,'paused');
+  assert.equal(clock.snapshot()[0].title,'SQL joins practice');
   assert.equal(active(clock.history).status,'running');
   const other=createClock(()=>{},text=>errors.push(text));
   assert.equal(other.owns,false);
@@ -119,6 +120,7 @@ test('real controller survives pause, reload, resume, expiration and JSON restor
   assert.equal(completed.status,'done');
   assert.equal(elapsed(completed),60000);
   const data=JSON.parse(JSON.stringify({...journal,focusSessions:other.snapshot()}));
+  assert.equal(data.focusSessions[0].title,'SQL joins practice');
   let restored=false;
   await clock.control('import',data.focusSessions,()=>{restored=!!validate(data);});
   assert.ok(restored);
