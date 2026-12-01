@@ -1,4 +1,4 @@
-import {defaults, entriesFor, isStudy, limit, elapsed, suggestedMode, trackWork, validatePrefs} from './session-model.js';
+import {defaults, entriesFor, isStudy, sessionId, sessionTitle, maxSessionTitle, limit, elapsed, suggestedMode, trackWork, validatePrefs} from './session-model.js';
 import {focusPage, analytics, updateDial, settingsForm} from './focus-page.js';
 import {active, createClock, validateSessions, labels, dailyFocus} from './focus.js';
 import {timerPanel, clockValue, rhythm, curriculumNodes, leaves, searchTitles} from './study-view.js';
@@ -215,7 +215,7 @@ function queueRow(it) {
   + '</span>' + icon('right', 14) + '</button>';
 }
 function heatmap() {
-  return rhythm(clock.history, state.activity, state.settings.minutes, heatMetric, heatDate);
+  return rhythm(clock.history, state.activity, state.settings.minutes, heatMetric, heatDate, state.focusWork);
 }
 function studyStreak() {
   const first = clock.history[0]?.spans[0][0];
@@ -275,10 +275,13 @@ function catalogueRows() {
     const open = openGroups.has(group) || filters.query || filters.group || filters.status || filters.saved || filters.difficulty;
     const rows = list.map(it => {
       const r = rec(it.id);
-      return '<button class="itemrow" data-act="item" data-id="' + e(it.id) + '"><span class="item-main">' + (k === 'backend' ? '<small class="topic-id">'
+      const row = '<button class="itemrow" data-act="item" data-id="' + e(it.id) + '"><span class="item-main">' + (k === 'backend' ? '<small class="topic-id">'
       + e(it.id) + '</small>':'') + e(it.title) + skillSummary(it) + (r.bookmark ? ' ' + icon('bookmark', 13):'') + '</span><span class="rowbadges">'
-      + (!road ? tag(it.difficulty):'') + tag(status(it.id)) + (r.revisit ? icon('flag', 14):'') + (k === 'dsa' && r.solved ? '<small>'
-      + e(nice(r.solved)) + '</small>':'') + icon('right', 14) + '</span></button>'
+      + (!road ? tag(it.difficulty):'') + (k==='dsa' && ['Done','Not started'].includes(status(it.id)) ? '' : tag(status(it.id))) + (r.revisit ? icon('flag', 14):'') + (k === 'dsa' && r.solved ? '<small>'
+      + e(nice(r.solved)) + '</small>':'') + icon('right', 14) + '</span></button>';
+      if (k!=='dsa') return row;
+      const checked=status(it.id)==='Done';
+      return '<div class="tracker-check-row"><label class="tracker-check"><input type="checkbox" data-problem-check="'+e(it.id)+'" aria-label="Completed: '+e(it.title)+'" '+(checked?'checked':'')+'></label>'+row+'</div>';
     }).join('');
     return '<details class="branch" data-group="' + e(group) + '" ' + (open ? 'open':'') + '><summary>' + (road ? '<span class="node">'
     + icon(k === 'backend' ? 'tree':'spark', 17) + '</span>':'') + '<strong>' + e(group) + '</strong><small>' + list.filter(it => status(it.id) === 'Done').length
@@ -481,7 +484,7 @@ function changes() {
   mock = null;
   show('<div class="eyebrow">' + icon('tree', 15) + ' Curriculum</div><h2 id="dialog-title">Roadmap changelog.</h2><ul class="change-list"><li><strong>Expanded the entire curriculum.</strong> The 81 backend and 24 AI topics now contain searchable skill trees. Each leaf can be checked independently. Topic exit checks and existing progress use their original records.</li><li><strong>Kept the original map.</strong> All 79 numbered topics retain their IDs. Frontend, data engineering, legacy Java and deeper infrastructure remain available for later study.</li><li><strong>Moved SQL to the front.</strong> Outer joins, NULL, self-joins and HAVING lead into Java collections and OOP, followed by Spring Boot and a project you can defend.</li><li><strong>Added two trackable milestones.</strong> Operating systems (0.6) covers a gap in the foundations. The finance API (10.4) turns the existing capstone into an independent build with tests.</li><li><strong>Added coding, interview and AI collections.</strong> The companion roadmaps were referenced but never supplied. These collections were curated separately for software, backend and AI-adjacent interviews.</li><li><strong>Made the sprint adjustable.</strong> The default is 90 minutes a day, with 30 minutes for cumulative recall. December 19, 2026 is a planning target.</li></ul>');
 }
-function setStatus(id, value) {
+function setStatus(id, value, openDetails = true) {
   const r = record(id), old=status(id);
   r.status = value;
   if (value === 'Learning' || value === 'Not started') {
@@ -509,7 +512,7 @@ function setStatus(id, value) {
   log();
   save();
   paint();
-  itemDetail(id, true);
+  if (openDetails) itemDetail(id, true);
 }
 function rate(id, value) {
   const r = record(id), old=status(id);
@@ -683,6 +686,18 @@ async function routeAction(el) {
   }
 }
 document.addEventListener('click', evt => {
+  const sessionAction=evt.target.closest('[data-session-edit],[data-session-delete]');
+  if (sessionAction) {
+    const id=sessionAction.dataset.sessionEdit || sessionAction.dataset.sessionDelete;
+    const entry=clock.history.find(row=>row.status==='done' && sessionId(row)===id);
+    if (!entry) return;
+    const deleting=Boolean(sessionAction.dataset.sessionDelete);
+    const fields=deleting
+      ? '<p>Remove “'+e(sessionTitle(entry))+'” from your history and focus totals? Your tracker progress stays saved.</p>'
+      : '<label class="session-title-field"><span>Session title</span><input name="title" type="text" maxlength="'+maxSessionTitle+'" value="'+e(entry.title || '')+'"></label>';
+    show('<h2 id="dialog-title">'+(deleting?'Delete session':'Edit session title')+'</h2><form id="session-edit-form" data-id="'+e(id)+'" data-command="'+(deleting?'delete':'rename')+'">'+fields+'<div class="session-actions"><button type="submit" class="btn primary">'+(deleting?'Delete session':'Save title')+'</button><button type="button" class="btn secondary" data-act="close">Cancel</button></div></form>');
+    return;
+  }
   const ctl = evt.target.closest('[data-timer],[data-metric],[data-calendar]');
   if (ctl?.dataset.timer) {
     if (['start','resume'].includes(ctl.dataset.timer)) openAudio();
@@ -762,6 +777,28 @@ document.addEventListener('submit', ev => {
     ev.preventDefault();
     applySettings()
   }
+});
+document.addEventListener('submit', async event => {
+  const form = event.target;
+  if (form.id !== 'session-edit-form') return;
+  event.preventDefault();
+  const button = form.querySelector('[type="submit"]');
+  button.disabled = true;
+  const result = await clock.control(form.dataset.command,form.dataset.id,null,prefs(),form.elements.title?.value || '');
+  if (result && form.isConnected) {
+    if (form.dataset.command==='delete' && state.focusWork?.[form.dataset.id]) {
+      delete state.focusWork[form.dataset.id];
+      save();
+    }
+    sheet.close();
+  } else button.disabled = false;
+});
+document.addEventListener('change', event => {
+  const box = event.target;
+  const id = box.dataset.problemCheck;
+  if (!id) return;
+  setStatus(id,box.checked?'Done':'Not started',false);
+  main.querySelector('[data-problem-check="'+id+'"]')?.focus({preventScroll:true});
 });
 document.addEventListener('change', async ev => {
   const el = ev.target, id = el.id;

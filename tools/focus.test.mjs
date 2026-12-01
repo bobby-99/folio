@@ -96,7 +96,7 @@ test('real controller survives pause, reload, resume, expiration and JSON restor
   globalStub('document',{addEventListener(){}});
   globalStub('navigator',{locks:{request:async(key,opts,fn)=>{
     if (locks.has(key)) return fn(null);
-    locks.add(key);try {await fn({name:key});} finally {locks.delete(key);}
+    locks.add(key);try {return await fn({name:key});} finally {locks.delete(key);}
   }}});
   const clock=createClock(()=>{},text=>errors.push(text));
   const task=clock.control('start','pomodoro',null,{...defaults,pomodoro:1},'  SQL joins practice  ');
@@ -126,5 +126,10 @@ test('real controller survives pause, reload, resume, expiration and JSON restor
   assert.ok(restored);
   assert.deepEqual(JSON.parse(values.get(FOCUS_KEY)),data.focusSessions);
   assert.deepEqual(entriesFor(data,clock.history[0]),[{...problem,at:117000}]);
+  assert.equal(await clock.control('rename',completed.id,null,defaults,' SQL review '),true);
+  assert.equal(clock.snapshot()[0].title,'SQL review');
+  assert.equal(elapsed(clock.snapshot()[0]),60000);
+  assert.equal(await clock.control('delete',completed.id),true);
+  assert.deepEqual(JSON.parse(values.get(FOCUS_KEY)),[]);
   assert.deepEqual(errors,[]);
 });

@@ -1,4 +1,4 @@
-import {active, elapsed, duration, limit, defaults, labels, updateClock, isStudy, maxSessionTitle} from './session-model.js';
+import {active, elapsed, duration, limit, defaults, labels, updateClock, isStudy, maxSessionTitle, sessionId} from './session-model.js';
 export {active, elapsed, labels, updateClock} from './session-model.js';
 export const FOCUS_KEY = 'folio-focus-v1';
 export function validateSessions(book) {
@@ -76,6 +76,23 @@ export function createClock(onChange, onError) {
       }
       const session = active(history);
       const now = Math.max(Date.now(), history.at(-1)?.spans.at(-1)[1] || 0);
+      if (command === 'rename' || command === 'delete') {
+        const index = history.findIndex(entry => entry.status === 'done' && sessionId(entry) === mode);
+        if (index < 0) {
+          if (session?.status !== 'running') unlock();
+          return onError('That finished session is no longer available.');
+        }
+        if (command === 'delete') history.splice(index,1);
+        else {
+          const name = title.trim().slice(0,maxSessionTitle).trimEnd();
+          if (name) history[index].title = name;
+          else delete history[index].title;
+        }
+        save();
+        if (session?.status !== 'running') unlock();
+        onChange();
+        return true;
+      }
       if (command === 'recover') {
         if (session?.status === 'running') session.status = 'paused';
       } else if (command === 'start' && !session && Object.hasOwn(labels, mode)) {
@@ -92,10 +109,10 @@ export function createClock(onChange, onError) {
       if (active(history)?.status !== 'running') unlock();
       onChange();
     };
-    if (release) { try { change(); } catch (err) { failed(err); } return; }
+    if (release) { try { return change(); } catch (err) { failed(err); } return; }
     busy = true;
     try {
-      await navigator.locks.request(FOCUS_KEY, {ifAvailable:true}, async lock => {
+      return await navigator.locks.request(FOCUS_KEY, {ifAvailable:true}, async lock => {
         busy = false;
         if (!lock) {
           if (command !== 'recover') onError('Use the tab where the timer is running to change it.');
@@ -105,8 +122,9 @@ export function createClock(onChange, onError) {
         const held = new Promise(resolve => { release = resolve; });
         // A running record with a free lock was left by a terminated tab.
         if (active(history)?.status === 'running') active(history).status = 'paused';
-        change();
+        const result = change();
         await held;
+        return result;
       });
     } catch (err) { failed(err); } finally { busy = false; }
   }

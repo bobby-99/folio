@@ -1,4 +1,4 @@
-import {defaults, duration, limit, elapsedAt, isStudy, sessionTitle} from './session-model.js';
+import {defaults, duration, limit, elapsedAt, isStudy, sessionTitle, sessionId, workKinds} from './session-model.js';
 import {day, ahead, dateObj, nice, escape as e} from './engine.js';
 import {active, elapsed, dailyFocus} from './focus.js';
 import {icon} from './icons.js';
@@ -24,7 +24,32 @@ export function timerPanel(clock) {
   return '<a class="panel focus-entry" id="focus-panel" href="#focus"><span class="focus-entry-icon">'+icon('clock',24)+'</span><span><strong>Focus</strong><small>'+
     (session ? e(sessionTitle(session)+' · '+session.status) : 'Pomodoro, open timer & session history')+'</small></span>'+icon('right',18)+'</a>';
 }
-export function rhythm(book, activity, goal, metric, selectedDate) {
+function rhythmInsights(book, totals, today, goal, focusWork) {
+  const days = Array.from({length:7},(_,i)=>totals[ahead(today,-i)]||0);
+  const total = days.reduce((sum,value)=>sum+value,0);
+  const previous = Array.from({length:7},(_,i)=>totals[ahead(today,-7-i)]||0).reduce((sum,value)=>sum+value,0);
+  const activeDays = days.filter(Boolean).length;
+  const goalDays = days.filter(value=>value>=goal*60000).length;
+  const cutoff = new Date(ahead(today,-6)+'T00:00:00').getTime();
+  const breakdown = new Map();
+  for (const session of book.filter(entry=>isStudy(entry.mode))) {
+    for (const entry of Object.values(focusWork?.[sessionId(session)] || {})) {
+      if (entry.at>=cutoff) breakdown.set(entry.kind,(breakdown.get(entry.kind)||0)+1);
+    }
+  }
+  const comparison = total===previous ? 'Same as the previous 7 days'
+    : minutes(Math.abs(total-previous))+(total>previous?' more':' less')+' than the previous 7 days';
+  return '<div class="rhythm-insights"><h3>Last 7 days in detail</h3><p>'+e(comparison)+'</p><dl>'+
+    '<div><dt>Study days</dt><dd>'+activeDays+' / 7</dd></div>'+
+    '<div><dt>Goal reached</dt><dd>'+goalDays+' / 7 days</dd></div>'+
+    '<div><dt>Average per study day</dt><dd>'+e(minutes(activeDays ? total/activeDays : 0))+'</dd></div>'+
+    '<div><dt>Best day</dt><dd>'+e(minutes(Math.max(...days)))+'</dd></div></dl>'+
+    '<h4>Work logged during focus</h4>'+
+    (breakdown.size ? '<ul>'+[...breakdown].sort((a,b)=>b[1]-a[1]).map(([kind,count])=>
+      '<li><span>'+e(workKinds[kind]||kind)+'</span><strong>'+count+'</strong></li>').join('')+'</ul>'
+      : '<p>Check off work during a focus session to see a breakdown here.</p>')+'</div>';
+}
+export function rhythm(book, activity, goal, metric, selectedDate, focusWork) {
   const today = day(), weekday = (dateObj(today).getDay()+6)%7;
   const from = ahead(today,-weekday-7*15), start = new Date(from+'T00:00:00');
   const totals = dailyFocus(book,start,new Date());
@@ -53,6 +78,7 @@ export function rhythm(book, activity, goal, metric, selectedDate) {
     '<div class="calendar"><div class="months">'+months.join('')+'</div><div class="weekdays" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span></div><div class="squares" role="group" aria-label="Daily study calendar. Use arrow keys to explore.">'+marks.join('')+'</div></div>'+
     '<div class="cal-caption">'+dateLabel(current)+' · '+e(minutes(totals[current]||0))+' focus · '+(activity[current]||0)+' actions</div>'+
     '<div class="cal-key">'+(metric==='time'?'Focus minutes':'Study actions')+['0',metric==='time'?'&lt;15':'1',metric==='time'?'15+':'2',metric==='time'?'30+':'3',metric==='time'?'60+':'4+'].map((v,i)=>'<span><i class="day-square l'+i+'"></i>'+v+'</span>').join('')+'</div>'+
+    rhythmInsights(book,totals,today,goal,focusWork)+
     '<details class="session-log"><summary>Recent focus sessions</summary>'+(history.length?history.map(s=>'<div><span>'+dateLabel(day(new Date(s.spans[0][0])))+' · '+e(sessionTitle(s))+'</span><strong>'+e(minutes(elapsed(s)))+'</strong></div>').join(''):'<p>Finish a focus session to add it here.</p>')+'</details></section>';
 }
 export function curriculumNodes(nodes, checked, query='') {

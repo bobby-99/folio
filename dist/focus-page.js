@@ -27,8 +27,8 @@ function timer(clock,selected,prefs,draftTitle) {
   const controls = foreign ? '<p class="other-clock">Timer controls are open in another tab.</p>' : s
     ? (running?ctl('pause','Pause',true):ctl('resume','Resume',true))+ctl('finish',study?'Finish session':'End break')
     : ctl('start',study?'Start focus':'Start break',true);
-  const title = s?.title ? '<strong class="session-name" style="max-width:100%;overflow-wrap:anywhere">'+e(s.title)+'</strong>'
-    : !s && study ? '<label>Session title <small>(optional)</small><input id="session-title" type="text" maxlength="'+maxSessionTitle+'" value="'+e(draftTitle)+'" placeholder="What are you working on?"></label>'
+  const title = s?.title ? '<strong class="session-name">'+e(s.title)+'</strong>'
+    : !s && study ? '<label class="session-title-field"><span>Session title <small>(optional)</small></span><input id="session-title" type="text" maxlength="'+maxSessionTitle+'" value="'+e(draftTitle)+'" placeholder="What are you working on?"></label>'
     : '';
   return '<section class="desk-timer"><div class="mode-bar" role="group" aria-label="Timer mode">'+Object.entries(labels).map(([key,label])=>
     '<button type="button" data-mode="'+key+'" aria-pressed="'+(mode===key)+'" '+(s&&mode!==key?'disabled':'')+'>'+label+'</button>').join('')+
@@ -56,10 +56,10 @@ export function analytics(clock,journal,selectedDay=day()) {
   if (s?.status==='running') {const copy=structuredClone(s);copy.spans.at(-1)[1]+=elapsedAt(s)-elapsed(s);timed[timed.length-1]=copy;}
   const totals=dailyFocus(timed,new Date(first+"T00:00:00"),now), days=Array.from({length:7},(_,i)=>ahead(first,i));
   const week=days.reduce((sum,d)=>sum+(totals[d]||0),0), high=Math.max(60000,...Object.values(totals));
-  const completed=Object.values(journal.focusWork||{}).flatMap(Object.values).filter(v=>v.kind!=='review'&&day(new Date(v.at))===today).length;
+  const completed=timed.flatMap(entry=>entriesFor(journal,entry)).filter(v=>v.kind!=='review'&&day(new Date(v.at))===today).length;
   const goal=journal.settings.minutes;
   const selected=days.includes(selectedDay)?selectedDay:today;
-  const dayEntries=Object.values(journal.focusWork||{}).flatMap(Object.values).filter(v=>day(new Date(v.at))===selected);
+  const dayEntries=timed.flatMap(entry=>entriesFor(journal,entry)).filter(v=>day(new Date(v.at))===selected);
   const checked=dayEntries.filter(v=>v.kind!=='review').length;
   const reviews=dayEntries.length-checked;
   const finished=timed.filter(row=>isStudy(row.mode)&&row.status==='done'&&day(new Date(row.spans.at(-1)[1]))===today).length;
@@ -75,7 +75,7 @@ function historyPanel(clock,journal,filter,count) {
     (finished.length?finished.slice(0,count).map(s=>{
       const work=entriesFor(journal,s),start=s.spans[0][0], end=s.spans.at(-1)[1];
       const note=!isStudy(s.mode)?'Break time is excluded from focus totals.':s.id?'No items checked off.':'This session predates work tracking.';
-      return '<details class="history-row" data-history="'+e(sessionId(s))+'"><summary><span class="history-icon">'+icon(isStudy(s.mode)?'clock':'leaf',18)+'</span><span class="history-name"><strong>'+e(sessionTitle(s))+'</strong><small>'+(s.title?e(labels[s.mode])+' · ':'')+e(when(start)+' · '+time(start))+'</small></span><span class="history-numbers"><strong>'+face(elapsed(s))+'</strong><small>'+(isStudy(s.mode)?work.length+(work.length===1?' entry':' entries'):'Break')+'</small></span>'+icon('down',15)+'</summary><div class="history-body"><p class="section-note">'+e(time(start)+' – '+(day(new Date(start))===day(new Date(end))?'':when(end)+' ')+time(end))+' · '+plural(s.spans.length-1,'pause')+'</p>'+(work.length?workList(work):'<p>'+note+'</p>')+'</div></details>';
+      return '<details class="history-row" data-history="'+e(sessionId(s))+'"><summary><span class="history-icon">'+icon(isStudy(s.mode)?'clock':'leaf',18)+'</span><span class="history-name"><strong>'+e(sessionTitle(s))+'</strong><small>'+(s.title?e(labels[s.mode])+' · ':'')+e(when(start)+' · '+time(start))+'</small></span><span class="history-numbers"><strong>'+face(elapsed(s))+'</strong><small>'+(isStudy(s.mode)?work.length+(work.length===1?' entry':' entries'):'Break')+'</small></span>'+icon('down',15)+'</summary><div class="history-body"><p class="section-note">'+e(time(start)+' – '+(day(new Date(start))===day(new Date(end))?'':when(end)+' ')+time(end))+' · '+plural(s.spans.length-1,'pause')+'</p><div class="session-actions"><button type="button" class="btn secondary" data-session-edit="'+e(sessionId(s))+'">Edit title</button><button type="button" class="btn secondary" data-session-delete="'+e(sessionId(s))+'">Delete</button></div>'+(work.length?workList(work):'<p>'+note+'</p>')+'</div></details>';
     }).join(''):'<p class="history-empty">'+(filter==='breaks'?'Your finished breaks will appear here.':'Finish a session to see its time and work here.')+'</p>')+
     (finished.length>count?'<button class="btn secondary" data-history-more>Show more sessions</button>':'')+'</section>';
 }
@@ -87,4 +87,3 @@ export function focusPage(clock,state,selected,plan,data,filter,count,selectedDa
 export function settingsForm(prefs) {
   return '<h2 id="dialog-title">Timer settings</h2><p class="section-note">Saved lengths apply to your next session.</p><form id="focus-form"><div class="focus-inputs">'+[['pomodoro','Focus minutes',180],['break','Short break minutes',60],['longBreak','Long break minutes',120],['rounds','Rounds before a long break',12]].map(([k,l,m])=>'<label>'+l+'<input name="'+k+'" type="number" min="1" max="'+m+'" step="1" required value="'+prefs[k]+'"></label>').join('')+'</div><label class="flagline"><input type="checkbox" name="sound" '+(prefs.sound?'checked':'')+'>Play a chime when the timer ends</label><button type="submit" class="btn primary">Save timer settings</button></form>';
 }
-
