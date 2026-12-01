@@ -1,5 +1,5 @@
 const prefix = 'folio-' + encodeURIComponent(self.registration.scope) + '-';
-const version = '033e498a9c8f653f';
+const version = 'ddb08f89ef4f6f1f';
 const cacheName = prefix + version;
 const assets = ['./', './index.html', './style.css', './focus.js', './session-model.js', './focus-page.js', './assets/fonts/google-sans-latin.woff', './study-view.js', './data/desk.json', './assets/woodland-mobile.webp', './app.js', './engine.js', './icons.js', './manifest.webmanifest', './assets/mark.svg',
 './assets/icon-192.png', './assets/icon-512.png', './assets/woodland.webp', './data/backend.json', './data/ai.json', './data/dsa.json',

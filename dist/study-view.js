@@ -71,7 +71,7 @@ export function rhythm(book, activity, goal, metric, selectedDate, focusWork) {
   const week = Array.from({length:7},(_,i)=>totals[ahead(today,-i)]||0).reduce((a,b)=>a+b,0);
   const history = book.filter(s=>s.status==='done'&&isStudy(s.mode)).slice(-7).reverse();
   const dateLabel = d => nice(d,{weekday:'short',month:'short',day:'numeric'});
-  return '<section class="panel activity" id="rhythm"><div class="panel-head"><h2>Study rhythm</h2>'+icon('chart',19)+'</div>'+
+  return '<section class="panel activity" id="rhythm"><div class="panel-head"><h2>Study rhythm</h2><button type="button" class="round" data-act="focus-report" aria-label="Open study analytics" title="Open study analytics">'+icon('chart',19)+'</button>'+'</div>'+
     '<div class="time-stats"><div><small>Focus today</small><strong>'+e(minutes(totals[today]||0))+'</strong></div><div><small>Last 7 days</small><strong>'+e(minutes(week))+'</strong></div></div>'+
     '<div class="goal-track"><span style="width:'+Math.min(100,100*(totals[today]||0)/(goal*60000))+'%"></span></div><small>Daily goal · '+goal+' min</small>'+
     '<div class="calendar-head"><span>Last 16 weeks</span><div class="segmented">'+['time','actions'].map(k=>'<button type="button" data-metric="'+k+'" aria-pressed="'+(k===metric)+'">'+(k==='time'?'Time':'Activity')+'</button>').join('')+'</div></div>'+

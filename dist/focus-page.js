@@ -63,7 +63,7 @@ export function analytics(clock,journal,selectedDay=day()) {
   const checked=dayEntries.filter(v=>v.kind!=='review').length;
   const reviews=dayEntries.length-checked;
   const finished=timed.filter(row=>isStudy(row.mode)&&row.status==='done'&&day(new Date(row.spans.at(-1)[1]))===today).length;
-  return '<section class="studio-card" id="focus-analytics"><div class="studio-section-heading"><h2>Study time</h2>'+icon('chart',19)+'</div>'+
+  return '<section class="studio-card" id="focus-analytics"><div class="studio-section-heading"><h2>Study time</h2><button type="button" class="round" data-act="focus-report" aria-label="Open study analytics" title="Open study analytics">'+icon('chart',19)+'</button>'+'</div>'+
     '<div class="today-total"><strong>'+e(minutes(totals[today]||0))+'</strong><span>today / '+goal+' min goal</span></div><div class="goal-track"><span style="width:'+Math.min(100,(totals[today]||0)/(goal*600))+'%"></span></div>'+
     '<p class="stats-line">'+plural(finished,'session')+' finished · '+plural(completed,'item')+' checked off today</p>'+
     '<div class="week-title"><span>Last 7 days</span><strong>'+e(minutes(week))+'</strong></div><div class="week-bars">'+days.map(d=>
@@ -86,4 +86,36 @@ export function focusPage(clock,state,selected,plan,data,filter,count,selectedDa
 }
 export function settingsForm(prefs) {
   return '<h2 id="dialog-title">Timer settings</h2><p class="section-note">Saved lengths apply to your next session.</p><form id="focus-form"><div class="focus-inputs">'+[['pomodoro','Focus minutes',180],['break','Short break minutes',60],['longBreak','Long break minutes',120],['rounds','Rounds before a long break',12]].map(([k,l,m])=>'<label>'+l+'<input name="'+k+'" type="number" min="1" max="'+m+'" step="1" required value="'+prefs[k]+'"></label>').join('')+'</div><label class="flagline"><input type="checkbox" name="sound" '+(prefs.sound?'checked':'')+'>Play a chime when the timer ends</label><button type="submit" class="btn primary">Save timer settings</button></form>';
+}
+
+export function focusReport(clock,journal,range=7,now=new Date()) {
+  const today=day(now), start=ahead(today,1-range);
+  const from=new Date(start+'T00:00:00');
+  const history=clock.history.map(session=>{
+    if (session.status!=='running') return session;
+    const copy=structuredClone(session);
+    copy.spans.at(-1)[1]+=elapsedAt(session,now.getTime())-elapsed(session);
+    return copy;
+  });
+  const totals=dailyFocus(history,from,now);
+  const days=Array.from({length:range},(_,i)=>ahead(start,i));
+  const total=days.reduce((sum,date)=>sum+(totals[date]||0),0);
+  const goal=journal.settings.minutes, peak=Math.max(goal*60000,...Object.values(totals),1);
+  const work=new Map();
+  for (const session of history.filter(s=>isStudy(s.mode))) {
+    for (const entry of entriesFor(journal,session)) {
+      if (entry.at>=from.getTime() && entry.at<=now.getTime()) work.set(entry.kind,(work.get(entry.kind)||0)+1);
+    }
+  }
+  const maxWork=Math.max(1,...work.values());
+  return '<h2 id="dialog-title">Study analytics</h2><div class="session-actions" aria-label="Date range">'+[7,30].map(n=>
+    '<button type="button" class="btn '+(n===range?'primary':'secondary')+'" data-act="focus-report" data-range="'+n+'" aria-pressed="'+(n===range)+'">Last '+n+' days</button>').join('')+
+    '</div><p><strong>'+e(minutes(total))+'</strong> focused · '+days.filter(d=>(totals[d]||0)>=goal*60000).length+' of '+range+' days reached your current goal</p>'+
+    '<section class="detail-section"><h3>Daily focus time</h3><ul class="report-bars" aria-label="Daily focus time">'+days.map(d=>{
+      const value=totals[d]||0;
+      return '<li><span>'+e(nice(d,{month:'short',day:'numeric'}))+'</span><span class="report-track" aria-hidden="true"><i style="width:'+value/peak*100+'%"></i><b style="left:'+goal*60000/peak*100+'%"></b></span><strong>'+e(exact(value))+'</strong></li>';
+    }).join('')+'</ul><small class="muted">The marker shows your current daily goal. Breaks and pauses are excluded.</small></section>'+
+    '<section class="detail-section"><h3>Work logged during focus</h3>'+(work.size?'<ul class="report-bars work-bars">'+[...work].sort((a,b)=>b[1]-a[1]).map(([kind,count])=>
+      '<li><span>'+e(workKinds[kind]||kind)+'</span><span class="report-track" aria-hidden="true"><i style="width:'+count/maxWork*100+'%"></i></span><strong>'+count+'</strong></li>').join('')+
+      '</ul>':'<p class="muted">No work was logged during focus in this range.</p>')+'</section>';
 }

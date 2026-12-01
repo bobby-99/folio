@@ -81,6 +81,7 @@ function validRecord(r) {
   if (['bookmark', 'review', 'revisit'].some(k => r[k] !== undefined && typeof r[k] !== 'boolean'))return false;
   if (['due', 'solved', 'lastRated'].some(k => r[k] != null && !validDate(r[k])))return false;
   if (r.notes !== undefined && typeof r.notes !== 'string')return false;
+  if (r.code !== undefined && typeof r.code !== 'string')return false;
   if (r.interval !== undefined && (!Number.isInteger(r.interval) || r.interval < 1 || r.interval > 365))return false;
   if (r.rating !== undefined && !['Easy', 'Medium', 'Hard'].includes(r.rating))return false;
   if (r.skills !== undefined && (!Array.isArray(r.skills) || !r.skills.every(s => typeof s === 'string' && /^[a-z0-9.-]+$/.test(s)))) return false;

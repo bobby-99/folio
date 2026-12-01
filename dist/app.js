@@ -1,5 +1,5 @@
 import {defaults, entriesFor, isStudy, sessionId, sessionTitle, maxSessionTitle, limit, elapsed, suggestedMode, trackWork, validatePrefs} from './session-model.js';
-import {focusPage, analytics, updateDial, settingsForm} from './focus-page.js';
+import {focusPage, analytics, focusReport, updateDial, settingsForm} from './focus-page.js';
 import {active, createClock, validateSessions, labels, dailyFocus} from './focus.js';
 import {timerPanel, clockValue, rhythm, curriculumNodes, leaves, searchTitles} from './study-view.js';
 import {icon} from './icons.js';
@@ -306,6 +306,7 @@ function catalogue() {
 function revision() {
   const due = dueItems(data, state), later = data.items.filter(i => rec(i.id).due > day()).sort((a, b) => rec(a.id).due.localeCompare(rec(b.id).due)),
   book = data.items.filter(i => rec(i.id).bookmark), flags = data.items.filter(i => rec(i.id).revisit || status(i.id) === 'Needs revision');
+  const savedSolutions = data.sets.dsa.filter(i => rec(i.id).notes?.trim() || rec(i.id).code?.trim());
   const bucket = (title, list) => '<details class="branch"><summary><strong>' + title + '</strong><small>' + list.length
   + '</small>' + icon('down', 16) + '</summary><div class="branchitems">' + (list.length ? list.map(i => '<button class="itemrow" data-act="item" data-id="'
   + e(i.id) + '"><span>' + e(i.title) + '</span><small>' + e(rec(i.id).due ? nice(rec(i.id).due):sections[i.section].short)
@@ -313,7 +314,7 @@ function revision() {
   return top(icon('repeat', 15) + ' Review', 'Revision <em>queue.</em>', 'Rate your recall to schedule the next review. Overdue items come first.',
   due.length ? action('review-due', 'Start review', 'btn primary', 'cards'):'') + '<div class="home-grid"><div class="col"><section class="panel"><div class="panel-head"><h2>Due today</h2><span class="count">'
   + due.length + '</span></div>' + (due.length ? due.map(queueRow).join(''):'<p class="empty">You’re caught up. Open a topic or question to schedule another review.</p>')
-  + '</section>' + bucket('Upcoming reviews', later) + bucket('Flagged for revision', flags) + bucket('Bookmarks', book)
+  + '</section>' + bucket('Upcoming reviews', later) + bucket('Flagged for revision', flags) + bucket('Bookmarks', book) + bucket('Saved DSA notes & code', savedSolutions)
   + '</div><div class="col">' + heatmap() + progressBox() + '</div></div>';
 }
 function week() {
@@ -410,12 +411,13 @@ function itemDetail(id, keep = false) {
   'quiet') + '</div>' + (previewNotes ? '<div class="markdown">' + (markdown(r.notes) || '<p class="muted">No notes yet.</p>')
   + '</div>':'<textarea id="notes" aria-label="My notes in Markdown" placeholder="Write an explanation, a query, or a reminder…">'
   + e(r.notes || '') + '</textarea><small class="muted">Markdown supported · Saved as you type</small>') + '</section>';
+  const code = it.section==='dsa' ? '<section class="detail-section"><h3><label for="problem-code">My code</label></h3><textarea class="problem-code" id="problem-code" spellcheck="false" autocapitalize="off" placeholder="Paste your solution here…">'+e(r.code||'')+'</textarea><small class="muted">Saved as you type</small></section>' : '';
   const live=clock.forWork();
   const context=live?.status==='running' && isStudy(live.mode) ? '<p class="session-context">'+icon('clock',15)+'Recording work in '+e(labels[live.mode])+'</p>' : '';
   show(title + context + '<div class="detail-controls"><label>Progress <select id="item-status">' + opts(statuses, status(id))
   + '</select></label>' + mark + '</div>' + skills + checklist + problem + answer + '<section class="detail-section"><div class="panel-head"><h3>Recall rating</h3><small>'
   + (r.due ? 'Next · ' + nice(r.due):'Schedule a review') + '</small></div>' + ratings(id) + '<label class="flagline"><input id="revisit" type="checkbox" '
-  + (r.revisit ? 'checked':'') + '>Flag for revision</label></section>' + notes);
+  + (r.revisit ? 'checked':'') + '>Flag for revision</label></section>' + notes + code);
 }
 function startMock(items) {
   const unique = [...new Set(items.map(i => i?.id).filter(Boolean))];
@@ -447,7 +449,7 @@ function drawMock() {
   const answer = it.answer ? '<h3>Short answer</h3><p class="answer">' + e(it.answer) + '</p><details class="deeper"><summary>Go deeper '
   + icon('down', 15) + '</summary><p>' + e(it.deeper) + '</p></details>':it.checklist ? '<h3>What to recall</h3><ul class="recall-list">'
   + it.checklist.map(v => '<li>' + e(v) + '</li>').join('') + '</ul>':'<h3>Check your approach</h3><p>Explain your algorithm, its complexity, and an edge case. Compare it with your saved notes.</p><div class="markdown">'
-  + (markdown(r.notes) || '<p>No saved notes yet.</p>') + '</div><a class="quiet" rel="noopener noreferrer" target="_blank" href="'
+  + (markdown(r.notes) || '<p>No saved notes yet.</p>') + '</div>' + (r.code ? '<details class="deeper"><summary>Show my saved code</summary><pre class="saved-problem-code"><code>'+e(r.code)+'</code></pre></details>' : '') + '<a class="quiet" rel="noopener noreferrer" target="_blank" href="'
   + e(it.url) + '">Open problem ' + icon('external', 14) + '</a>';
   show('<div class="eyebrow">' + icon('cards', 15) + ' Recall practice · ' + (m.index + 1) + ' / ' + m.ids.length
   + '</div><h2 id="dialog-title">' + e(it.title) + '</h2><div class="chips">' + tag(it.difficulty) + '<span class="subtle">'
@@ -598,6 +600,12 @@ async function routeAction(el) {
       header();
       $('#header [data-act="theme"]')?.focus();
       break
+    }
+    case 'focus-report': {
+      const range=el.dataset.range==='30'?30:7;
+      show(focusReport(clock,state,range));
+      body.querySelector('[data-range="'+range+'"]').focus();
+      break;
     }
     case 'timer-settings':show(settingsForm(prefs()));break;
     case 'settings':settings();
@@ -763,6 +771,10 @@ document.addEventListener('input', ev => {
     record(current).notes = ev.target.value;
     save()
   }
+  if (ev.target.id==='problem-code' && data.index.get(current)?.section==='dsa') {
+    record(current).code=ev.target.value;
+    save();
+  }
 });
 document.addEventListener('submit', ev => {
   if (ev.target.id === 'focus-form') {
@@ -912,7 +924,7 @@ window.addEventListener('storage', ev => {
       persistedJournal=localStorage.getItem(KEY);
       state = validate(JSON.parse(persistedJournal));
       paint();
-      if (current && sheet.open && document.activeElement?.id !== 'notes')itemDetail(current, true)
+      if (current && sheet.open && !['notes','problem-code'].includes(document.activeElement?.id))itemDetail(current, true)
     }catch {
     }
   }
