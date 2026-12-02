@@ -155,39 +155,4 @@ export function todayPlan(data, state, today = day()) {
   return state.plans[today] = makePlan(data, state, today, today);
 }
 export const escape = s => String(s ?? '').replace(/[&<>"']/g, c => ( {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
-export function markdown(raw) {
-  const inline = s => escape(s).replace(/`([^`\n]+)`/g, '<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*\n]+)\*/g,
-  '<em>$1</em>');
-  let out = '', list = false, fence = false, code = [];
-  for (const line of String(raw || '').split('\n')) {
-    if (line.startsWith('```')) {
-      if (list) {
-        out += '</ul>';
-        list = false
-      }
-      if (fence) {
-        out += '<pre><code>' + escape(code.join('\n')) + '</code></pre>';
-        code = []
-      }
-      fence = !fence;
-      continue
-    }
-    if (fence) {
-      code.push(line);
-      continue
-    }
-    if (/^[-*] /.test(line)) {
-      if (!list)out += '<ul>';
-      list = true;
-      out += '<li>' + inline(line.slice(2)) + '</li>';
-      continue
-    }
-    if (list) {
-      out += '</ul>';
-      list = false
-    }
-    if (/^#{1,6} /.test(line))out += '<h4>' + inline(line.replace(/^#{1,6} /, '')) + '</h4>';
-    else if (line.trim())out += '<p>' + inline(line) + '</p>';
-  }
-  return out + (list ? '</ul>':'') + (fence ? '<pre><code>' + escape(code.join('\n')) + '</code></pre>':'');
-}
+export {markdown} from './markdown.js';

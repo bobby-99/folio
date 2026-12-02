@@ -1,3 +1,4 @@
+import {codeBlock} from './markdown.js';
 import {defaults, entriesFor, isStudy, sessionId, sessionTitle, maxSessionTitle, limit, elapsed, suggestedMode, trackWork, validatePrefs} from './session-model.js';
 import {focusPage, analytics, focusReport, updateDial, settingsForm} from './focus-page.js';
 import {active, createClock, validateSessions, labels, dailyFocus} from './focus.js';
@@ -410,8 +411,8 @@ function itemDetail(id, keep = false) {
   const notes = '<section class="detail-section"><div class="panel-head"><h3>My notes</h3>' + action('notes-mode', previewNotes ? 'Edit notes':'Preview',
   'quiet') + '</div>' + (previewNotes ? '<div class="markdown">' + (markdown(r.notes) || '<p class="muted">No notes yet.</p>')
   + '</div>':'<textarea id="notes" aria-label="My notes in Markdown" placeholder="Write an explanation, a query, or a reminder…">'
-  + e(r.notes || '') + '</textarea><small class="muted">Markdown supported · Saved as you type</small>') + '</section>';
-  const code = it.section==='dsa' ? '<section class="detail-section"><h3><label for="problem-code">My code</label></h3><textarea class="problem-code" id="problem-code" spellcheck="false" autocapitalize="off" placeholder="Paste your solution here…">'+e(r.code||'')+'</textarea><small class="muted">Saved as you type</small></section>' : '';
+  + e(r.notes || '') + '</textarea><small class="muted">Markdown supported · Use triple backticks for code · Saved as you type</small>') + '</section>';
+  const code = it.section==='dsa' ? '<section class="detail-section"><h3><label for="problem-code">My code</label></h3><textarea class="problem-code" id="problem-code" spellcheck="false" autocapitalize="off" placeholder="Paste your solution here…">'+e(r.code||'')+'</textarea><small class="muted">Saved as you type</small>'+'<details class="deeper" id="problem-code-preview"><summary>Preview saved code</summary><div></div></details>'+'</section>' : '';
   const live=clock.forWork();
   const context=live?.status==='running' && isStudy(live.mode) ? '<p class="session-context">'+icon('clock',15)+'Recording work in '+e(labels[live.mode])+'</p>' : '';
   show(title + context + '<div class="detail-controls"><label>Progress <select id="item-status">' + opts(statuses, status(id))
@@ -449,7 +450,7 @@ function drawMock() {
   const answer = it.answer ? '<h3>Short answer</h3><p class="answer">' + e(it.answer) + '</p><details class="deeper"><summary>Go deeper '
   + icon('down', 15) + '</summary><p>' + e(it.deeper) + '</p></details>':it.checklist ? '<h3>What to recall</h3><ul class="recall-list">'
   + it.checklist.map(v => '<li>' + e(v) + '</li>').join('') + '</ul>':'<h3>Check your approach</h3><p>Explain your algorithm, its complexity, and an edge case. Compare it with your saved notes.</p><div class="markdown">'
-  + (markdown(r.notes) || '<p>No saved notes yet.</p>') + '</div>' + (r.code ? '<details class="deeper"><summary>Show my saved code</summary><pre class="saved-problem-code"><code>'+e(r.code)+'</code></pre></details>' : '') + '<a class="quiet" rel="noopener noreferrer" target="_blank" href="'
+  + (markdown(r.notes) || '<p>No saved notes yet.</p>') + '</div>' + (r.code ? '<details class="deeper"><summary>Show my saved code</summary>'+codeBlock(r.code)+'</details>' : '') + '<a class="quiet" rel="noopener noreferrer" target="_blank" href="'
   + e(it.url) + '">Open problem ' + icon('external', 14) + '</a>';
   show('<div class="eyebrow">' + icon('cards', 15) + ' Recall practice · ' + (m.index + 1) + ' / ' + m.ids.length
   + '</div><h2 id="dialog-title">' + e(it.title) + '</h2><div class="chips">' + tag(it.difficulty) + '<span class="subtle">'
@@ -762,6 +763,15 @@ main.addEventListener('toggle', ev => {
     else openGroups.delete(g)
   }
 }, true);
+function refreshCodePreview() {
+  const panel = $('#problem-code-preview');
+  if (!panel?.open) return;
+  const source = $('#problem-code').value;
+  panel.lastElementChild.innerHTML = source.trim() ? codeBlock(source) : '<p class="muted">No saved code yet.</p>';
+}
+document.addEventListener('toggle', event => {
+  if (event.target.id === 'problem-code-preview') refreshCodePreview();
+}, true);
 document.addEventListener('input', ev => {
   if (ev.target.id === 'search') {
     filters.query = ev.target.value;
@@ -774,6 +784,7 @@ document.addEventListener('input', ev => {
   if (ev.target.id==='problem-code' && data.index.get(current)?.section==='dsa') {
     record(current).code=ev.target.value;
     save();
+    refreshCodePreview();
   }
 });
 document.addEventListener('submit', ev => {
