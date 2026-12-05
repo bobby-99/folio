@@ -1,3 +1,4 @@
+import {problemSources, nextRoadTopic, roadOverview, roadResults, dsaOverview, dsaSources, dsaResults, dsaProblemRows} from './catalogue-view.js';
 import {codeBlock} from './markdown.js';
 import {defaults, entriesFor, isStudy, sessionId, sessionTitle, maxSessionTitle, limit, elapsed, suggestedMode, trackWork, validatePrefs} from './session-model.js';
 import {focusPage, analytics, focusReport, updateDial, settingsForm} from './focus-page.js';
@@ -10,7 +11,8 @@ const $ = s => document.querySelector(s);
 const main = $('#main'), sheet = $('#sheet'), body = $('#sheet-body');
 let data, state, route = '', menu = '', current = '', mock = null, previewNotes = false, editingBackup = null, storageBlocked = false,
 noticeTimer;
-let filters = {query:'', group:'', status:'', difficulty:'', saved:false}, openGroups = new Set();
+const defaultFilters = () => ({query:'', group:'', status:'', difficulty:'', saved:false, source:'', revisit:false});
+let filters = defaultFilters(), openGroups = new Set(), roadView = 'map', roadIndexOpen = !matchMedia('(max-width:820px)').matches;
 let currentDay = day();
 let selectedMode = 'pomodoro', heatMetric = 'time', heatDate = day(), requestId = 0, lastMinute = '';
 let previousTimer = null, historyFilter = 'all', historyCount = 10, selectedFocusDay = day(), audio;
@@ -249,7 +251,7 @@ function filterBar(k) {
   + '</select>' + (['questions', 'dsa'].includes(k) ? '<select id="difficulty" aria-label="Filter by difficulty">'
   + opts(['Easy', 'Medium', 'Hard'], filters.difficulty, 'All levels') + '</select>':'') + '<button class="round filter-save '
   + (filters.saved ? 'selected':'') + '" data-act="saved" aria-pressed="' + filters.saved + '" title="Show bookmarks" aria-label="Show bookmarks">'
-  + icon('bookmark', 17) + '</button></div>';
+  + icon('bookmark', 17) + '</button>' + (k === 'dsa' ? '<button type="button" class="round filter-revisit '+(filters.revisit?'selected':'')+'" data-act="dsa-revisit" aria-pressed="'+filters.revisit+'" title="Show flagged problems" aria-label="Show flagged problems">'+icon('flag',17)+'</button>' : '') + '</div>';
 }
 const titleCache = new WeakMap();
 function nestedTitles(item) {
@@ -258,7 +260,8 @@ function nestedTitles(item) {
 }
 const match = item => (!filters.query || [item.title, item.id, item.group, ...(item.tags || []), ...(item.children ? nestedTitles(item) : [])].join(' ').toLowerCase().includes(filters.query.trim().toLowerCase()))
 && (!filters.group || item.group === filters.group) && (!filters.status || status(item.id) === filters.status) && (!filters.difficulty
-|| item.difficulty === filters.difficulty) && (!filters.saved || rec(item.id).bookmark);
+|| item.difficulty === filters.difficulty) && (!filters.saved || rec(item.id).bookmark) && (!filters.source || item.sources?.includes(filters.source))
+&& (!filters.revisit || rec(item.id).revisit || status(item.id)==='Needs revision');
 function skillSummary(item) {
   if (!item.children) return '';
   const skills = item.children.flatMap(leaves);
@@ -267,42 +270,48 @@ function skillSummary(item) {
   return '<small class="tree-summary">' + (matched ? e(matched)+' · ' : '') +
     skills.filter(n=>checked.has(n.id)).length + ' / ' + skills.length + ' skills</small>';
 }
+const isRoad = section => section==='backend'||section==='ai';
+const autoOpenGroups = () => Object.entries(filters).some(([key,value])=>key!=='source'&&Boolean(value));
 function catalogueRows() {
-  const k = route, road = k === 'backend' || k === 'ai', items = data.sets[k].filter(match), groups = Map.groupBy ? Map.groupBy(items,
-  x => x.group):items.reduce((m, x) => m.set(x.group, [...(m.get(x.group) || []), x]), new Map());
-  if (!items.length)return '<p class="empty">No matches. Try another filter.</p>';
-  return '<div class="results-count">' + items.length + ' ' + (road ? 'topics':k === 'dsa' ? 'problems':'questions')
-  + '</div><div class="' + (road ? 'roadtree':'collection') + '">' + [...groups].map(([group, list]) => {
-    const open = openGroups.has(group) || filters.query || filters.group || filters.status || filters.saved || filters.difficulty;
-    const rows = list.map(it => {
-      const r = rec(it.id);
-      const row = '<button class="itemrow" data-act="item" data-id="' + e(it.id) + '"><span class="item-main">' + (k === 'backend' ? '<small class="topic-id">'
-      + e(it.id) + '</small>':'') + e(it.title) + skillSummary(it) + (r.bookmark ? ' ' + icon('bookmark', 13):'') + '</span><span class="rowbadges">'
-      + (!road ? tag(it.difficulty):'') + (k==='dsa' && ['Done','Not started'].includes(status(it.id)) ? '' : tag(status(it.id))) + (r.revisit ? icon('flag', 14):'') + (k === 'dsa' && r.solved ? '<small>'
-      + e(nice(r.solved)) + '</small>':'') + icon('right', 14) + '</span></button>';
-      if (k!=='dsa') return row;
-      const checked=status(it.id)==='Done';
-      return '<div class="tracker-check-row"><label class="tracker-check"><input type="checkbox" data-problem-check="'+e(it.id)+'" aria-label="Completed: '+e(it.title)+'" '+(checked?'checked':'')+'></label>'+row+'</div>';
-    }).join('');
-    return '<details class="branch" data-group="' + e(group) + '" ' + (open ? 'open':'') + '><summary>' + (road ? '<span class="node">'
-    + icon(k === 'backend' ? 'tree':'spark', 17) + '</span>':'') + '<strong>' + e(group) + '</strong><small>' + list.filter(it => status(it.id) === 'Done').length
-    + ' / ' + list.length + '</small>' + icon('down', 17) + '</summary><div class="branchitems">' + rows + '</div></details>';
-  }).join('') + '</div>';
+  const k = route, all = data.sets[k], items = all.filter(match), filtering = autoOpenGroups();
+  if (isRoad(k)) return roadResults(items,all,status,skillSummary,id=>rec(id).bookmark,openGroups,filtering,roadView,roadIndexOpen);
+  if (k==='dsa') return dsaResults(items,all,status,rec,openGroups,filtering);
+  if (!items.length) return '<p class="empty">No matches. Try another filter.</p>';
+  const groups = new Map();
+  for (const item of items) {
+    if (!groups.has(item.group)) groups.set(item.group, []);
+    groups.get(item.group).push(item);
+  }
+  return '<div class="results-count" role="status">' + items.length + ' questions</div><div class="collection">'
+    + [...groups].map(([group,list])=>{
+      const open = openGroups.has(group)||filtering;
+      const rows = list.map(it=>'<button class="itemrow" data-act="item" data-id="'+e(it.id)+'"><span class="item-main">'+e(it.title)
+        +(rec(it.id).bookmark?' '+icon('bookmark',13):'')+'</span><span class="rowbadges">'+tag(it.difficulty)+tag(status(it.id))
+        +(rec(it.id).revisit?icon('flag',14):'')+icon('right',14)+'</span></button>').join('');
+      return '<details class="branch" data-group="'+e(group)+'" '+(open?'open':'')+'><summary><strong>'+e(group)+'</strong><small>'
+        +list.filter(it=>status(it.id)==='Done').length+' / '+list.length+'</small>'+icon('down',17)+'</summary><div class="branchitems">'+rows+'</div></details>';
+    }).join('')+'</div>';
 }
 function catalogue() {
-  const k = route, s = sections[k], [n, t] = totals(k), titles = {
+  const k = route, s = sections[k], all = data.sets[k], [n, t] = totals(k), titles = {
     backend:'Backend <em>roadmap.</em>', ai:'AI <em>fundamentals.</em>', dsa:'DSA <em>tracker.</em>', questions:'Interview <em>bank.</em>'
   };
   const descriptions = {
-    backend:'Your Java-first path from foundations to a production-ready service.', ai:'From ML foundations to serving and evaluating a retrieval-augmented application.',
-    dsa:'Practice by pattern. Record your approach and return to the problems that need another pass.', questions:'Practice an answer aloud, then compare your reasoning and rate your recall.'
+    backend:'Follow a Java-first path from SQL and HTTP to shipping a reliable service.',
+    ai:'Work from ML fundamentals through retrieval, evaluation and production model serving.',
+    dsa:'Work through interview problems by pattern, or follow a practice sheet.',
+    questions:'Practice an answer aloud, then compare your reasoning and rate your recall.'
   };
-  return top(icon(s.icon, 15) + ' ' + (k === 'ai' || k === 'backend' ? 'Roadmaps':'Practice'), titles[k], descriptions[k], k === 'questions' ? action('random',
-  'Mock interview', 'btn primary', 'shuffle'):k === 'ai' ? action('ai-mock', 'AI flashcards', 'btn secondary', 'cards'):'')
-  +
-  '<div class="collection-info"><span>' + icon('chart', 16) + n + ' of ' + t + ' complete</span>' + (k === 'backend' ? action('changes',
-  'Roadmap changelog', 'text-btn', 'book'):'') + '</div>' + filterBar(k) + '<div id="results">' + catalogueRows()
-  + '</div>';
+  const intro = top(icon(s.icon,15)+' '+(isRoad(k)?'Roadmaps':'Practice'),titles[k],descriptions[k],
+    k==='questions'?action('random','Mock interview','btn primary','shuffle')
+    :k==='ai'?action('ai-mock','AI flashcards','btn secondary','cards'):'');
+  const overview = isRoad(k) ? roadOverview(all,k,status,roadView)
+    : k==='dsa' ? dsaOverview(all,status,filters.source)+dsaSources(all,filters.source)
+    : '<div class="collection-info"><span>'+icon('chart',16)+n+' of '+t+' complete</span></div>';
+  const sources = k==='dsa' ? '<details class="source-reference"><summary>About these sheets</summary><p>Includes all 75 Blind 75 problems, all 150 NeetCode problems and the unique problems on Striver’s 180 sheet. The A2Z and Babbar filters cover selected problems. One problem can appear on several sheets.</p><div>'
+    +Object.values(problemSources).map(source=>'<a href="'+e(source.url)+'" target="_blank" rel="noopener noreferrer">'+e(source.name)+' '+icon('external',13)+'</a>').join('')+'</div></details>' : '';
+  const changelog = k==='backend' ? '<div class="road-changelog">'+action('changes','Roadmap changelog','text-btn','book')+'</div>' : '';
+  return '<div class="catalogue-page catalogue-'+k+'">'+intro+overview+filterBar(k)+'<div id="results">'+catalogueRows()+'</div>'+sources+changelog+'</div>';
 }
 function revision() {
   const due = dueItems(data, state), later = data.items.filter(i => rec(i.id).due > day()).sort((a, b) => rec(a.id).due.localeCompare(rec(b.id).due)),
@@ -347,8 +356,13 @@ function navigate() {
   mock = null;
   current = '';
   if (sheet.open)sheet.close();
-  filters = {query:'', group:'', status:'', difficulty:'', saved:false};
-  openGroups = new Set(data.sets[route] ? [data.sets[route][0].group]:[]);
+  filters = defaultFilters();
+  const items = data.sets[route];
+  openGroups = new Set(items?.length ? [items[0].group] : []);
+  if (isRoad(route)) {
+    const next = nextRoadTopic(items,status);
+    if (next) openGroups.add(next.group);
+  }
   paint();
   window.scrollTo(0, 0);
   const requested = route;
@@ -398,11 +412,15 @@ function itemDetail(id, keep = false) {
   const title = '<div class="eyebrow">' + icon(s.icon, 15) + e(s.name) + (it.section === 'backend' ? ' · ' + e(id):'')
   + '</div><h2 id="dialog-title">' + e(it.title) + '</h2><div class="chips">' + tag(it.difficulty) + '<span class="subtle">'
   + e(it.group) + '</span></div>';
-  const skills = it.children ? '<section class="detail-section"><h3>Skill tree</h3><div class="skill-tree">'+curriculumNodes(it.children, new Set(r.skills || []), filters.query)+'</div></section>' : '';
+  const expanded = new Set(keep ? [...body.querySelectorAll('[data-skill-branch][open]')].map(el=>el.dataset.skillBranch) : []);
+  const skills = it.children ? '<section class="detail-section"><div class="panel-head"><h3>Skill tree</h3><div class="skill-controls">'
+    +action('skills-expand','Expand all','text-btn')+action('skills-collapse','Collapse all','text-btn')+'</div></div><div class="skill-tree">'
+    +curriculumNodes(it.children,new Set(r.skills||[]),filters.query,expanded)+'</div></section>' : '';
   const checklist = it.checklist ? '<section class="detail-section"><h3>Topic exit check</h3><div class="checklist">'
   + it.checklist.map((v, i) => '<label><input type="checkbox" data-tick="' + i + '" ' + ((r.ticks || []).includes(i) ? 'checked':'')
   + '><span>' + e(v) + '</span></label>').join('') + '</div><h3>Resources</h3>' + resourceLinks(it) + '</section>':'';
-  const problem = it.url ? '<section class="detail-section"><a class="btn primary" href="' + e(it.url) + '" target="_blank" rel="noopener noreferrer">'
+  const memberships=(it.sources||[]).map(key=>'<span>'+e(problemSources[key].name)+'</span>').join('');
+  const problem = it.url ? '<section class="detail-section">'+(memberships?'<div class="tags practice-detail-sheets">'+memberships+'</div>':'')+'<a class="btn primary" href="' + e(it.url) + '" target="_blank" rel="noopener noreferrer">'
   + icon('code', 17) + 'Open problem ' + icon('external', 14) + '</a><label class="solved-label">Solved date<input type="date" id="solved" value="'
   + e(r.solved || '') + '" max="' + day() + '"></label></section>':'';
   const answer = it.answer ? '<section class="detail-section"><h3>Short answer</h3><p class="answer">' + e(it.answer)
@@ -485,7 +503,11 @@ function settings() {
 function changes() {
   current = '';
   mock = null;
-  show('<div class="eyebrow">' + icon('tree', 15) + ' Curriculum</div><h2 id="dialog-title">Roadmap changelog.</h2><ul class="change-list"><li><strong>Expanded the entire curriculum.</strong> The 81 backend and 24 AI topics now contain searchable skill trees. Each leaf can be checked independently. Topic exit checks and existing progress use their original records.</li><li><strong>Kept the original map.</strong> All 79 numbered topics retain their IDs. Frontend, data engineering, legacy Java and deeper infrastructure remain available for later study.</li><li><strong>Moved SQL to the front.</strong> Outer joins, NULL, self-joins and HAVING lead into Java collections and OOP, followed by Spring Boot and a project you can defend.</li><li><strong>Added two trackable milestones.</strong> Operating systems (0.6) covers a gap in the foundations. The finance API (10.4) turns the existing capstone into an independent build with tests.</li><li><strong>Added coding, interview and AI collections.</strong> The companion roadmaps were referenced but never supplied. These collections were curated separately for software, backend and AI-adjacent interviews.</li><li><strong>Made the sprint adjustable.</strong> The default is 90 minutes a day, with 30 minutes for cumulative recall. December 19, 2026 is a planning target.</li></ul>');
+  show('<div class="eyebrow">'+icon('tree',15)+' Curriculum</div><h2 id="dialog-title">Roadmap changelog.</h2>'
+    +'<ul class="change-list"><li><strong>Connected the main path.</strong> Start with web fundamentals and SQL, continue through Java and Spring Boot, then work through API design, security, messaging and operations.</li>'
+    +'<li><strong>Added production topics.</strong> Database migrations, cache invalidation, Spring transactions, Testcontainers, API evolution, the transactional outbox and service objectives now have separate checklists.</li>'
+    +'<li><strong>Expanded the AI path.</strong> Cover Python data workflows, model validation, hybrid retrieval, tool calling, evaluation gates and production AI endpoints before the capstones.</li>'
+    +'<li><strong>Separated extensions.</strong> Full-stack and data engineering have branches of their own. Each topic retains its ID, notes and saved progress.</li></ul>');
 }
 function setStatus(id, value, openDetails = true) {
   const r = record(id), old=status(id);
@@ -642,6 +664,35 @@ async function routeAction(el) {
 
     }
     break;
+    case 'road-view':
+      roadView=el.dataset.view;
+      paint();
+      main.querySelector('[data-view="'+roadView+'"]')?.focus({preventScroll:true});
+      break;
+    case 'road-jump': {
+      const stage = [...main.querySelectorAll('.road-stage')].find(node=>node.dataset.group===el.dataset.groupName);
+      if (stage) {
+        stage.open=true;
+        openGroups.add(stage.dataset.group);
+        stage.querySelector('summary').focus({preventScroll:true});
+        stage.scrollIntoView({block:'start'});
+      }
+      break;
+    }
+    case 'skills-expand':
+    case 'skills-collapse':
+      for (const branch of body.querySelectorAll('[data-skill-branch]')) branch.open=el.dataset.act==='skills-expand';
+      break;
+    case 'dsa-source':
+      filters.source=el.dataset.source;
+      paint();
+      main.querySelector('[data-source="'+filters.source+'"]')?.focus({preventScroll:true});
+      break;
+    case 'dsa-revisit':
+      filters.revisit=!filters.revisit;
+      paint();
+      $('.filter-revisit')?.focus({preventScroll:true});
+      break;
     case 'saved':filters.saved = !filters.saved;
     paint();
     $('.filter-save')?.focus();
@@ -757,8 +808,13 @@ document.addEventListener('keydown', ev => {
   }
 });
 main.addEventListener('toggle', ev => {
-  const g = ev.target.dataset?.group;
-  if (g) {
+  const node = ev.target, g = node.dataset?.group;
+  if (node.matches('[data-road-index]')) roadIndexOpen = node.open;
+  if (g && node.open && route==='dsa') {
+    const rows = node.querySelector('.practice-problems');
+    if (rows && !rows.childElementCount) rows.innerHTML = dsaProblemRows(data.sets.dsa.filter(it=>it.group===g&&match(it)),status,rec);
+  }
+  if (g && !autoOpenGroups()) {
     if (ev.target.open)openGroups.add(g);
     else openGroups.delete(g)
   }
@@ -794,7 +850,9 @@ document.addEventListener('submit', ev => {
     if (!form.reportValidity()) return;
     const values=Object.fromEntries(['pomodoro','break','longBreak','rounds'].map(k=>[k,Number(form.elements[k].value)]));
     values.sound=form.elements.sound.checked;
-    state.settings.focus=validatePrefs(values);save();openAudio();sheet.close();paint();message('Timer settings saved');return;
+    state.settings.focus=validatePrefs(values);
+    if (!active(clock.history)) selectedMode=suggestedMode(clock.history,prefs());
+    save();openAudio();sheet.close();paint();message('Timer settings saved');return;
   }
   if (ev.target.id === 'settings-form') {
     ev.preventDefault();
@@ -948,6 +1006,7 @@ function advanceDay() {
   if (data && day() !== currentDay) {
     if (selectedFocusDay===currentDay) selectedFocusDay=day();
     currentDay = day();
+    if (!active(clock.history)) selectedMode = suggestedMode(clock.history,prefs());
     todayPlan(data, state);
     save();
     paint()

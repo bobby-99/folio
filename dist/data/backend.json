@@ -576,6 +576,977 @@
     ]
   },
   {
+    "id": "0.7",
+    "title": "DNS, TLS and the HTTP request path",
+    "group": "Foundations",
+    "difficulty": "Easy",
+    "phase": 0,
+    "checklist": [
+      "Trace a browser request through DNS, TLS, a reverse proxy and the application.",
+      "Explain why an HTTP 502 response differs from a connection timeout."
+    ],
+    "resources": [
+      {
+        "title": "MDN · How the web works",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+      },
+      {
+        "title": "Cloudflare · What is DNS?",
+        "url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
+      },
+      {
+        "title": "MDN · HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+      }
+    ],
+    "children": [
+      {
+        "id": "0.7-name-resolution",
+        "title": "Name resolution",
+        "children": [
+          {
+            "id": "0.7-name-resolution-recursive-and-authoritative-resolvers",
+            "title": "Recursive and authoritative resolvers"
+          },
+          {
+            "id": "0.7-name-resolution-a-aaaa-and-cname-records",
+            "title": "A, AAAA and CNAME records"
+          },
+          {
+            "id": "0.7-name-resolution-dns-ttls-caching-and-stale-answers",
+            "title": "DNS TTLs, caching and stale answers"
+          }
+        ]
+      },
+      {
+        "id": "0.7-connection-lifecycle",
+        "title": "Connection lifecycle",
+        "children": [
+          {
+            "id": "0.7-connection-lifecycle-tcp-handshakes-and-connection-reuse",
+            "title": "TCP handshakes and connection reuse"
+          },
+          {
+            "id": "0.7-connection-lifecycle-tls-certificates-and-hostname-verification",
+            "title": "TLS certificates and hostname verification"
+          },
+          {
+            "id": "0.7-connection-lifecycle-http-1-1-http-2-and-http-3-differences",
+            "title": "HTTP/1.1, HTTP/2 and HTTP/3 differences"
+          }
+        ]
+      },
+      {
+        "id": "0.7-serving-requests",
+        "title": "Serving requests",
+        "children": [
+          {
+            "id": "0.7-serving-requests-reverse-proxies-and-origin-servers",
+            "title": "Reverse proxies and origin servers"
+          },
+          {
+            "id": "0.7-serving-requests-forwarded-headers-and-trust-boundaries",
+            "title": "Forwarded headers and trust boundaries"
+          },
+          {
+            "id": "0.7-serving-requests-timeout-diagnosis-with-curl",
+            "title": "Timeout diagnosis with curl"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2.1",
+    "title": "Relational data modeling",
+    "group": "Databases & SQL",
+    "checklist": [
+      "Identify keys, relationships and cardinalities",
+      "Enforce a business rule with a constraint",
+      "Normalize a small schema and justify any duplication"
+    ],
+    "resources": [
+      {
+        "title": "PostgreSQL constraints",
+        "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+      },
+      {
+        "title": "Relational concepts · PostgreSQL",
+        "url": "https://www.postgresql.org/docs/current/tutorial-concepts.html"
+      }
+    ],
+    "difficulty": "Easy",
+    "phase": 2,
+    "children": [
+      {
+        "id": "2.1-keys-and-relationships",
+        "title": "Keys and relationships",
+        "children": [
+          {
+            "id": "2.1-keys-and-relationships-primary-versus-candidate-keys",
+            "title": "Primary versus candidate keys"
+          },
+          {
+            "id": "2.1-keys-and-relationships-foreign-keys-and-referential-actions",
+            "title": "Foreign keys and referential actions"
+          },
+          {
+            "id": "2.1-keys-and-relationships-composite-keys-in-many-to-many-junctions",
+            "title": "Composite keys in many-to-many junctions"
+          }
+        ],
+        "sources": [
+          {
+            "title": "postgresql.org",
+            "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+          }
+        ]
+      },
+      {
+        "id": "2.1-integrity-constraints",
+        "title": "Integrity constraints",
+        "children": [
+          {
+            "id": "2.1-integrity-constraints-not-null-unique-and-check",
+            "title": "NOT NULL, UNIQUE and CHECK"
+          },
+          {
+            "id": "2.1-integrity-constraints-row-level-validation-versus-cross-table-references",
+            "title": "Row-level validation versus cross-table references"
+          },
+          {
+            "id": "2.1-integrity-constraints-handling-nulls-in-uniqueness-rules",
+            "title": "Handling NULLs in uniqueness rules"
+          }
+        ],
+        "sources": [
+          {
+            "title": "postgresql.org",
+            "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+          }
+        ]
+      },
+      {
+        "id": "2.1-schema-design",
+        "title": "Schema design",
+        "children": [
+          {
+            "id": "2.1-schema-design-repeating-groups-and-first-normal-form",
+            "title": "Repeating groups and first normal form"
+          },
+          {
+            "id": "2.1-schema-design-partial-and-transitive-dependencies",
+            "title": "Partial and transitive dependencies"
+          },
+          {
+            "id": "2.1-schema-design-update-anomalies-after-denormalization",
+            "title": "Update anomalies after denormalization"
+          }
+        ],
+        "sources": [
+          {
+            "title": "learn.microsoft.com",
+            "url": "https://learn.microsoft.com/en-us/office/troubleshoot/access/database-normalization-description"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2.2",
+    "title": "SQL queries and joins",
+    "group": "Databases & SQL",
+    "checklist": [
+      "Predict outer-join row counts with duplicate keys and NULLs",
+      "Write a self-join, GROUP BY and HAVING from memory",
+      "Use EXISTS, a window function and UNION ALL on a small dataset"
+    ],
+    "resources": [
+      {
+        "title": "PostgreSQL table expressions",
+        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+      },
+      {
+        "title": "PostgreSQL Exercises",
+        "url": "https://pgexercises.com/"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 2,
+    "children": [
+      {
+        "id": "2.2-joins-and-row-counts",
+        "title": "Joins and row counts",
+        "children": [
+          {
+            "id": "2.2-joins-and-row-counts-duplicate-join-keys-and-multiplicity",
+            "title": "Duplicate join keys and multiplicity"
+          },
+          {
+            "id": "2.2-joins-and-row-counts-left-join-predicates-in-on-versus-where",
+            "title": "LEFT JOIN predicates in ON versus WHERE"
+          },
+          {
+            "id": "2.2-joins-and-row-counts-self-join-aliases-for-employees-and-managers",
+            "title": "Self-join aliases for employees and managers"
+          }
+        ],
+        "sources": [
+          {
+            "title": "postgresql.org",
+            "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+          }
+        ]
+      },
+      {
+        "id": "2.2-grouping-and-null-behavior",
+        "title": "Grouping and NULL behavior",
+        "children": [
+          {
+            "id": "2.2-grouping-and-null-behavior-count-versus-count-column",
+            "title": "COUNT(*) versus COUNT(column)"
+          },
+          {
+            "id": "2.2-grouping-and-null-behavior-where-before-group-by-and-having-after",
+            "title": "WHERE before GROUP BY and HAVING after grouping"
+          },
+          {
+            "id": "2.2-grouping-and-null-behavior-aggregate-results-when-values-are-null",
+            "title": "Aggregate results when values are NULL"
+          }
+        ],
+        "sources": [
+          {
+            "title": "postgresql.org",
+            "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+          }
+        ]
+      },
+      {
+        "id": "2.2-composing-queries",
+        "title": "Composing queries",
+        "children": [
+          {
+            "id": "2.2-composing-queries-union-versus-union-all",
+            "title": "UNION versus UNION ALL"
+          },
+          {
+            "id": "2.2-composing-queries-correlated-exists-and-named-ctes",
+            "title": "Correlated EXISTS and named CTEs"
+          },
+          {
+            "id": "2.2-composing-queries-row-number-and-window-frames",
+            "title": "ROW_NUMBER and window frames"
+          }
+        ],
+        "sources": [
+          {
+            "title": "postgresql.org",
+            "url": "https://www.postgresql.org/docs/current/queries.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2.3",
+    "title": "Indexes and query plans",
+    "group": "Databases & SQL",
+    "checklist": [
+      "Choose a composite index for a filter and sort",
+      "Compare estimated and actual row counts in a query plan",
+      "Explain why the planner can prefer a sequential scan"
+    ],
+    "resources": [
+      {
+        "title": "PostgreSQL indexes",
+        "url": "https://www.postgresql.org/docs/current/indexes.html"
+      },
+      {
+        "title": "Using EXPLAIN",
+        "url": "https://www.postgresql.org/docs/current/using-explain.html"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 2,
+    "children": [
+      {
+        "id": "2.3-index-design",
+        "title": "Index design",
+        "children": [
+          {
+            "id": "2.3-index-design-b-tree-ordering-and-range-filters",
+            "title": "B-tree ordering and range filters"
+          },
+          {
+            "id": "2.3-index-design-column-order-in-a-composite-index",
+            "title": "Column order in a composite index"
+          },
+          {
+            "id": "2.3-index-design-read-savings-versus-write-amplification",
+            "title": "Read savings versus write amplification"
+          }
+        ],
+        "sources": [
+          {
+            "title": "postgresql.org",
+            "url": "https://www.postgresql.org/docs/current/indexes.html"
+          }
+        ]
+      },
+      {
+        "id": "2.3-specialized-indexes",
+        "title": "Specialized indexes",
+        "children": [
+          {
+            "id": "2.3-specialized-indexes-partial-indexes-for-a-selective-predicate",
+            "title": "Partial indexes for a selective predicate"
+          },
+          {
+            "id": "2.3-specialized-indexes-include-columns-and-index-only-scans",
+            "title": "INCLUDE columns and index-only scans"
+          },
+          {
+            "id": "2.3-specialized-indexes-gin-for-suitable-composite-data-types",
+            "title": "GIN for suitable composite data types"
+          }
+        ],
+        "sources": [
+          {
+            "title": "postgresql.org",
+            "url": "https://www.postgresql.org/docs/current/indexes.html"
+          }
+        ]
+      },
+      {
+        "id": "2.3-plan-interpretation",
+        "title": "Plan interpretation",
+        "children": [
+          {
+            "id": "2.3-plan-interpretation-scan-nodes-joins-and-sort-operations",
+            "title": "Scan nodes, joins and sort operations"
+          },
+          {
+            "id": "2.3-plan-interpretation-estimated-versus-actual-rows-per-loop",
+            "title": "Estimated versus actual rows per loop"
+          },
+          {
+            "id": "2.3-plan-interpretation-reading-explain-analyze-with-buffers",
+            "title": "Reading EXPLAIN ANALYZE with BUFFERS"
+          }
+        ],
+        "sources": [
+          {
+            "title": "postgresql.org",
+            "url": "https://www.postgresql.org/docs/current/using-explain.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "Transactions and isolation",
+    "group": "Databases & SQL",
+    "checklist": [
+      "Trace two concurrent transfers and their commit boundaries",
+      "Explain a lost update and choose a concurrency control",
+      "Identify when to retry a serialization failure"
+    ],
+    "resources": [
+      {
+        "title": "PostgreSQL isolation levels",
+        "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+      },
+      {
+        "title": "PostgreSQL explicit locking",
+        "url": "https://www.postgresql.org/docs/current/explicit-locking.html"
+      }
+    ],
+    "difficulty": "Hard",
+    "phase": 2,
+    "children": [
+      {
+        "id": "2.4-isolation-and-snapshots",
+        "title": "Isolation and snapshots",
+        "children": [
+          {
+            "id": "2.4-isolation-and-snapshots-read-committed-statement-snapshots",
+            "title": "Read Committed statement snapshots"
+          },
+          {
+            "id": "2.4-isolation-and-snapshots-repeatable-read-transaction-snapshots",
+            "title": "Repeatable Read transaction snapshots"
+          },
+          {
+            "id": "2.4-isolation-and-snapshots-serializable-transactions-and-retryable-conflicts",
+            "title": "Serializable transactions and retryable conflicts"
+          }
+        ],
+        "sources": [
+          {
+            "title": "postgresql.org",
+            "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+          }
+        ]
+      },
+      {
+        "id": "2.4-locks-and-deadlocks",
+        "title": "Locks and deadlocks",
+        "children": [
+          {
+            "id": "2.4-locks-and-deadlocks-row-locks-with-select-for-update",
+            "title": "Row locks with SELECT FOR UPDATE"
+          },
+          {
+            "id": "2.4-locks-and-deadlocks-lock-ordering-across-related-updates",
+            "title": "Lock ordering across related updates"
+          },
+          {
+            "id": "2.4-locks-and-deadlocks-deadlock-detection-and-transaction-retry",
+            "title": "Deadlock detection and transaction retry"
+          }
+        ],
+        "sources": [
+          {
+            "title": "postgresql.org",
+            "url": "https://www.postgresql.org/docs/current/explicit-locking.html"
+          }
+        ]
+      },
+      {
+        "id": "2.4-transaction-boundaries",
+        "title": "Transaction boundaries",
+        "children": [
+          {
+            "id": "2.4-transaction-boundaries-begin-commit-and-rollback",
+            "title": "BEGIN, COMMIT and ROLLBACK"
+          },
+          {
+            "id": "2.4-transaction-boundaries-savepoints-and-partial-undo",
+            "title": "Savepoints and partial undo"
+          },
+          {
+            "id": "2.4-transaction-boundaries-atomic-changes-across-account-balances",
+            "title": "Atomic changes across account balances"
+          }
+        ],
+        "sources": [
+          {
+            "title": "postgresql.org",
+            "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2.5",
+    "title": "PostgreSQL in practice",
+    "group": "Databases & SQL",
+    "checklist": [
+      "Manage roles and inspect a schema with psql",
+      "Apply a versioned schema migration to a fresh database",
+      "Restore a backup locally and check a known row"
+    ],
+    "resources": [
+      {
+        "title": "PostgreSQL administration",
+        "url": "https://www.postgresql.org/docs/current/admin.html"
+      },
+      {
+        "title": "Flyway migrations",
+        "url": "https://documentation.red-gate.com/flyway"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 2,
+    "children": [
+      {
+        "id": "2.5-postgresql-administration",
+        "title": "PostgreSQL administration",
+        "children": [
+          {
+            "id": "2.5-postgresql-administration-connecting-with-psql-and-selecting-a-database",
+            "title": "Connecting with psql and selecting a database"
+          },
+          {
+            "id": "2.5-postgresql-administration-separating-schema-ownership-and-application-roles",
+            "title": "Separating schema ownership and application roles"
+          },
+          {
+            "id": "2.5-postgresql-administration-granting-the-minimum-table-privileges",
+            "title": "Granting the minimum table privileges"
+          }
+        ],
+        "sources": [
+          {
+            "title": "postgresql.org",
+            "url": "https://www.postgresql.org/docs/current/admin.html"
+          }
+        ]
+      },
+      {
+        "id": "2.5-backup-and-recovery",
+        "title": "Backup and recovery",
+        "children": [
+          {
+            "id": "2.5-backup-and-recovery-logical-dump-versus-physical-backup",
+            "title": "Logical dump versus physical backup"
+          },
+          {
+            "id": "2.5-backup-and-recovery-restoring-schema-and-data-into-a-new",
+            "title": "Restoring schema and data into a new database"
+          },
+          {
+            "id": "2.5-backup-and-recovery-verifying-a-restored-application-s-critical-rows",
+            "title": "Verifying a restored application's critical rows"
+          }
+        ],
+        "sources": [
+          {
+            "title": "postgresql.org",
+            "url": "https://www.postgresql.org/docs/current/backup.html"
+          }
+        ]
+      },
+      {
+        "id": "2.5-schema-migrations",
+        "title": "Schema migrations",
+        "children": [
+          {
+            "id": "2.5-schema-migrations-versioned-migrations-and-the-history-table",
+            "title": "Versioned migrations and the history table"
+          },
+          {
+            "id": "2.5-schema-migrations-applying-pending-changes-to-a-fresh-database",
+            "title": "Applying pending changes to a fresh database"
+          },
+          {
+            "id": "2.5-schema-migrations-planning-backward-compatible-schema-changes",
+            "title": "Planning backward-compatible schema changes"
+          }
+        ],
+        "sources": [
+          {
+            "title": "documentation.red-gate.com",
+            "url": "https://documentation.red-gate.com/flyway"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2.6",
+    "title": "Database scaling",
+    "group": "Databases & SQL",
+    "checklist": [
+      "Choose a partition key for a concrete workload",
+      "Explain a stale read from a replica",
+      "Compare replicas, partitioning and application-level sharding"
+    ],
+    "resources": [
+      {
+        "title": "PostgreSQL high availability",
+        "url": "https://www.postgresql.org/docs/current/high-availability.html"
+      },
+      {
+        "title": "Table partitioning",
+        "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html"
+      }
+    ],
+    "difficulty": "Hard",
+    "phase": 2,
+    "children": [
+      {
+        "id": "2.6-replicas-and-availability",
+        "title": "Replicas and availability",
+        "children": [
+          {
+            "id": "2.6-replicas-and-availability-primary-versus-standby-responsibilities",
+            "title": "Primary versus standby responsibilities"
+          },
+          {
+            "id": "2.6-replicas-and-availability-synchronous-versus-asynchronous-replication",
+            "title": "Synchronous versus asynchronous replication"
+          },
+          {
+            "id": "2.6-replicas-and-availability-replica-lag-and-read-your-writes-requirements",
+            "title": "Replica lag and read-your-writes requirements"
+          }
+        ],
+        "sources": [
+          {
+            "title": "postgresql.org",
+            "url": "https://www.postgresql.org/docs/current/high-availability.html"
+          }
+        ]
+      },
+      {
+        "id": "2.6-partitioned-tables",
+        "title": "Partitioned tables",
+        "children": [
+          {
+            "id": "2.6-partitioned-tables-range-list-and-hash-partitioning",
+            "title": "Range, list and hash partitioning"
+          },
+          {
+            "id": "2.6-partitioned-tables-partition-pruning-from-a-query-predicate",
+            "title": "Partition pruning from a query predicate"
+          },
+          {
+            "id": "2.6-partitioned-tables-attaching-or-retiring-old-partitions",
+            "title": "Attaching or retiring old partitions"
+          }
+        ],
+        "sources": [
+          {
+            "title": "postgresql.org",
+            "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html"
+          }
+        ]
+      },
+      {
+        "id": "2.6-sharding",
+        "title": "Sharding",
+        "children": [
+          {
+            "id": "2.6-sharding-shard-key-cardinality-and-skew",
+            "title": "Shard-key cardinality and skew"
+          },
+          {
+            "id": "2.6-sharding-targeted-reads-versus-scatter-gather-queries",
+            "title": "Targeted reads versus scatter-gather queries"
+          },
+          {
+            "id": "2.6-sharding-data-movement-and-cross-shard-operations",
+            "title": "Data movement and cross-shard operations"
+          }
+        ],
+        "sources": [
+          {
+            "title": "mongodb.com",
+            "url": "https://www.mongodb.com/docs/manual/sharding/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2.7",
+    "title": "NoSQL and Redis caching",
+    "group": "Databases & SQL",
+    "checklist": [
+      "Model an access pattern using a document or key-value store",
+      "Choose a Redis TTL and eviction policy",
+      "Explain a cache-aside read, a stale value and invalidation"
+    ],
+    "resources": [
+      {
+        "title": "Redis key eviction",
+        "url": "https://redis.io/docs/latest/develop/reference/eviction/"
+      },
+      {
+        "title": "MongoDB data modeling",
+        "url": "https://www.mongodb.com/docs/manual/data-modeling/"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 2,
+    "children": [
+      {
+        "id": "2.7-document-modeling",
+        "title": "Document modeling",
+        "children": [
+          {
+            "id": "2.7-document-modeling-embedding-versus-referencing-related-records",
+            "title": "Embedding versus referencing related records"
+          },
+          {
+            "id": "2.7-document-modeling-choosing-schema-boundaries-from-query-patterns",
+            "title": "Choosing schema boundaries from query patterns"
+          },
+          {
+            "id": "2.7-document-modeling-atomic-updates-within-one-document",
+            "title": "Atomic updates within one document"
+          }
+        ],
+        "sources": [
+          {
+            "title": "mongodb.com",
+            "url": "https://www.mongodb.com/docs/manual/data-modeling/"
+          }
+        ]
+      },
+      {
+        "id": "2.7-redis-cache-policy",
+        "title": "Redis cache policy",
+        "children": [
+          {
+            "id": "2.7-redis-cache-policy-maxmemory-and-eviction-policy-selection",
+            "title": "maxmemory and eviction policy selection"
+          },
+          {
+            "id": "2.7-redis-cache-policy-lru-versus-lfu-eviction",
+            "title": "LRU versus LFU eviction"
+          },
+          {
+            "id": "2.7-redis-cache-policy-ttl-expiration-versus-memory-pressure-eviction",
+            "title": "TTL expiration versus memory-pressure eviction"
+          }
+        ],
+        "sources": [
+          {
+            "title": "redis.io",
+            "url": "https://redis.io/docs/latest/develop/reference/eviction/"
+          }
+        ]
+      },
+      {
+        "id": "2.7-cache-aside-behavior",
+        "title": "Cache-aside behavior",
+        "children": [
+          {
+            "id": "2.7-cache-aside-behavior-cache-hit-cache-miss-and-database-fallback",
+            "title": "Cache hit, cache miss and database fallback"
+          },
+          {
+            "id": "2.7-cache-aside-behavior-invalidation-after-a-successful-write",
+            "title": "Invalidation after a successful write"
+          },
+          {
+            "id": "2.7-cache-aside-behavior-concurrent-cache-fills-and-stale-values",
+            "title": "Concurrent cache fills and stale values"
+          }
+        ],
+        "sources": [
+          {
+            "title": "learn.microsoft.com",
+            "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2.8",
+    "title": "JDBC and connection pools",
+    "group": "Databases & SQL",
+    "checklist": [
+      "Bind a parameter with PreparedStatement",
+      "Map a ResultSet and close resources reliably",
+      "Commit or roll back related writes on one connection"
+    ],
+    "resources": [
+      {
+        "title": "JDBC basics · Oracle",
+        "url": "https://docs.oracle.com/javase/tutorial/jdbc/basics/"
+      },
+      {
+        "title": "PostgreSQL JDBC",
+        "url": "https://jdbc.postgresql.org/documentation/"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 2,
+    "children": [
+      {
+        "id": "2.8-parameterized-queries",
+        "title": "Parameterized queries",
+        "children": [
+          {
+            "id": "2.8-parameterized-queries-sql-placeholders-and-typed-parameter-binding",
+            "title": "SQL placeholders and typed parameter binding"
+          },
+          {
+            "id": "2.8-parameterized-queries-mapping-resultset-columns-and-nulls",
+            "title": "Mapping ResultSet columns and NULLs"
+          },
+          {
+            "id": "2.8-parameterized-queries-closing-statements-and-result-sets-reliably",
+            "title": "Closing statements and result sets reliably"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.oracle.com",
+            "url": "https://docs.oracle.com/javase/tutorial/jdbc/basics/"
+          }
+        ]
+      },
+      {
+        "id": "2.8-manual-transaction-handling",
+        "title": "Manual transaction handling",
+        "children": [
+          {
+            "id": "2.8-manual-transaction-handling-disabling-auto-commit-for-a-unit-of",
+            "title": "Disabling auto-commit for a unit of work"
+          },
+          {
+            "id": "2.8-manual-transaction-handling-committing-related-writes-together",
+            "title": "Committing related writes together"
+          },
+          {
+            "id": "2.8-manual-transaction-handling-rolling-back-after-a-failed-statement",
+            "title": "Rolling back after a failed statement"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.oracle.com",
+            "url": "https://docs.oracle.com/javase/tutorial/jdbc/basics/"
+          }
+        ]
+      },
+      {
+        "id": "2.8-connections-and-pooling",
+        "title": "Connections and pooling",
+        "children": [
+          {
+            "id": "2.8-connections-and-pooling-datasource-versus-direct-connection-creation",
+            "title": "DataSource versus direct connection creation"
+          },
+          {
+            "id": "2.8-connections-and-pooling-borrowing-and-returning-a-pooled-connection",
+            "title": "Borrowing and returning a pooled connection"
+          },
+          {
+            "id": "2.8-connections-and-pooling-pool-sizing-against-database-connection-limits",
+            "title": "Pool sizing against database connection limits"
+          }
+        ],
+        "sources": [
+          {
+            "title": "jdbc.postgresql.org",
+            "url": "https://jdbc.postgresql.org/documentation/datasource/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2.9",
+    "title": "Database migrations and schema changes",
+    "group": "Databases & SQL",
+    "difficulty": "Medium",
+    "phase": 2,
+    "checklist": [
+      "Add a required field safely while old and new application versions are both running.",
+      "Describe when a migration must be split into multiple releases."
+    ],
+    "resources": [
+      {
+        "title": "PostgreSQL · ALTER TABLE",
+        "url": "https://www.postgresql.org/docs/current/sql-altertable.html"
+      },
+      {
+        "title": "Flyway · Migrations",
+        "url": "https://documentation.red-gate.com/flyway/flyway-concepts/migrations"
+      }
+    ],
+    "children": [
+      {
+        "id": "2.9-migration-workflow",
+        "title": "Migration workflow",
+        "children": [
+          {
+            "id": "2.9-migration-workflow-versioned-migrations-and-checksums",
+            "title": "Versioned migrations and checksums"
+          },
+          {
+            "id": "2.9-migration-workflow-disposable-database-tests-and-schema-baselines",
+            "title": "Disposable database tests and schema baselines"
+          },
+          {
+            "id": "2.9-migration-workflow-database-locks-during-schema-changes",
+            "title": "Database locks during schema changes"
+          }
+        ]
+      },
+      {
+        "id": "2.9-safe-rollout",
+        "title": "Safe rollout",
+        "children": [
+          {
+            "id": "2.9-safe-rollout-expand-migrate-contract-sequence",
+            "title": "Expand–migrate–contract sequence"
+          },
+          {
+            "id": "2.9-safe-rollout-chunked-backfills-and-resumability",
+            "title": "Chunked backfills and resumability"
+          },
+          {
+            "id": "2.9-safe-rollout-rollbacks-versus-corrective-migrations",
+            "title": "Rollbacks versus corrective migrations"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2.10",
+    "title": "Redis caching and invalidation",
+    "group": "Databases & SQL",
+    "difficulty": "Medium",
+    "phase": 2,
+    "checklist": [
+      "Design a cache-aside read path and show what happens when the database changes.",
+      "Identify when expiry or eviction causes a spike in database load."
+    ],
+    "resources": [
+      {
+        "title": "Redis · Key eviction",
+        "url": "https://redis.io/docs/latest/develop/reference/eviction/"
+      },
+      {
+        "title": "AWS Builders’ Library · Caching challenges",
+        "url": "https://aws.amazon.com/builders-library/caching-challenges-and-strategies/"
+      }
+    ],
+    "children": [
+      {
+        "id": "2.10-cache-design",
+        "title": "Cache design",
+        "children": [
+          {
+            "id": "2.10-cache-design-keys-namespaces-and-value-shapes",
+            "title": "Keys, namespaces and value shapes"
+          },
+          {
+            "id": "2.10-cache-design-cache-aside-versus-write-through",
+            "title": "Cache-aside versus write-through"
+          },
+          {
+            "id": "2.10-cache-design-ttl-jitter-and-eviction-policies",
+            "title": "TTL jitter and eviction policies"
+          }
+        ]
+      },
+      {
+        "id": "2.10-consistency-and-resilience",
+        "title": "Consistency and resilience",
+        "children": [
+          {
+            "id": "2.10-consistency-and-resilience-invalidate-after-a-successful-commit",
+            "title": "Invalidate after a successful commit"
+          },
+          {
+            "id": "2.10-consistency-and-resilience-cache-stampedes-and-request-coalescing",
+            "title": "Cache stampedes and request coalescing"
+          },
+          {
+            "id": "2.10-consistency-and-resilience-negative-caching-and-stale-reads",
+            "title": "Negative caching and stale reads"
+          },
+          {
+            "id": "2.10-consistency-and-resilience-hit-ratio-memory-use-and-fallback-behavior",
+            "title": "Hit ratio, memory use and fallback behavior"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "1.1",
     "title": "Java language fundamentals",
     "group": "Java core",
@@ -1920,774 +2891,6 @@
     ]
   },
   {
-    "id": "2.1",
-    "title": "Relational data modeling",
-    "group": "Databases & SQL",
-    "checklist": [
-      "Identify keys, relationships and cardinalities",
-      "Enforce a business rule with a constraint",
-      "Normalize a small schema and justify any duplication"
-    ],
-    "resources": [
-      {
-        "title": "PostgreSQL constraints",
-        "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
-      },
-      {
-        "title": "Relational concepts · PostgreSQL",
-        "url": "https://www.postgresql.org/docs/current/tutorial-concepts.html"
-      }
-    ],
-    "difficulty": "Easy",
-    "phase": 2,
-    "children": [
-      {
-        "id": "2.1-keys-and-relationships",
-        "title": "Keys and relationships",
-        "children": [
-          {
-            "id": "2.1-keys-and-relationships-primary-versus-candidate-keys",
-            "title": "Primary versus candidate keys"
-          },
-          {
-            "id": "2.1-keys-and-relationships-foreign-keys-and-referential-actions",
-            "title": "Foreign keys and referential actions"
-          },
-          {
-            "id": "2.1-keys-and-relationships-composite-keys-in-many-to-many-junctions",
-            "title": "Composite keys in many-to-many junctions"
-          }
-        ],
-        "sources": [
-          {
-            "title": "postgresql.org",
-            "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
-          }
-        ]
-      },
-      {
-        "id": "2.1-integrity-constraints",
-        "title": "Integrity constraints",
-        "children": [
-          {
-            "id": "2.1-integrity-constraints-not-null-unique-and-check",
-            "title": "NOT NULL, UNIQUE and CHECK"
-          },
-          {
-            "id": "2.1-integrity-constraints-row-level-validation-versus-cross-table-references",
-            "title": "Row-level validation versus cross-table references"
-          },
-          {
-            "id": "2.1-integrity-constraints-handling-nulls-in-uniqueness-rules",
-            "title": "Handling NULLs in uniqueness rules"
-          }
-        ],
-        "sources": [
-          {
-            "title": "postgresql.org",
-            "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
-          }
-        ]
-      },
-      {
-        "id": "2.1-schema-design",
-        "title": "Schema design",
-        "children": [
-          {
-            "id": "2.1-schema-design-repeating-groups-and-first-normal-form",
-            "title": "Repeating groups and first normal form"
-          },
-          {
-            "id": "2.1-schema-design-partial-and-transitive-dependencies",
-            "title": "Partial and transitive dependencies"
-          },
-          {
-            "id": "2.1-schema-design-update-anomalies-after-denormalization",
-            "title": "Update anomalies after denormalization"
-          }
-        ],
-        "sources": [
-          {
-            "title": "learn.microsoft.com",
-            "url": "https://learn.microsoft.com/en-us/office/troubleshoot/access/database-normalization-description"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2.2",
-    "title": "SQL queries and joins",
-    "group": "Databases & SQL",
-    "checklist": [
-      "Predict outer-join row counts with duplicate keys and NULLs",
-      "Write a self-join, GROUP BY and HAVING from memory",
-      "Use EXISTS, a window function and UNION ALL on a small dataset"
-    ],
-    "resources": [
-      {
-        "title": "PostgreSQL table expressions",
-        "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
-      },
-      {
-        "title": "PostgreSQL Exercises",
-        "url": "https://pgexercises.com/"
-      }
-    ],
-    "difficulty": "Medium",
-    "phase": 2,
-    "children": [
-      {
-        "id": "2.2-joins-and-row-counts",
-        "title": "Joins and row counts",
-        "children": [
-          {
-            "id": "2.2-joins-and-row-counts-duplicate-join-keys-and-multiplicity",
-            "title": "Duplicate join keys and multiplicity"
-          },
-          {
-            "id": "2.2-joins-and-row-counts-left-join-predicates-in-on-versus-where",
-            "title": "LEFT JOIN predicates in ON versus WHERE"
-          },
-          {
-            "id": "2.2-joins-and-row-counts-self-join-aliases-for-employees-and-managers",
-            "title": "Self-join aliases for employees and managers"
-          }
-        ],
-        "sources": [
-          {
-            "title": "postgresql.org",
-            "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
-          }
-        ]
-      },
-      {
-        "id": "2.2-grouping-and-null-behavior",
-        "title": "Grouping and NULL behavior",
-        "children": [
-          {
-            "id": "2.2-grouping-and-null-behavior-count-versus-count-column",
-            "title": "COUNT(*) versus COUNT(column)"
-          },
-          {
-            "id": "2.2-grouping-and-null-behavior-where-before-group-by-and-having-after",
-            "title": "WHERE before GROUP BY and HAVING after grouping"
-          },
-          {
-            "id": "2.2-grouping-and-null-behavior-aggregate-results-when-values-are-null",
-            "title": "Aggregate results when values are NULL"
-          }
-        ],
-        "sources": [
-          {
-            "title": "postgresql.org",
-            "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
-          }
-        ]
-      },
-      {
-        "id": "2.2-composing-queries",
-        "title": "Composing queries",
-        "children": [
-          {
-            "id": "2.2-composing-queries-union-versus-union-all",
-            "title": "UNION versus UNION ALL"
-          },
-          {
-            "id": "2.2-composing-queries-correlated-exists-and-named-ctes",
-            "title": "Correlated EXISTS and named CTEs"
-          },
-          {
-            "id": "2.2-composing-queries-row-number-and-window-frames",
-            "title": "ROW_NUMBER and window frames"
-          }
-        ],
-        "sources": [
-          {
-            "title": "postgresql.org",
-            "url": "https://www.postgresql.org/docs/current/queries.html"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2.3",
-    "title": "Indexes and query plans",
-    "group": "Databases & SQL",
-    "checklist": [
-      "Choose a composite index for a filter and sort",
-      "Compare estimated and actual row counts in a query plan",
-      "Explain why the planner can prefer a sequential scan"
-    ],
-    "resources": [
-      {
-        "title": "PostgreSQL indexes",
-        "url": "https://www.postgresql.org/docs/current/indexes.html"
-      },
-      {
-        "title": "Using EXPLAIN",
-        "url": "https://www.postgresql.org/docs/current/using-explain.html"
-      }
-    ],
-    "difficulty": "Medium",
-    "phase": 2,
-    "children": [
-      {
-        "id": "2.3-index-design",
-        "title": "Index design",
-        "children": [
-          {
-            "id": "2.3-index-design-b-tree-ordering-and-range-filters",
-            "title": "B-tree ordering and range filters"
-          },
-          {
-            "id": "2.3-index-design-column-order-in-a-composite-index",
-            "title": "Column order in a composite index"
-          },
-          {
-            "id": "2.3-index-design-read-savings-versus-write-amplification",
-            "title": "Read savings versus write amplification"
-          }
-        ],
-        "sources": [
-          {
-            "title": "postgresql.org",
-            "url": "https://www.postgresql.org/docs/current/indexes.html"
-          }
-        ]
-      },
-      {
-        "id": "2.3-specialized-indexes",
-        "title": "Specialized indexes",
-        "children": [
-          {
-            "id": "2.3-specialized-indexes-partial-indexes-for-a-selective-predicate",
-            "title": "Partial indexes for a selective predicate"
-          },
-          {
-            "id": "2.3-specialized-indexes-include-columns-and-index-only-scans",
-            "title": "INCLUDE columns and index-only scans"
-          },
-          {
-            "id": "2.3-specialized-indexes-gin-for-suitable-composite-data-types",
-            "title": "GIN for suitable composite data types"
-          }
-        ],
-        "sources": [
-          {
-            "title": "postgresql.org",
-            "url": "https://www.postgresql.org/docs/current/indexes.html"
-          }
-        ]
-      },
-      {
-        "id": "2.3-plan-interpretation",
-        "title": "Plan interpretation",
-        "children": [
-          {
-            "id": "2.3-plan-interpretation-scan-nodes-joins-and-sort-operations",
-            "title": "Scan nodes, joins and sort operations"
-          },
-          {
-            "id": "2.3-plan-interpretation-estimated-versus-actual-rows-per-loop",
-            "title": "Estimated versus actual rows per loop"
-          },
-          {
-            "id": "2.3-plan-interpretation-reading-explain-analyze-with-buffers",
-            "title": "Reading EXPLAIN ANALYZE with BUFFERS"
-          }
-        ],
-        "sources": [
-          {
-            "title": "postgresql.org",
-            "url": "https://www.postgresql.org/docs/current/using-explain.html"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2.4",
-    "title": "Transactions and isolation",
-    "group": "Databases & SQL",
-    "checklist": [
-      "Trace two concurrent transfers and their commit boundaries",
-      "Explain a lost update and choose a concurrency control",
-      "Identify when to retry a serialization failure"
-    ],
-    "resources": [
-      {
-        "title": "PostgreSQL isolation levels",
-        "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
-      },
-      {
-        "title": "PostgreSQL explicit locking",
-        "url": "https://www.postgresql.org/docs/current/explicit-locking.html"
-      }
-    ],
-    "difficulty": "Hard",
-    "phase": 2,
-    "children": [
-      {
-        "id": "2.4-isolation-and-snapshots",
-        "title": "Isolation and snapshots",
-        "children": [
-          {
-            "id": "2.4-isolation-and-snapshots-read-committed-statement-snapshots",
-            "title": "Read Committed statement snapshots"
-          },
-          {
-            "id": "2.4-isolation-and-snapshots-repeatable-read-transaction-snapshots",
-            "title": "Repeatable Read transaction snapshots"
-          },
-          {
-            "id": "2.4-isolation-and-snapshots-serializable-transactions-and-retryable-conflicts",
-            "title": "Serializable transactions and retryable conflicts"
-          }
-        ],
-        "sources": [
-          {
-            "title": "postgresql.org",
-            "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
-          }
-        ]
-      },
-      {
-        "id": "2.4-locks-and-deadlocks",
-        "title": "Locks and deadlocks",
-        "children": [
-          {
-            "id": "2.4-locks-and-deadlocks-row-locks-with-select-for-update",
-            "title": "Row locks with SELECT FOR UPDATE"
-          },
-          {
-            "id": "2.4-locks-and-deadlocks-lock-ordering-across-related-updates",
-            "title": "Lock ordering across related updates"
-          },
-          {
-            "id": "2.4-locks-and-deadlocks-deadlock-detection-and-transaction-retry",
-            "title": "Deadlock detection and transaction retry"
-          }
-        ],
-        "sources": [
-          {
-            "title": "postgresql.org",
-            "url": "https://www.postgresql.org/docs/current/explicit-locking.html"
-          }
-        ]
-      },
-      {
-        "id": "2.4-transaction-boundaries",
-        "title": "Transaction boundaries",
-        "children": [
-          {
-            "id": "2.4-transaction-boundaries-begin-commit-and-rollback",
-            "title": "BEGIN, COMMIT and ROLLBACK"
-          },
-          {
-            "id": "2.4-transaction-boundaries-savepoints-and-partial-undo",
-            "title": "Savepoints and partial undo"
-          },
-          {
-            "id": "2.4-transaction-boundaries-atomic-changes-across-account-balances",
-            "title": "Atomic changes across account balances"
-          }
-        ],
-        "sources": [
-          {
-            "title": "postgresql.org",
-            "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2.5",
-    "title": "PostgreSQL in practice",
-    "group": "Databases & SQL",
-    "checklist": [
-      "Manage roles and inspect a schema with psql",
-      "Apply a versioned schema migration to a fresh database",
-      "Restore a backup locally and check a known row"
-    ],
-    "resources": [
-      {
-        "title": "PostgreSQL administration",
-        "url": "https://www.postgresql.org/docs/current/admin.html"
-      },
-      {
-        "title": "Flyway migrations",
-        "url": "https://documentation.red-gate.com/flyway"
-      }
-    ],
-    "difficulty": "Medium",
-    "phase": 2,
-    "children": [
-      {
-        "id": "2.5-postgresql-administration",
-        "title": "PostgreSQL administration",
-        "children": [
-          {
-            "id": "2.5-postgresql-administration-connecting-with-psql-and-selecting-a-database",
-            "title": "Connecting with psql and selecting a database"
-          },
-          {
-            "id": "2.5-postgresql-administration-separating-schema-ownership-and-application-roles",
-            "title": "Separating schema ownership and application roles"
-          },
-          {
-            "id": "2.5-postgresql-administration-granting-the-minimum-table-privileges",
-            "title": "Granting the minimum table privileges"
-          }
-        ],
-        "sources": [
-          {
-            "title": "postgresql.org",
-            "url": "https://www.postgresql.org/docs/current/admin.html"
-          }
-        ]
-      },
-      {
-        "id": "2.5-backup-and-recovery",
-        "title": "Backup and recovery",
-        "children": [
-          {
-            "id": "2.5-backup-and-recovery-logical-dump-versus-physical-backup",
-            "title": "Logical dump versus physical backup"
-          },
-          {
-            "id": "2.5-backup-and-recovery-restoring-schema-and-data-into-a-new",
-            "title": "Restoring schema and data into a new database"
-          },
-          {
-            "id": "2.5-backup-and-recovery-verifying-a-restored-application-s-critical-rows",
-            "title": "Verifying a restored application's critical rows"
-          }
-        ],
-        "sources": [
-          {
-            "title": "postgresql.org",
-            "url": "https://www.postgresql.org/docs/current/backup.html"
-          }
-        ]
-      },
-      {
-        "id": "2.5-schema-migrations",
-        "title": "Schema migrations",
-        "children": [
-          {
-            "id": "2.5-schema-migrations-versioned-migrations-and-the-history-table",
-            "title": "Versioned migrations and the history table"
-          },
-          {
-            "id": "2.5-schema-migrations-applying-pending-changes-to-a-fresh-database",
-            "title": "Applying pending changes to a fresh database"
-          },
-          {
-            "id": "2.5-schema-migrations-planning-backward-compatible-schema-changes",
-            "title": "Planning backward-compatible schema changes"
-          }
-        ],
-        "sources": [
-          {
-            "title": "documentation.red-gate.com",
-            "url": "https://documentation.red-gate.com/flyway"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2.6",
-    "title": "Database scaling",
-    "group": "Databases & SQL",
-    "checklist": [
-      "Choose a partition key for a concrete workload",
-      "Explain a stale read from a replica",
-      "Compare replicas, partitioning and application-level sharding"
-    ],
-    "resources": [
-      {
-        "title": "PostgreSQL high availability",
-        "url": "https://www.postgresql.org/docs/current/high-availability.html"
-      },
-      {
-        "title": "Table partitioning",
-        "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html"
-      }
-    ],
-    "difficulty": "Hard",
-    "phase": 2,
-    "children": [
-      {
-        "id": "2.6-replicas-and-availability",
-        "title": "Replicas and availability",
-        "children": [
-          {
-            "id": "2.6-replicas-and-availability-primary-versus-standby-responsibilities",
-            "title": "Primary versus standby responsibilities"
-          },
-          {
-            "id": "2.6-replicas-and-availability-synchronous-versus-asynchronous-replication",
-            "title": "Synchronous versus asynchronous replication"
-          },
-          {
-            "id": "2.6-replicas-and-availability-replica-lag-and-read-your-writes-requirements",
-            "title": "Replica lag and read-your-writes requirements"
-          }
-        ],
-        "sources": [
-          {
-            "title": "postgresql.org",
-            "url": "https://www.postgresql.org/docs/current/high-availability.html"
-          }
-        ]
-      },
-      {
-        "id": "2.6-partitioned-tables",
-        "title": "Partitioned tables",
-        "children": [
-          {
-            "id": "2.6-partitioned-tables-range-list-and-hash-partitioning",
-            "title": "Range, list and hash partitioning"
-          },
-          {
-            "id": "2.6-partitioned-tables-partition-pruning-from-a-query-predicate",
-            "title": "Partition pruning from a query predicate"
-          },
-          {
-            "id": "2.6-partitioned-tables-attaching-or-retiring-old-partitions",
-            "title": "Attaching or retiring old partitions"
-          }
-        ],
-        "sources": [
-          {
-            "title": "postgresql.org",
-            "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html"
-          }
-        ]
-      },
-      {
-        "id": "2.6-sharding",
-        "title": "Sharding",
-        "children": [
-          {
-            "id": "2.6-sharding-shard-key-cardinality-and-skew",
-            "title": "Shard-key cardinality and skew"
-          },
-          {
-            "id": "2.6-sharding-targeted-reads-versus-scatter-gather-queries",
-            "title": "Targeted reads versus scatter-gather queries"
-          },
-          {
-            "id": "2.6-sharding-data-movement-and-cross-shard-operations",
-            "title": "Data movement and cross-shard operations"
-          }
-        ],
-        "sources": [
-          {
-            "title": "mongodb.com",
-            "url": "https://www.mongodb.com/docs/manual/sharding/"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2.7",
-    "title": "NoSQL and Redis caching",
-    "group": "Databases & SQL",
-    "checklist": [
-      "Model an access pattern using a document or key-value store",
-      "Choose a Redis TTL and eviction policy",
-      "Explain a cache-aside read, a stale value and invalidation"
-    ],
-    "resources": [
-      {
-        "title": "Redis key eviction",
-        "url": "https://redis.io/docs/latest/develop/reference/eviction/"
-      },
-      {
-        "title": "MongoDB data modeling",
-        "url": "https://www.mongodb.com/docs/manual/data-modeling/"
-      }
-    ],
-    "difficulty": "Medium",
-    "phase": 2,
-    "children": [
-      {
-        "id": "2.7-document-modeling",
-        "title": "Document modeling",
-        "children": [
-          {
-            "id": "2.7-document-modeling-embedding-versus-referencing-related-records",
-            "title": "Embedding versus referencing related records"
-          },
-          {
-            "id": "2.7-document-modeling-choosing-schema-boundaries-from-query-patterns",
-            "title": "Choosing schema boundaries from query patterns"
-          },
-          {
-            "id": "2.7-document-modeling-atomic-updates-within-one-document",
-            "title": "Atomic updates within one document"
-          }
-        ],
-        "sources": [
-          {
-            "title": "mongodb.com",
-            "url": "https://www.mongodb.com/docs/manual/data-modeling/"
-          }
-        ]
-      },
-      {
-        "id": "2.7-redis-cache-policy",
-        "title": "Redis cache policy",
-        "children": [
-          {
-            "id": "2.7-redis-cache-policy-maxmemory-and-eviction-policy-selection",
-            "title": "maxmemory and eviction policy selection"
-          },
-          {
-            "id": "2.7-redis-cache-policy-lru-versus-lfu-eviction",
-            "title": "LRU versus LFU eviction"
-          },
-          {
-            "id": "2.7-redis-cache-policy-ttl-expiration-versus-memory-pressure-eviction",
-            "title": "TTL expiration versus memory-pressure eviction"
-          }
-        ],
-        "sources": [
-          {
-            "title": "redis.io",
-            "url": "https://redis.io/docs/latest/develop/reference/eviction/"
-          }
-        ]
-      },
-      {
-        "id": "2.7-cache-aside-behavior",
-        "title": "Cache-aside behavior",
-        "children": [
-          {
-            "id": "2.7-cache-aside-behavior-cache-hit-cache-miss-and-database-fallback",
-            "title": "Cache hit, cache miss and database fallback"
-          },
-          {
-            "id": "2.7-cache-aside-behavior-invalidation-after-a-successful-write",
-            "title": "Invalidation after a successful write"
-          },
-          {
-            "id": "2.7-cache-aside-behavior-concurrent-cache-fills-and-stale-values",
-            "title": "Concurrent cache fills and stale values"
-          }
-        ],
-        "sources": [
-          {
-            "title": "learn.microsoft.com",
-            "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2.8",
-    "title": "JDBC and connection pools",
-    "group": "Databases & SQL",
-    "checklist": [
-      "Bind a parameter with PreparedStatement",
-      "Map a ResultSet and close resources reliably",
-      "Commit or roll back related writes on one connection"
-    ],
-    "resources": [
-      {
-        "title": "JDBC basics · Oracle",
-        "url": "https://docs.oracle.com/javase/tutorial/jdbc/basics/"
-      },
-      {
-        "title": "PostgreSQL JDBC",
-        "url": "https://jdbc.postgresql.org/documentation/"
-      }
-    ],
-    "difficulty": "Medium",
-    "phase": 2,
-    "children": [
-      {
-        "id": "2.8-parameterized-queries",
-        "title": "Parameterized queries",
-        "children": [
-          {
-            "id": "2.8-parameterized-queries-sql-placeholders-and-typed-parameter-binding",
-            "title": "SQL placeholders and typed parameter binding"
-          },
-          {
-            "id": "2.8-parameterized-queries-mapping-resultset-columns-and-nulls",
-            "title": "Mapping ResultSet columns and NULLs"
-          },
-          {
-            "id": "2.8-parameterized-queries-closing-statements-and-result-sets-reliably",
-            "title": "Closing statements and result sets reliably"
-          }
-        ],
-        "sources": [
-          {
-            "title": "docs.oracle.com",
-            "url": "https://docs.oracle.com/javase/tutorial/jdbc/basics/"
-          }
-        ]
-      },
-      {
-        "id": "2.8-manual-transaction-handling",
-        "title": "Manual transaction handling",
-        "children": [
-          {
-            "id": "2.8-manual-transaction-handling-disabling-auto-commit-for-a-unit-of",
-            "title": "Disabling auto-commit for a unit of work"
-          },
-          {
-            "id": "2.8-manual-transaction-handling-committing-related-writes-together",
-            "title": "Committing related writes together"
-          },
-          {
-            "id": "2.8-manual-transaction-handling-rolling-back-after-a-failed-statement",
-            "title": "Rolling back after a failed statement"
-          }
-        ],
-        "sources": [
-          {
-            "title": "docs.oracle.com",
-            "url": "https://docs.oracle.com/javase/tutorial/jdbc/basics/"
-          }
-        ]
-      },
-      {
-        "id": "2.8-connections-and-pooling",
-        "title": "Connections and pooling",
-        "children": [
-          {
-            "id": "2.8-connections-and-pooling-datasource-versus-direct-connection-creation",
-            "title": "DataSource versus direct connection creation"
-          },
-          {
-            "id": "2.8-connections-and-pooling-borrowing-and-returning-a-pooled-connection",
-            "title": "Borrowing and returning a pooled connection"
-          },
-          {
-            "id": "2.8-connections-and-pooling-pool-sizing-against-database-connection-limits",
-            "title": "Pool sizing against database connection limits"
-          }
-        ],
-        "sources": [
-          {
-            "title": "jdbc.postgresql.org",
-            "url": "https://jdbc.postgresql.org/documentation/datasource/"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "3.0",
     "title": "Servlets and request handling",
     "group": "Spring ecosystem",
@@ -3624,6 +3827,136 @@
     ]
   },
   {
+    "id": "3.10",
+    "title": "Spring service boundaries and transactions",
+    "group": "Spring ecosystem",
+    "difficulty": "Medium",
+    "phase": 3,
+    "checklist": [
+      "Find why a same-class call can bypass Spring transaction advice.",
+      "Move a transaction boundary to cover a use case and test what rolls back."
+    ],
+    "resources": [
+      {
+        "title": "Spring Framework · Transaction management",
+        "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction.html"
+      },
+      {
+        "title": "Spring Framework · Declarative transactions",
+        "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative.html"
+      }
+    ],
+    "children": [
+      {
+        "id": "3.10-layer-boundaries",
+        "title": "Layer boundaries",
+        "children": [
+          {
+            "id": "3.10-layer-boundaries-controller-service-and-repository-responsibilities",
+            "title": "Controller, service and repository responsibilities"
+          },
+          {
+            "id": "3.10-layer-boundaries-dto-mapping-and-validation-placement",
+            "title": "DTO mapping and validation placement"
+          },
+          {
+            "id": "3.10-layer-boundaries-transaction-per-use-case-decisions",
+            "title": "Transaction-per-use-case decisions"
+          }
+        ]
+      },
+      {
+        "id": "3.10-spring-transaction-behavior",
+        "title": "Spring transaction behavior",
+        "children": [
+          {
+            "id": "3.10-spring-transaction-behavior-proxy-interception-and-self-invocation",
+            "title": "Proxy interception and self-invocation"
+          },
+          {
+            "id": "3.10-spring-transaction-behavior-propagation-and-isolation-options",
+            "title": "Propagation and isolation options"
+          },
+          {
+            "id": "3.10-spring-transaction-behavior-rollback-rules-and-checked-exceptions",
+            "title": "Rollback rules and checked exceptions"
+          },
+          {
+            "id": "3.10-spring-transaction-behavior-lazy-loading-boundaries-and-n-1-checks",
+            "title": "Lazy-loading boundaries and N+1 checks"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3.11",
+    "title": "Integration tests with real dependencies",
+    "group": "Spring ecosystem",
+    "difficulty": "Medium",
+    "phase": 3,
+    "checklist": [
+      "Test a Spring Boot repository against PostgreSQL with Testcontainers.",
+      "Choose between a unit test, a slice test, a service integration test and a contract test."
+    ],
+    "resources": [
+      {
+        "title": "Spring Boot · Testing",
+        "url": "https://docs.spring.io/spring-boot/reference/testing/index.html"
+      },
+      {
+        "title": "Spring Boot · Testcontainers",
+        "url": "https://docs.spring.io/spring-boot/reference/testing/testcontainers.html"
+      },
+      {
+        "title": "Pact · Consumer-driven contracts",
+        "url": "https://docs.pact.io/"
+      }
+    ],
+    "children": [
+      {
+        "id": "3.11-test-layers",
+        "title": "Test layers",
+        "children": [
+          {
+            "id": "3.11-test-layers-mockito-tests-for-collaborator-behavior",
+            "title": "Mockito tests for collaborator behavior"
+          },
+          {
+            "id": "3.11-test-layers-web-mvc-and-jpa-slice-tests",
+            "title": "Web MVC and JPA slice tests"
+          },
+          {
+            "id": "3.11-test-layers-full-context-configuration-and-service-connections",
+            "title": "Full-context configuration and service connections"
+          }
+        ]
+      },
+      {
+        "id": "3.11-reliability",
+        "title": "Reliability",
+        "children": [
+          {
+            "id": "3.11-reliability-isolated-fixtures-and-migrations",
+            "title": "Isolated fixtures and migrations"
+          },
+          {
+            "id": "3.11-reliability-testing-authentication-and-error-responses",
+            "title": "Testing authentication and error responses"
+          },
+          {
+            "id": "3.11-reliability-consumer-contracts-and-backward-compatibility",
+            "title": "Consumer contracts and backward compatibility"
+          },
+          {
+            "id": "3.11-reliability-time-race-and-external-service-test-boundaries",
+            "title": "Time, race and external-service test boundaries"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "4.1",
     "title": "REST API design",
     "group": "API design & architecture",
@@ -4174,6 +4507,520 @@
     ]
   },
   {
+    "id": "4.8",
+    "title": "API contracts, idempotency and evolution",
+    "group": "API design & architecture",
+    "difficulty": "Medium",
+    "phase": 4,
+    "checklist": [
+      "Design a create endpoint that can survive a client retry after an unknown outcome.",
+      "Describe how to evolve a response consumed by older clients."
+    ],
+    "resources": [
+      {
+        "title": "OpenAPI Specification",
+        "url": "https://spec.openapis.org/oas/latest.html"
+      },
+      {
+        "title": "IETF · HTTP semantics",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110"
+      },
+      {
+        "title": "IETF · Problem Details",
+        "url": "https://www.rfc-editor.org/rfc/rfc9457"
+      }
+    ],
+    "children": [
+      {
+        "id": "4.8-contract-design",
+        "title": "Contract design",
+        "children": [
+          {
+            "id": "4.8-contract-design-openapi-paths-schemas-and-error-responses",
+            "title": "OpenAPI paths, schemas and error responses"
+          },
+          {
+            "id": "4.8-contract-design-cursor-pagination-and-stable-sort-keys",
+            "title": "Cursor pagination and stable sort keys"
+          },
+          {
+            "id": "4.8-contract-design-compatible-changes-and-deprecation-periods",
+            "title": "Compatible changes and deprecation periods"
+          }
+        ]
+      },
+      {
+        "id": "4.8-safe-writes",
+        "title": "Safe writes",
+        "children": [
+          {
+            "id": "4.8-safe-writes-idempotency-keys-and-duplicate-payload-checks",
+            "title": "Idempotency keys and duplicate payload checks"
+          },
+          {
+            "id": "4.8-safe-writes-conditional-requests-with-etags",
+            "title": "Conditional requests with ETags"
+          },
+          {
+            "id": "4.8-safe-writes-webhooks-replay-windows-and-consumer-deduplication",
+            "title": "Webhooks, replay windows and consumer deduplication"
+          }
+        ]
+      },
+      {
+        "id": "4.8-trade-offs",
+        "title": "Trade-offs",
+        "children": [
+          {
+            "id": "4.8-trade-offs-429-retry-after-and-retryable-errors",
+            "title": "429, Retry-After and retryable errors"
+          },
+          {
+            "id": "4.8-trade-offs-asynchronous-jobs-and-status-endpoints",
+            "title": "Asynchronous jobs and status endpoints"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "7.1",
+    "title": "OWASP and secure API design",
+    "group": "Application security",
+    "checklist": [
+      "Check object-level authorization for each protected resource",
+      "Use parameter binding and explicit input validation",
+      "Review secrets, safe errors and security-relevant logging"
+    ],
+    "resources": [
+      {
+        "title": "OWASP Top 10",
+        "url": "https://owasp.org/www-project-top-ten/"
+      },
+      {
+        "title": "OWASP API Security",
+        "url": "https://owasp.org/www-project-api-security/"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 7,
+    "children": [
+      {
+        "id": "7.1-access-control",
+        "title": "Access control",
+        "children": [
+          {
+            "id": "7.1-access-control-enforce-object-ownership-on-every-relevant-api",
+            "title": "Enforce object ownership on every relevant API request"
+          },
+          {
+            "id": "7.1-access-control-use-deny-by-default-rules-for-protected",
+            "title": "Use deny-by-default rules for protected routes"
+          },
+          {
+            "id": "7.1-access-control-test-allowed-and-denied-roles-against-the",
+            "title": "Test allowed and denied roles against the same resource"
+          }
+        ],
+        "sources": [
+          {
+            "title": "cheatsheetseries.owasp.org",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+          }
+        ]
+      },
+      {
+        "id": "7.1-safe-data-access",
+        "title": "Safe data access",
+        "children": [
+          {
+            "id": "7.1-safe-data-access-bind-user-supplied-values-with-prepared-statements",
+            "title": "Bind user-supplied values with prepared statements"
+          },
+          {
+            "id": "7.1-safe-data-access-map-requested-sort-columns-to-an-allowlist",
+            "title": "Map requested sort columns to an allowlist"
+          },
+          {
+            "id": "7.1-safe-data-access-limit-the-database-privileges-granted-to-a",
+            "title": "Limit the database privileges granted to a service account"
+          }
+        ],
+        "sources": [
+          {
+            "title": "cheatsheetseries.owasp.org",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+          }
+        ]
+      },
+      {
+        "id": "7.1-application-risk-review",
+        "title": "Application risk review",
+        "children": [
+          {
+            "id": "7.1-application-risk-review-map-an-api-design-decision-to-a",
+            "title": "Map an API design decision to a current OWASP risk category"
+          },
+          {
+            "id": "7.1-application-risk-review-review-default-configuration-and-dependency-provenance",
+            "title": "Review default configuration and dependency provenance"
+          },
+          {
+            "id": "7.1-application-risk-review-define-safe-responses-for-unexpected-errors",
+            "title": "Define safe responses for unexpected errors"
+          }
+        ],
+        "sources": [
+          {
+            "title": "top10.owasp.org",
+            "url": "https://top10.owasp.org/2025/"
+          }
+        ]
+      },
+      {
+        "id": "7.1-security-event-logging",
+        "title": "Security event logging",
+        "children": [
+          {
+            "id": "7.1-security-event-logging-log-denied-access-and-significant-permission-changes",
+            "title": "Log denied access and significant permission changes"
+          },
+          {
+            "id": "7.1-security-event-logging-exclude-credentials-and-session-tokens-from-event",
+            "title": "Exclude credentials and session tokens from event payloads"
+          },
+          {
+            "id": "7.1-security-event-logging-specify-who-can-read-audit-events-and",
+            "title": "Specify who can read audit events and how long they persist"
+          }
+        ],
+        "sources": [
+          {
+            "title": "cheatsheetseries.owasp.org",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "7.2",
+    "title": "Cryptography essentials",
+    "group": "Application security",
+    "checklist": [
+      "Choose hashing, encryption or signing for a specific goal",
+      "Explain password hashing with salts and a work factor",
+      "Describe TLS certificate validation and key rotation"
+    ],
+    "resources": [
+      {
+        "title": "OWASP cryptographic storage",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
+      },
+      {
+        "title": "OWASP password storage",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 7,
+    "children": [
+      {
+        "id": "7.2-password-storage",
+        "title": "Password storage",
+        "children": [
+          {
+            "id": "7.2-password-storage-explain-why-a-fast-general-purpose-hash",
+            "title": "Explain why a fast general-purpose hash is unsuitable for passwords"
+          },
+          {
+            "id": "7.2-password-storage-select-a-library-managed-salt-and-a",
+            "title": "Select a library-managed salt and a tunable password hashing cost"
+          },
+          {
+            "id": "7.2-password-storage-plan-rehashing-when-a-user-signs-in",
+            "title": "Plan rehashing when a user signs in after a work-factor change"
+          }
+        ],
+        "sources": [
+          {
+            "title": "cheatsheetseries.owasp.org",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+          }
+        ]
+      },
+      {
+        "id": "7.2-encrypted-data",
+        "title": "Encrypted data",
+        "children": [
+          {
+            "id": "7.2-encrypted-data-separate-confidentiality-requirements-from-integrity-requirements",
+            "title": "Separate confidentiality requirements from integrity requirements"
+          },
+          {
+            "id": "7.2-encrypted-data-choose-authenticated-encryption-for-sensitive-stored-values",
+            "title": "Choose authenticated encryption for sensitive stored values"
+          },
+          {
+            "id": "7.2-encrypted-data-handle-nonces-according-to-the-selected-algorithm",
+            "title": "Handle nonces according to the selected algorithm"
+          }
+        ],
+        "sources": [
+          {
+            "title": "cheatsheetseries.owasp.org",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
+          }
+        ]
+      },
+      {
+        "id": "7.2-transport-security",
+        "title": "Transport security",
+        "children": [
+          {
+            "id": "7.2-transport-security-trace-the-server-identity-check-during-an",
+            "title": "Trace the server identity check during an HTTPS handshake"
+          },
+          {
+            "id": "7.2-transport-security-check-hostname-and-certificate-chain-validation",
+            "title": "Check hostname and certificate chain validation"
+          },
+          {
+            "id": "7.2-transport-security-identify-when-both-client-and-server-need",
+            "title": "Identify when both client and server need certificates"
+          }
+        ],
+        "sources": [
+          {
+            "title": "cheatsheetseries.owasp.org",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+          }
+        ]
+      },
+      {
+        "id": "7.2-key-lifecycle",
+        "title": "Key lifecycle",
+        "children": [
+          {
+            "id": "7.2-key-lifecycle-separate-key-material-from-encrypted-application-data",
+            "title": "Separate key material from encrypted application data"
+          },
+          {
+            "id": "7.2-key-lifecycle-define-which-service-identities-may-use-a",
+            "title": "Define which service identities may use a key"
+          },
+          {
+            "id": "7.2-key-lifecycle-keep-older-ciphertext-readable-across-a-planned",
+            "title": "Keep older ciphertext readable across a planned key rotation"
+          }
+        ],
+        "sources": [
+          {
+            "title": "cheatsheetseries.owasp.org",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "7.3",
+    "title": "Secure development lifecycle",
+    "group": "Application security",
+    "checklist": [
+      "Map trust boundaries and sensitive data in a design",
+      "Review dependencies and assign an owner to each fix",
+      "Test least-privilege behavior and record evidence"
+    ],
+    "resources": [
+      {
+        "title": "OWASP ASVS",
+        "url": "https://owasp.org/www-project-application-security-verification-standard/"
+      },
+      {
+        "title": "OWASP threat modeling",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 7,
+    "children": [
+      {
+        "id": "7.3-threat-modeling",
+        "title": "Threat modeling",
+        "children": [
+          {
+            "id": "7.3-threat-modeling-draw-trust-boundaries-around-clients-apis-and",
+            "title": "Draw trust boundaries around clients, APIs and storage"
+          },
+          {
+            "id": "7.3-threat-modeling-use-stride-to-identify-threats-to-one",
+            "title": "Use STRIDE to identify threats to one data flow"
+          },
+          {
+            "id": "7.3-threat-modeling-assign-an-owner-and-acceptance-test-to",
+            "title": "Assign an owner and acceptance test to a mitigation"
+          }
+        ],
+        "sources": [
+          {
+            "title": "cheatsheetseries.owasp.org",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html"
+          }
+        ]
+      },
+      {
+        "id": "7.3-dependency-review",
+        "title": "Dependency review",
+        "children": [
+          {
+            "id": "7.3-dependency-review-inspect-which-dependency-introduced-an-advisory",
+            "title": "Inspect which dependency introduced an advisory"
+          },
+          {
+            "id": "7.3-dependency-review-distinguish-direct-dependencies-from-transitive-ones",
+            "title": "Distinguish direct dependencies from transitive ones"
+          },
+          {
+            "id": "7.3-dependency-review-retest-the-affected-service-after-an-upgrade",
+            "title": "Retest the affected service after an upgrade"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.github.com",
+            "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-alerts"
+          }
+        ]
+      },
+      {
+        "id": "7.3-secret-management",
+        "title": "Secret management",
+        "children": [
+          {
+            "id": "7.3-secret-management-provide-runtime-secrets-through-a-restricted-secret",
+            "title": "Provide runtime secrets through a restricted secret store"
+          },
+          {
+            "id": "7.3-secret-management-limit-access-by-workload-identity-and-environment",
+            "title": "Limit access by workload identity and environment"
+          },
+          {
+            "id": "7.3-secret-management-revoke-and-rotate-an-exposed-credential",
+            "title": "Revoke and rotate an exposed credential"
+          }
+        ],
+        "sources": [
+          {
+            "title": "cheatsheetseries.owasp.org",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+          }
+        ]
+      },
+      {
+        "id": "7.3-secure-code-review",
+        "title": "Secure code review",
+        "children": [
+          {
+            "id": "7.3-secure-code-review-trace-sensitive-data-from-input-through-validation",
+            "title": "Trace sensitive data from input through validation to storage"
+          },
+          {
+            "id": "7.3-secure-code-review-review-authorization-at-each-service-boundary",
+            "title": "Review authorization at each service boundary"
+          },
+          {
+            "id": "7.3-secure-code-review-write-a-regression-test-for-a-corrected",
+            "title": "Write a regression test for a corrected permission check"
+          }
+        ],
+        "sources": [
+          {
+            "title": "cheatsheetseries.owasp.org",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Code_Review_Cheat_Sheet.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "7.4",
+    "title": "Identity and access control in APIs",
+    "group": "Application security",
+    "difficulty": "Medium",
+    "phase": 7,
+    "checklist": [
+      "Enforce that a signed-in user can access only records they own or are permitted to use.",
+      "Explain the roles of OAuth 2.0 access tokens and OpenID Connect ID tokens."
+    ],
+    "resources": [
+      {
+        "title": "Spring Security · Authorization",
+        "url": "https://docs.spring.io/spring-security/reference/servlet/authorization/index.html"
+      },
+      {
+        "title": "OpenID Connect Core",
+        "url": "https://openid.net/specs/openid-connect-core-1_0.html"
+      },
+      {
+        "title": "OWASP · API Security Top 10",
+        "url": "https://owasp.org/API-Security/"
+      }
+    ],
+    "children": [
+      {
+        "id": "7.4-identity",
+        "title": "Identity",
+        "children": [
+          {
+            "id": "7.4-identity-sessions-and-secure-cookies",
+            "title": "Sessions and secure cookies"
+          },
+          {
+            "id": "7.4-identity-oauth-authorization-code-with-pkce",
+            "title": "OAuth authorization code with PKCE"
+          },
+          {
+            "id": "7.4-identity-token-issuer-audience-and-expiry-checks",
+            "title": "Token issuer, audience and expiry checks"
+          }
+        ]
+      },
+      {
+        "id": "7.4-authorization",
+        "title": "Authorization",
+        "children": [
+          {
+            "id": "7.4-authorization-role-and-permission-checks",
+            "title": "Role and permission checks"
+          },
+          {
+            "id": "7.4-authorization-object-level-authorization-and-tenant-isolation",
+            "title": "Object-level authorization and tenant isolation"
+          },
+          {
+            "id": "7.4-authorization-service-credentials-and-least-privilege",
+            "title": "Service credentials and least privilege"
+          }
+        ]
+      },
+      {
+        "id": "7.4-verification",
+        "title": "Verification",
+        "children": [
+          {
+            "id": "7.4-verification-login-logout-and-token-refresh-behavior",
+            "title": "Login, logout and token refresh behavior"
+          },
+          {
+            "id": "7.4-verification-tests-for-unauthorized-forbidden-and-cross-tenant-reads",
+            "title": "Tests for unauthorized, forbidden and cross-tenant reads"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "5.1",
     "title": "Messages and delivery guarantees",
     "group": "Messaging & distributed systems",
@@ -4640,6 +5487,69 @@
           {
             "id": "5.6-rate-limiting-choose-a-shared-quota-key-and-define",
             "title": "Choose a shared quota key and define behavior during limiter outages"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "5.7",
+    "title": "Outbox, retries and message reprocessing",
+    "group": "Messaging & distributed systems",
+    "difficulty": "Hard",
+    "phase": 5,
+    "checklist": [
+      "Show how an outbox prevents a database update from being committed without a durable event.",
+      "Explain what happens when a worker crashes after processing a message but before acknowledging it."
+    ],
+    "resources": [
+      {
+        "title": "AWS · Transactional outbox pattern",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html"
+      },
+      {
+        "title": "AWS Builders’ Library · Timeouts and retries",
+        "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+      }
+    ],
+    "children": [
+      {
+        "id": "5.7-publishing-safely",
+        "title": "Publishing safely",
+        "children": [
+          {
+            "id": "5.7-publishing-safely-dual-write-failures-and-atomic-outbox-inserts",
+            "title": "Dual-write failures and atomic outbox inserts"
+          },
+          {
+            "id": "5.7-publishing-safely-poller-versus-change-data-capture",
+            "title": "Poller versus change data capture"
+          },
+          {
+            "id": "5.7-publishing-safely-partition-keys-and-ordering-scope",
+            "title": "Partition keys and ordering scope"
+          }
+        ]
+      },
+      {
+        "id": "5.7-processing-safely",
+        "title": "Processing safely",
+        "children": [
+          {
+            "id": "5.7-processing-safely-consumer-idempotency-and-deduplication-tables",
+            "title": "Consumer idempotency and deduplication tables"
+          },
+          {
+            "id": "5.7-processing-safely-backoff-with-jitter-and-retry-budgets",
+            "title": "Backoff with jitter and retry budgets"
+          },
+          {
+            "id": "5.7-processing-safely-dead-letter-queues-and-controlled-replay",
+            "title": "Dead-letter queues and controlled replay"
+          },
+          {
+            "id": "5.7-processing-safely-lag-poison-messages-and-retention",
+            "title": "Lag, poison messages and retention"
           }
         ]
       }
@@ -5606,360 +6516,567 @@
     ]
   },
   {
-    "id": "7.1",
-    "title": "OWASP and secure API design",
-    "group": "Application security",
+    "id": "6.9",
+    "title": "Service objectives and incident response",
+    "group": "Delivery & operations",
+    "difficulty": "Medium",
+    "phase": 6,
     "checklist": [
-      "Check object-level authorization for each protected resource",
-      "Use parameter binding and explicit input validation",
-      "Review secrets, safe errors and security-relevant logging"
+      "Define an availability SLI, a latency SLO and their measurement windows.",
+      "Walk through diagnosis and mitigation of a post-deploy latency regression."
     ],
     "resources": [
       {
-        "title": "OWASP Top 10",
-        "url": "https://owasp.org/www-project-top-ten/"
+        "title": "Google SRE · Implementing SLOs",
+        "url": "https://sre.google/workbook/implementing-slos/"
       },
       {
-        "title": "OWASP API Security",
-        "url": "https://owasp.org/www-project-api-security/"
+        "title": "OpenTelemetry · Signals",
+        "url": "https://opentelemetry.io/docs/concepts/signals/"
       }
     ],
-    "difficulty": "Medium",
-    "phase": 7,
     "children": [
       {
-        "id": "7.1-access-control",
-        "title": "Access control",
+        "id": "6.9-signals",
+        "title": "Signals",
         "children": [
           {
-            "id": "7.1-access-control-enforce-object-ownership-on-every-relevant-api",
-            "title": "Enforce object ownership on every relevant API request"
+            "id": "6.9-signals-request-rate-errors-and-duration",
+            "title": "Request rate, errors and duration"
           },
           {
-            "id": "7.1-access-control-use-deny-by-default-rules-for-protected",
-            "title": "Use deny-by-default rules for protected routes"
+            "id": "6.9-signals-p50-p95-and-p99-latency",
+            "title": "p50, p95 and p99 latency"
           },
           {
-            "id": "7.1-access-control-test-allowed-and-denied-roles-against-the",
-            "title": "Test allowed and denied roles against the same resource"
-          }
-        ],
-        "sources": [
-          {
-            "title": "cheatsheetseries.owasp.org",
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+            "id": "6.9-signals-trace-context-and-service-boundaries",
+            "title": "Trace context and service boundaries"
           }
         ]
       },
       {
-        "id": "7.1-safe-data-access",
-        "title": "Safe data access",
+        "id": "6.9-operations",
+        "title": "Operations",
         "children": [
           {
-            "id": "7.1-safe-data-access-bind-user-supplied-values-with-prepared-statements",
-            "title": "Bind user-supplied values with prepared statements"
+            "id": "6.9-operations-error-budgets-and-burn-rate-alerts",
+            "title": "Error budgets and burn-rate alerts"
           },
           {
-            "id": "7.1-safe-data-access-map-requested-sort-columns-to-an-allowlist",
-            "title": "Map requested sort columns to an allowlist"
+            "id": "6.9-operations-runbooks-and-rollback-triggers",
+            "title": "Runbooks and rollback triggers"
           },
           {
-            "id": "7.1-safe-data-access-limit-the-database-privileges-granted-to-a",
-            "title": "Limit the database privileges granted to a service account"
-          }
-        ],
-        "sources": [
-          {
-            "title": "cheatsheetseries.owasp.org",
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
-          }
-        ]
-      },
-      {
-        "id": "7.1-application-risk-review",
-        "title": "Application risk review",
-        "children": [
-          {
-            "id": "7.1-application-risk-review-map-an-api-design-decision-to-a",
-            "title": "Map an API design decision to a current OWASP risk category"
+            "id": "6.9-operations-incident-timeline-and-follow-up-actions",
+            "title": "Incident timeline and follow-up actions"
           },
           {
-            "id": "7.1-application-risk-review-review-default-configuration-and-dependency-provenance",
-            "title": "Review default configuration and dependency provenance"
-          },
-          {
-            "id": "7.1-application-risk-review-define-safe-responses-for-unexpected-errors",
-            "title": "Define safe responses for unexpected errors"
-          }
-        ],
-        "sources": [
-          {
-            "title": "top10.owasp.org",
-            "url": "https://top10.owasp.org/2025/"
-          }
-        ]
-      },
-      {
-        "id": "7.1-security-event-logging",
-        "title": "Security event logging",
-        "children": [
-          {
-            "id": "7.1-security-event-logging-log-denied-access-and-significant-permission-changes",
-            "title": "Log denied access and significant permission changes"
-          },
-          {
-            "id": "7.1-security-event-logging-exclude-credentials-and-session-tokens-from-event",
-            "title": "Exclude credentials and session tokens from event payloads"
-          },
-          {
-            "id": "7.1-security-event-logging-specify-who-can-read-audit-events-and",
-            "title": "Specify who can read audit events and how long they persist"
-          }
-        ],
-        "sources": [
-          {
-            "title": "cheatsheetseries.owasp.org",
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+            "id": "6.9-operations-backup-restore-tests-and-recovery-objectives",
+            "title": "Backup restore tests and recovery objectives"
           }
         ]
       }
     ]
   },
   {
-    "id": "7.2",
-    "title": "Cryptography essentials",
-    "group": "Application security",
+    "id": "10.1",
+    "title": "Engineering practice",
+    "group": "Engineering practice",
     "checklist": [
-      "Choose hashing, encryption or signing for a specific goal",
-      "Explain password hashing with salts and a work factor",
-      "Describe TLS certificate validation and key rotation"
+      "Write a minimal reproduction of an ordinary application bug",
+      "Test a hypothesis with logs or a debugger",
+      "Summarize the change, evidence and remaining risk in a review"
     ],
     "resources": [
       {
-        "title": "OWASP cryptographic storage",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
+        "title": "Code review guide · Google",
+        "url": "https://google.github.io/eng-practices/review/"
       },
       {
-        "title": "OWASP password storage",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+        "title": "Debugging · Google SRE",
+        "url": "https://sre.google/sre-book/effective-troubleshooting/"
       }
     ],
-    "difficulty": "Medium",
-    "phase": 7,
+    "difficulty": "Easy",
+    "phase": 10,
     "children": [
       {
-        "id": "7.2-password-storage",
-        "title": "Password storage",
+        "id": "10.1-scope-and-acceptance",
+        "title": "Scope and acceptance",
         "children": [
           {
-            "id": "7.2-password-storage-explain-why-a-fast-general-purpose-hash",
-            "title": "Explain why a fast general-purpose hash is unsuitable for passwords"
+            "id": "10.1-scope-and-acceptance-state-a-user-outcome-acceptance-examples-and",
+            "title": "State a user outcome, acceptance examples and excluded cases"
           },
           {
-            "id": "7.2-password-storage-select-a-library-managed-salt-and-a",
-            "title": "Select a library-managed salt and a tunable password hashing cost"
+            "id": "10.1-scope-and-acceptance-break-one-feature-into-small-independently-verifiable",
+            "title": "Break one feature into small independently verifiable changes"
           },
           {
-            "id": "7.2-password-storage-plan-rehashing-when-a-user-signs-in",
-            "title": "Plan rehashing when a user signs in after a work-factor change"
+            "id": "10.1-scope-and-acceptance-communicate-a-blocker-impact-and-proposed-next",
+            "title": "Communicate a blocker, impact and proposed next action"
           }
         ],
         "sources": [
           {
-            "title": "cheatsheetseries.owasp.org",
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+            "title": "atlassian.com",
+            "url": "https://www.atlassian.com/agile/project-management/user-stories"
           }
         ]
       },
       {
-        "id": "7.2-encrypted-data",
-        "title": "Encrypted data",
+        "id": "10.1-evidence-driven-debugging",
+        "title": "Evidence-driven debugging",
         "children": [
           {
-            "id": "7.2-encrypted-data-separate-confidentiality-requirements-from-integrity-requirements",
-            "title": "Separate confidentiality requirements from integrity requirements"
+            "id": "10.1-evidence-driven-debugging-reproduce-an-ordinary-defect-with-a-minimal",
+            "title": "Reproduce an ordinary defect with a minimal input"
           },
           {
-            "id": "7.2-encrypted-data-choose-authenticated-encryption-for-sensitive-stored-values",
-            "title": "Choose authenticated encryption for sensitive stored values"
+            "id": "10.1-evidence-driven-debugging-distinguish-observations-from-hypotheses-and-vary-one",
+            "title": "Distinguish observations from hypotheses and vary one condition at a time"
           },
           {
-            "id": "7.2-encrypted-data-handle-nonces-according-to-the-selected-algorithm",
-            "title": "Handle nonces according to the selected algorithm"
+            "id": "10.1-evidence-driven-debugging-add-a-regression-check-and-document-the",
+            "title": "Add a regression check and document the reason for the fix"
           }
         ],
         "sources": [
           {
-            "title": "cheatsheetseries.owasp.org",
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
+            "title": "sre.google",
+            "url": "https://sre.google/sre-book/effective-troubleshooting/"
           }
         ]
       },
       {
-        "id": "7.2-transport-security",
-        "title": "Transport security",
+        "id": "10.1-code-review-and-handoff",
+        "title": "Code review and handoff",
         "children": [
           {
-            "id": "7.2-transport-security-trace-the-server-identity-check-during-an",
-            "title": "Trace the server identity check during an HTTPS handshake"
+            "id": "10.1-code-review-and-handoff-explain-intent-behavior-changes-and-test-evidence",
+            "title": "Explain intent, behavior changes and test evidence in a review request"
           },
           {
-            "id": "7.2-transport-security-check-hostname-and-certificate-chain-validation",
-            "title": "Check hostname and certificate chain validation"
+            "id": "10.1-code-review-and-handoff-review-correctness-complexity-naming-and-compatibility",
+            "title": "Review correctness, complexity, naming and compatibility"
           },
           {
-            "id": "7.2-transport-security-identify-when-both-client-and-server-need",
-            "title": "Identify when both client and server need certificates"
+            "id": "10.1-code-review-and-handoff-separate-required-changes-from-optional-suggestions-and",
+            "title": "Separate required changes from optional suggestions and resolve feedback"
           }
         ],
         "sources": [
           {
-            "title": "cheatsheetseries.owasp.org",
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+            "title": "google.github.io",
+            "url": "https://google.github.io/eng-practices/review/"
           }
         ]
       },
       {
-        "id": "7.2-key-lifecycle",
-        "title": "Key lifecycle",
+        "id": "10.1-incident-learning",
+        "title": "Incident learning",
         "children": [
           {
-            "id": "7.2-key-lifecycle-separate-key-material-from-encrypted-application-data",
-            "title": "Separate key material from encrypted application data"
+            "id": "10.1-incident-learning-build-a-timeline-from-symptoms-recent-changes",
+            "title": "Build a timeline from symptoms, recent changes and observations"
           },
           {
-            "id": "7.2-key-lifecycle-define-which-service-identities-may-use-a",
-            "title": "Define which service identities may use a key"
+            "id": "10.1-incident-learning-choose-a-reversible-mitigation-and-define-a",
+            "title": "Choose a reversible mitigation and define a recovery signal"
           },
           {
-            "id": "7.2-key-lifecycle-keep-older-ciphertext-readable-across-a-planned",
-            "title": "Keep older ciphertext readable across a planned key rotation"
+            "id": "10.1-incident-learning-record-contributing-conditions-and-one-verifiable-follow",
+            "title": "Record contributing conditions and one verifiable follow-up"
           }
         ],
         "sources": [
           {
-            "title": "cheatsheetseries.owasp.org",
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html"
+            "title": "sre.google",
+            "url": "https://sre.google/sre-book/effective-troubleshooting/"
           }
         ]
       }
     ]
   },
   {
-    "id": "7.3",
-    "title": "Secure development lifecycle",
-    "group": "Application security",
+    "id": "10.2",
+    "title": "Working with AI assistance",
+    "group": "Engineering practice",
     "checklist": [
-      "Map trust boundaries and sensitive data in a design",
-      "Review dependencies and assign an owner to each fix",
-      "Test least-privilege behavior and record evidence"
+      "Write the first implementation independently",
+      "Review a suggested change against tests and authoritative docs",
+      "Explain each accepted design choice in your own words"
     ],
     "resources": [
       {
-        "title": "OWASP ASVS",
-        "url": "https://owasp.org/www-project-application-security-verification-standard/"
+        "title": "Responsible use · GitHub",
+        "url": "https://docs.github.com/en/copilot/responsible-use"
       },
       {
-        "title": "OWASP threat modeling",
-        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html"
+        "title": "Evaluating generative AI · NIST",
+        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
       }
     ],
-    "difficulty": "Medium",
-    "phase": 7,
+    "difficulty": "Easy",
+    "phase": 10,
     "children": [
       {
-        "id": "7.3-threat-modeling",
-        "title": "Threat modeling",
+        "id": "10.2-independent-first-pass",
+        "title": "Independent first pass",
         "children": [
           {
-            "id": "7.3-threat-modeling-draw-trust-boundaries-around-clients-apis-and",
-            "title": "Draw trust boundaries around clients, APIs and storage"
+            "id": "10.2-independent-first-pass-write-the-requirement-sample-inputs-and-expected",
+            "title": "Write the requirement, sample inputs and expected outputs yourself"
           },
           {
-            "id": "7.3-threat-modeling-use-stride-to-identify-threats-to-one",
-            "title": "Use STRIDE to identify threats to one data flow"
+            "id": "10.2-independent-first-pass-implement-or-sketch-the-first-solution-before",
+            "title": "Implement or sketch the first solution before requesting critique"
           },
           {
-            "id": "7.3-threat-modeling-assign-an-owner-and-acceptance-test-to",
-            "title": "Assign an owner and acceptance test to a mitigation"
-          }
-        ],
-        "sources": [
-          {
-            "title": "cheatsheetseries.owasp.org",
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html"
-          }
-        ]
-      },
-      {
-        "id": "7.3-dependency-review",
-        "title": "Dependency review",
-        "children": [
-          {
-            "id": "7.3-dependency-review-inspect-which-dependency-introduced-an-advisory",
-            "title": "Inspect which dependency introduced an advisory"
-          },
-          {
-            "id": "7.3-dependency-review-distinguish-direct-dependencies-from-transitive-ones",
-            "title": "Distinguish direct dependencies from transitive ones"
-          },
-          {
-            "id": "7.3-dependency-review-retest-the-affected-service-after-an-upgrade",
-            "title": "Retest the affected service after an upgrade"
+            "id": "10.2-independent-first-pass-ask-a-focused-question-about-a-specific",
+            "title": "Ask a focused question about a specific design decision"
           }
         ],
         "sources": [
           {
             "title": "docs.github.com",
-            "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-alerts"
+            "url": "https://docs.github.com/en/copilot/responsible-use"
           }
         ]
       },
       {
-        "id": "7.3-secret-management",
-        "title": "Secret management",
+        "id": "10.2-verify-suggested-changes",
+        "title": "Verify suggested changes",
         "children": [
           {
-            "id": "7.3-secret-management-provide-runtime-secrets-through-a-restricted-secret",
-            "title": "Provide runtime secrets through a restricted secret store"
+            "id": "10.2-verify-suggested-changes-check-method-names-edge-behavior-and-version",
+            "title": "Check method names, edge behavior and version assumptions in official documentation"
           },
           {
-            "id": "7.3-secret-management-limit-access-by-workload-identity-and-environment",
-            "title": "Limit access by workload identity and environment"
+            "id": "10.2-verify-suggested-changes-compare-the-proposed-change-with-repository-conventions",
+            "title": "Compare the proposed change with repository conventions and constraints"
           },
           {
-            "id": "7.3-secret-management-revoke-and-rotate-an-exposed-credential",
-            "title": "Revoke and rotate an exposed credential"
+            "id": "10.2-verify-suggested-changes-run-tests-that-would-fail-for-a",
+            "title": "Run tests that would fail for a plausible incorrect implementation"
           }
         ],
         "sources": [
           {
-            "title": "cheatsheetseries.owasp.org",
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+            "title": "docs.github.com",
+            "url": "https://docs.github.com/en/copilot/responsible-use"
           }
         ]
       },
       {
-        "id": "7.3-secure-code-review",
-        "title": "Secure code review",
+        "id": "10.2-data-handling-and-attribution",
+        "title": "Data handling and attribution",
         "children": [
           {
-            "id": "7.3-secure-code-review-trace-sensitive-data-from-input-through-validation",
-            "title": "Trace sensitive data from input through validation to storage"
+            "id": "10.2-data-handling-and-attribution-remove-credentials-and-private-customer-records-from",
+            "title": "Remove credentials and private customer records from shared examples"
           },
           {
-            "id": "7.3-secure-code-review-review-authorization-at-each-service-boundary",
-            "title": "Review authorization at each service boundary"
+            "id": "10.2-data-handling-and-attribution-review-the-origin-and-usage-terms-of",
+            "title": "Review the origin and usage terms of substantial suggested code"
           },
           {
-            "id": "7.3-secure-code-review-write-a-regression-test-for-a-corrected",
-            "title": "Write a regression test for a corrected permission check"
+            "id": "10.2-data-handling-and-attribution-document-assistance-and-identify-which-decisions-you",
+            "title": "Document assistance and identify which decisions you verified personally"
           }
         ],
         "sources": [
           {
-            "title": "cheatsheetseries.owasp.org",
-            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Code_Review_Cheat_Sheet.html"
+            "title": "docs.github.com",
+            "url": "https://docs.github.com/en/copilot/responsible-use"
+          }
+        ]
+      },
+      {
+        "id": "10.2-demonstrate-understanding",
+        "title": "Demonstrate understanding",
+        "children": [
+          {
+            "id": "10.2-demonstrate-understanding-trace-an-accepted-change-across-successful-and",
+            "title": "Trace an accepted change across successful and failing input"
+          },
+          {
+            "id": "10.2-demonstrate-understanding-rebuild-a-representative-portion-independently-and-compare",
+            "title": "Rebuild a representative portion independently and compare behavior"
+          },
+          {
+            "id": "10.2-demonstrate-understanding-explain-an-alternative-you-considered-and-the",
+            "title": "Explain an alternative you considered and the trade-off you chose"
+          }
+        ],
+        "sources": [
+          {
+            "title": "google.github.io",
+            "url": "https://google.github.io/eng-practices/review/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "10.3",
+    "title": "Portfolio and communication",
+    "group": "Engineering practice",
+    "checklist": [
+      "Write a README with setup, scope and trade-offs",
+      "Pin a project with runnable examples and test evidence",
+      "Prepare a two-minute explanation of a decision you owned"
+    ],
+    "resources": [
+      {
+        "title": "GitHub READMEs",
+        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+      },
+      {
+        "title": "GitHub profile",
+        "url": "https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile"
+      }
+    ],
+    "difficulty": "Easy",
+    "phase": 10,
+    "children": [
+      {
+        "id": "10.3-runnable-project-readme",
+        "title": "Runnable project README",
+        "children": [
+          {
+            "id": "10.3-runnable-project-readme-state-the-problem-supported-scope-and-main",
+            "title": "State the problem, supported scope and main architectural decision"
+          },
+          {
+            "id": "10.3-runnable-project-readme-provide-exact-setup-migration-run-and-test",
+            "title": "Provide exact setup, migration, run and test commands"
+          },
+          {
+            "id": "10.3-runnable-project-readme-verify-instructions-using-a-fresh-checkout-and",
+            "title": "Verify instructions using a fresh checkout and non-secret example configuration"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.github.com",
+            "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+          }
+        ]
+      },
+      {
+        "id": "10.3-portfolio-evidence",
+        "title": "Portfolio evidence",
+        "children": [
+          {
+            "id": "10.3-portfolio-evidence-pin-a-repository-that-represents-work-you",
+            "title": "Pin a repository that represents work you can explain"
+          },
+          {
+            "id": "10.3-portfolio-evidence-show-one-successful-interaction-and-one-handled",
+            "title": "Show one successful interaction and one handled error with reproducible examples"
+          },
+          {
+            "id": "10.3-portfolio-evidence-attribute-contributions-and-keep-claims-aligned-with",
+            "title": "Attribute contributions and keep claims aligned with the code"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.github.com",
+            "url": "https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile"
+          }
+        ]
+      },
+      {
+        "id": "10.3-contribution-and-technical-writing",
+        "title": "Contribution and technical writing",
+        "children": [
+          {
+            "id": "10.3-contribution-and-technical-writing-read-contribution-guidance-and-select-a-small",
+            "title": "Read contribution guidance and select a small reproducible issue"
+          },
+          {
+            "id": "10.3-contribution-and-technical-writing-describe-a-change-its-motivation-and-evidence",
+            "title": "Describe a change, its motivation and evidence in a focused pull request"
+          },
+          {
+            "id": "10.3-contribution-and-technical-writing-respond-to-review-with-a-clear-explanation",
+            "title": "Respond to review with a clear explanation or a revised commit"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.github.com",
+            "url": "https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project"
+          }
+        ]
+      },
+      {
+        "id": "10.3-project-interview-defense",
+        "title": "Project interview defense",
+        "children": [
+          {
+            "id": "10.3-project-interview-defense-explain-the-user-problem-and-one-request",
+            "title": "Explain the user problem and one request path in two minutes"
+          },
+          {
+            "id": "10.3-project-interview-defense-defend-one-design-decision-using-a-real",
+            "title": "Defend one design decision using a real constraint and an alternative"
+          },
+          {
+            "id": "10.3-project-interview-defense-name-a-known-limitation-its-impact-and",
+            "title": "Name a known limitation, its impact and the next test you would run"
+          }
+        ],
+        "sources": [
+          {
+            "title": "google.github.io",
+            "url": "https://google.github.io/eng-practices/review/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "10.4",
+    "title": "Independent finance API",
+    "group": "Engineering practice",
+    "checklist": [
+      "Ship one expense create/list flow with PostgreSQL, validation and tests",
+      "Explain a migration, transaction boundary and failure response",
+      "Run from a clean checkout and defend one trade-off without notes"
+    ],
+    "resources": [
+      {
+        "title": "REST service · Spring",
+        "url": "https://spring.io/guides/gs/rest-service/"
+      },
+      {
+        "title": "Accessing JPA data · Spring",
+        "url": "https://spring.io/guides/gs/accessing-data-jpa/"
+      }
+    ],
+    "difficulty": "Medium",
+    "phase": 10,
+    "children": [
+      {
+        "id": "10.4-api-contract-and-vertical-slice",
+        "title": "API contract and vertical slice",
+        "children": [
+          {
+            "id": "10.4-api-contract-and-vertical-slice-specify-create-and-paginated-list-endpoints-for",
+            "title": "Specify create and paginated list endpoints for one owner's expenses"
+          },
+          {
+            "id": "10.4-api-contract-and-vertical-slice-define-request-and-response-dtos-with-amount",
+            "title": "Define request and response DTOs with amount, currency and date"
+          },
+          {
+            "id": "10.4-api-contract-and-vertical-slice-return-validation-errors-with-stable-field-names",
+            "title": "Return validation errors with stable field names and appropriate HTTP status"
+          }
+        ],
+        "sources": [
+          {
+            "title": "spring.io",
+            "url": "https://spring.io/guides/gs/rest-service/"
+          }
+        ]
+      },
+      {
+        "id": "10.4-persistence-and-accounting",
+        "title": "Persistence and accounting",
+        "children": [
+          {
+            "id": "10.4-persistence-and-accounting-store-a-fixed-point-amount-or-integer",
+            "title": "Store a fixed-point amount or integer minor units with a currency code"
+          },
+          {
+            "id": "10.4-persistence-and-accounting-enforce-ownership-filters-and-database-constraints-for",
+            "title": "Enforce ownership filters and database constraints for required fields"
+          },
+          {
+            "id": "10.4-persistence-and-accounting-choose-a-transaction-boundary-for-a-write",
+            "title": "Choose a transaction boundary for a write and deterministic ordering for listing"
+          }
+        ],
+        "sources": [
+          {
+            "title": "spring.io",
+            "url": "https://spring.io/guides/gs/accessing-data-jpa/"
+          }
+        ]
+      },
+      {
+        "id": "10.4-schema-evolution",
+        "title": "Schema evolution",
+        "children": [
+          {
+            "id": "10.4-schema-evolution-create-the-first-schema-through-a-versioned",
+            "title": "Create the first schema through a versioned migration"
+          },
+          {
+            "id": "10.4-schema-evolution-upgrade-an-existing-database-and-verify-old",
+            "title": "Upgrade an existing database and verify old rows remain readable"
+          },
+          {
+            "id": "10.4-schema-evolution-build-a-fresh-database-from-the-same",
+            "title": "Build a fresh database from the same migration history"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.spring.io",
+            "url": "https://docs.spring.io/spring-boot/how-to/data-initialization.html"
+          }
+        ]
+      },
+      {
+        "id": "10.4-integration-and-failure-checks",
+        "title": "Integration and failure checks",
+        "children": [
+          {
+            "id": "10.4-integration-and-failure-checks-exercise-a-create-list-round-trip-against",
+            "title": "Exercise a create/list round trip against real PostgreSQL in a container"
+          },
+          {
+            "id": "10.4-integration-and-failure-checks-assert-invalid-input-an-empty-collection-and",
+            "title": "Assert invalid input, an empty collection and missing-resource behavior"
+          },
+          {
+            "id": "10.4-integration-and-failure-checks-test-that-one-owner-cannot-read-or",
+            "title": "Test that one owner cannot read or modify another owner's expenses"
+          }
+        ],
+        "sources": [
+          {
+            "title": "testcontainers.com",
+            "url": "https://testcontainers.com/guides/testing-spring-boot-rest-api-using-testcontainers/"
+          }
+        ]
+      },
+      {
+        "id": "10.4-delivery-and-demonstration",
+        "title": "Delivery and demonstration",
+        "children": [
+          {
+            "id": "10.4-delivery-and-demonstration-run-the-maven-wrapper-and-test-suite",
+            "title": "Run the Maven wrapper and test suite in CI from a fresh checkout"
+          },
+          {
+            "id": "10.4-delivery-and-demonstration-document-database-startup-configuration-and-a-reproducible",
+            "title": "Document database startup, configuration and a reproducible API demo"
+          },
+          {
+            "id": "10.4-delivery-and-demonstration-present-the-request-path-and-one-trade",
+            "title": "Present the request path and one trade-off without reading the source"
+          }
+        ],
+        "sources": [
+          {
+            "title": "docs.github.com",
+            "url": "https://docs.github.com/en/actions/tutorials/build-and-test-code/java-with-maven"
           }
         ]
       }
@@ -7964,510 +9081,6 @@
           {
             "title": "openlineage.io",
             "url": "https://openlineage.io/docs/"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "10.1",
-    "title": "Engineering practice",
-    "group": "Engineering practice",
-    "checklist": [
-      "Write a minimal reproduction of an ordinary application bug",
-      "Test a hypothesis with logs or a debugger",
-      "Summarize the change, evidence and remaining risk in a review"
-    ],
-    "resources": [
-      {
-        "title": "Code review guide · Google",
-        "url": "https://google.github.io/eng-practices/review/"
-      },
-      {
-        "title": "Debugging · Google SRE",
-        "url": "https://sre.google/sre-book/effective-troubleshooting/"
-      }
-    ],
-    "difficulty": "Easy",
-    "phase": 10,
-    "children": [
-      {
-        "id": "10.1-scope-and-acceptance",
-        "title": "Scope and acceptance",
-        "children": [
-          {
-            "id": "10.1-scope-and-acceptance-state-a-user-outcome-acceptance-examples-and",
-            "title": "State a user outcome, acceptance examples and excluded cases"
-          },
-          {
-            "id": "10.1-scope-and-acceptance-break-one-feature-into-small-independently-verifiable",
-            "title": "Break one feature into small independently verifiable changes"
-          },
-          {
-            "id": "10.1-scope-and-acceptance-communicate-a-blocker-impact-and-proposed-next",
-            "title": "Communicate a blocker, impact and proposed next action"
-          }
-        ],
-        "sources": [
-          {
-            "title": "atlassian.com",
-            "url": "https://www.atlassian.com/agile/project-management/user-stories"
-          }
-        ]
-      },
-      {
-        "id": "10.1-evidence-driven-debugging",
-        "title": "Evidence-driven debugging",
-        "children": [
-          {
-            "id": "10.1-evidence-driven-debugging-reproduce-an-ordinary-defect-with-a-minimal",
-            "title": "Reproduce an ordinary defect with a minimal input"
-          },
-          {
-            "id": "10.1-evidence-driven-debugging-distinguish-observations-from-hypotheses-and-vary-one",
-            "title": "Distinguish observations from hypotheses and vary one condition at a time"
-          },
-          {
-            "id": "10.1-evidence-driven-debugging-add-a-regression-check-and-document-the",
-            "title": "Add a regression check and document the reason for the fix"
-          }
-        ],
-        "sources": [
-          {
-            "title": "sre.google",
-            "url": "https://sre.google/sre-book/effective-troubleshooting/"
-          }
-        ]
-      },
-      {
-        "id": "10.1-code-review-and-handoff",
-        "title": "Code review and handoff",
-        "children": [
-          {
-            "id": "10.1-code-review-and-handoff-explain-intent-behavior-changes-and-test-evidence",
-            "title": "Explain intent, behavior changes and test evidence in a review request"
-          },
-          {
-            "id": "10.1-code-review-and-handoff-review-correctness-complexity-naming-and-compatibility",
-            "title": "Review correctness, complexity, naming and compatibility"
-          },
-          {
-            "id": "10.1-code-review-and-handoff-separate-required-changes-from-optional-suggestions-and",
-            "title": "Separate required changes from optional suggestions and resolve feedback"
-          }
-        ],
-        "sources": [
-          {
-            "title": "google.github.io",
-            "url": "https://google.github.io/eng-practices/review/"
-          }
-        ]
-      },
-      {
-        "id": "10.1-incident-learning",
-        "title": "Incident learning",
-        "children": [
-          {
-            "id": "10.1-incident-learning-build-a-timeline-from-symptoms-recent-changes",
-            "title": "Build a timeline from symptoms, recent changes and observations"
-          },
-          {
-            "id": "10.1-incident-learning-choose-a-reversible-mitigation-and-define-a",
-            "title": "Choose a reversible mitigation and define a recovery signal"
-          },
-          {
-            "id": "10.1-incident-learning-record-contributing-conditions-and-one-verifiable-follow",
-            "title": "Record contributing conditions and one verifiable follow-up"
-          }
-        ],
-        "sources": [
-          {
-            "title": "sre.google",
-            "url": "https://sre.google/sre-book/effective-troubleshooting/"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "10.2",
-    "title": "Working with AI assistance",
-    "group": "Engineering practice",
-    "checklist": [
-      "Write the first implementation independently",
-      "Review a suggested change against tests and authoritative docs",
-      "Explain each accepted design choice in your own words"
-    ],
-    "resources": [
-      {
-        "title": "Responsible use · GitHub",
-        "url": "https://docs.github.com/en/copilot/responsible-use"
-      },
-      {
-        "title": "Evaluating generative AI · NIST",
-        "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
-      }
-    ],
-    "difficulty": "Easy",
-    "phase": 10,
-    "children": [
-      {
-        "id": "10.2-independent-first-pass",
-        "title": "Independent first pass",
-        "children": [
-          {
-            "id": "10.2-independent-first-pass-write-the-requirement-sample-inputs-and-expected",
-            "title": "Write the requirement, sample inputs and expected outputs yourself"
-          },
-          {
-            "id": "10.2-independent-first-pass-implement-or-sketch-the-first-solution-before",
-            "title": "Implement or sketch the first solution before requesting critique"
-          },
-          {
-            "id": "10.2-independent-first-pass-ask-a-focused-question-about-a-specific",
-            "title": "Ask a focused question about a specific design decision"
-          }
-        ],
-        "sources": [
-          {
-            "title": "docs.github.com",
-            "url": "https://docs.github.com/en/copilot/responsible-use"
-          }
-        ]
-      },
-      {
-        "id": "10.2-verify-suggested-changes",
-        "title": "Verify suggested changes",
-        "children": [
-          {
-            "id": "10.2-verify-suggested-changes-check-method-names-edge-behavior-and-version",
-            "title": "Check method names, edge behavior and version assumptions in official documentation"
-          },
-          {
-            "id": "10.2-verify-suggested-changes-compare-the-proposed-change-with-repository-conventions",
-            "title": "Compare the proposed change with repository conventions and constraints"
-          },
-          {
-            "id": "10.2-verify-suggested-changes-run-tests-that-would-fail-for-a",
-            "title": "Run tests that would fail for a plausible incorrect implementation"
-          }
-        ],
-        "sources": [
-          {
-            "title": "docs.github.com",
-            "url": "https://docs.github.com/en/copilot/responsible-use"
-          }
-        ]
-      },
-      {
-        "id": "10.2-data-handling-and-attribution",
-        "title": "Data handling and attribution",
-        "children": [
-          {
-            "id": "10.2-data-handling-and-attribution-remove-credentials-and-private-customer-records-from",
-            "title": "Remove credentials and private customer records from shared examples"
-          },
-          {
-            "id": "10.2-data-handling-and-attribution-review-the-origin-and-usage-terms-of",
-            "title": "Review the origin and usage terms of substantial suggested code"
-          },
-          {
-            "id": "10.2-data-handling-and-attribution-document-assistance-and-identify-which-decisions-you",
-            "title": "Document assistance and identify which decisions you verified personally"
-          }
-        ],
-        "sources": [
-          {
-            "title": "docs.github.com",
-            "url": "https://docs.github.com/en/copilot/responsible-use"
-          }
-        ]
-      },
-      {
-        "id": "10.2-demonstrate-understanding",
-        "title": "Demonstrate understanding",
-        "children": [
-          {
-            "id": "10.2-demonstrate-understanding-trace-an-accepted-change-across-successful-and",
-            "title": "Trace an accepted change across successful and failing input"
-          },
-          {
-            "id": "10.2-demonstrate-understanding-rebuild-a-representative-portion-independently-and-compare",
-            "title": "Rebuild a representative portion independently and compare behavior"
-          },
-          {
-            "id": "10.2-demonstrate-understanding-explain-an-alternative-you-considered-and-the",
-            "title": "Explain an alternative you considered and the trade-off you chose"
-          }
-        ],
-        "sources": [
-          {
-            "title": "google.github.io",
-            "url": "https://google.github.io/eng-practices/review/"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "10.3",
-    "title": "Portfolio and communication",
-    "group": "Engineering practice",
-    "checklist": [
-      "Write a README with setup, scope and trade-offs",
-      "Pin a project with runnable examples and test evidence",
-      "Prepare a two-minute explanation of a decision you owned"
-    ],
-    "resources": [
-      {
-        "title": "GitHub READMEs",
-        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
-      },
-      {
-        "title": "GitHub profile",
-        "url": "https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile"
-      }
-    ],
-    "difficulty": "Easy",
-    "phase": 10,
-    "children": [
-      {
-        "id": "10.3-runnable-project-readme",
-        "title": "Runnable project README",
-        "children": [
-          {
-            "id": "10.3-runnable-project-readme-state-the-problem-supported-scope-and-main",
-            "title": "State the problem, supported scope and main architectural decision"
-          },
-          {
-            "id": "10.3-runnable-project-readme-provide-exact-setup-migration-run-and-test",
-            "title": "Provide exact setup, migration, run and test commands"
-          },
-          {
-            "id": "10.3-runnable-project-readme-verify-instructions-using-a-fresh-checkout-and",
-            "title": "Verify instructions using a fresh checkout and non-secret example configuration"
-          }
-        ],
-        "sources": [
-          {
-            "title": "docs.github.com",
-            "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
-          }
-        ]
-      },
-      {
-        "id": "10.3-portfolio-evidence",
-        "title": "Portfolio evidence",
-        "children": [
-          {
-            "id": "10.3-portfolio-evidence-pin-a-repository-that-represents-work-you",
-            "title": "Pin a repository that represents work you can explain"
-          },
-          {
-            "id": "10.3-portfolio-evidence-show-one-successful-interaction-and-one-handled",
-            "title": "Show one successful interaction and one handled error with reproducible examples"
-          },
-          {
-            "id": "10.3-portfolio-evidence-attribute-contributions-and-keep-claims-aligned-with",
-            "title": "Attribute contributions and keep claims aligned with the code"
-          }
-        ],
-        "sources": [
-          {
-            "title": "docs.github.com",
-            "url": "https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile"
-          }
-        ]
-      },
-      {
-        "id": "10.3-contribution-and-technical-writing",
-        "title": "Contribution and technical writing",
-        "children": [
-          {
-            "id": "10.3-contribution-and-technical-writing-read-contribution-guidance-and-select-a-small",
-            "title": "Read contribution guidance and select a small reproducible issue"
-          },
-          {
-            "id": "10.3-contribution-and-technical-writing-describe-a-change-its-motivation-and-evidence",
-            "title": "Describe a change, its motivation and evidence in a focused pull request"
-          },
-          {
-            "id": "10.3-contribution-and-technical-writing-respond-to-review-with-a-clear-explanation",
-            "title": "Respond to review with a clear explanation or a revised commit"
-          }
-        ],
-        "sources": [
-          {
-            "title": "docs.github.com",
-            "url": "https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project"
-          }
-        ]
-      },
-      {
-        "id": "10.3-project-interview-defense",
-        "title": "Project interview defense",
-        "children": [
-          {
-            "id": "10.3-project-interview-defense-explain-the-user-problem-and-one-request",
-            "title": "Explain the user problem and one request path in two minutes"
-          },
-          {
-            "id": "10.3-project-interview-defense-defend-one-design-decision-using-a-real",
-            "title": "Defend one design decision using a real constraint and an alternative"
-          },
-          {
-            "id": "10.3-project-interview-defense-name-a-known-limitation-its-impact-and",
-            "title": "Name a known limitation, its impact and the next test you would run"
-          }
-        ],
-        "sources": [
-          {
-            "title": "google.github.io",
-            "url": "https://google.github.io/eng-practices/review/"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "10.4",
-    "title": "Independent finance API",
-    "group": "Engineering practice",
-    "checklist": [
-      "Ship one expense create/list flow with PostgreSQL, validation and tests",
-      "Explain a migration, transaction boundary and failure response",
-      "Run from a clean checkout and defend one trade-off without notes"
-    ],
-    "resources": [
-      {
-        "title": "REST service · Spring",
-        "url": "https://spring.io/guides/gs/rest-service/"
-      },
-      {
-        "title": "Accessing JPA data · Spring",
-        "url": "https://spring.io/guides/gs/accessing-data-jpa/"
-      }
-    ],
-    "difficulty": "Medium",
-    "phase": 10,
-    "children": [
-      {
-        "id": "10.4-api-contract-and-vertical-slice",
-        "title": "API contract and vertical slice",
-        "children": [
-          {
-            "id": "10.4-api-contract-and-vertical-slice-specify-create-and-paginated-list-endpoints-for",
-            "title": "Specify create and paginated list endpoints for one owner's expenses"
-          },
-          {
-            "id": "10.4-api-contract-and-vertical-slice-define-request-and-response-dtos-with-amount",
-            "title": "Define request and response DTOs with amount, currency and date"
-          },
-          {
-            "id": "10.4-api-contract-and-vertical-slice-return-validation-errors-with-stable-field-names",
-            "title": "Return validation errors with stable field names and appropriate HTTP status"
-          }
-        ],
-        "sources": [
-          {
-            "title": "spring.io",
-            "url": "https://spring.io/guides/gs/rest-service/"
-          }
-        ]
-      },
-      {
-        "id": "10.4-persistence-and-accounting",
-        "title": "Persistence and accounting",
-        "children": [
-          {
-            "id": "10.4-persistence-and-accounting-store-a-fixed-point-amount-or-integer",
-            "title": "Store a fixed-point amount or integer minor units with a currency code"
-          },
-          {
-            "id": "10.4-persistence-and-accounting-enforce-ownership-filters-and-database-constraints-for",
-            "title": "Enforce ownership filters and database constraints for required fields"
-          },
-          {
-            "id": "10.4-persistence-and-accounting-choose-a-transaction-boundary-for-a-write",
-            "title": "Choose a transaction boundary for a write and deterministic ordering for listing"
-          }
-        ],
-        "sources": [
-          {
-            "title": "spring.io",
-            "url": "https://spring.io/guides/gs/accessing-data-jpa/"
-          }
-        ]
-      },
-      {
-        "id": "10.4-schema-evolution",
-        "title": "Schema evolution",
-        "children": [
-          {
-            "id": "10.4-schema-evolution-create-the-first-schema-through-a-versioned",
-            "title": "Create the first schema through a versioned migration"
-          },
-          {
-            "id": "10.4-schema-evolution-upgrade-an-existing-database-and-verify-old",
-            "title": "Upgrade an existing database and verify old rows remain readable"
-          },
-          {
-            "id": "10.4-schema-evolution-build-a-fresh-database-from-the-same",
-            "title": "Build a fresh database from the same migration history"
-          }
-        ],
-        "sources": [
-          {
-            "title": "docs.spring.io",
-            "url": "https://docs.spring.io/spring-boot/how-to/data-initialization.html"
-          }
-        ]
-      },
-      {
-        "id": "10.4-integration-and-failure-checks",
-        "title": "Integration and failure checks",
-        "children": [
-          {
-            "id": "10.4-integration-and-failure-checks-exercise-a-create-list-round-trip-against",
-            "title": "Exercise a create/list round trip against real PostgreSQL in a container"
-          },
-          {
-            "id": "10.4-integration-and-failure-checks-assert-invalid-input-an-empty-collection-and",
-            "title": "Assert invalid input, an empty collection and missing-resource behavior"
-          },
-          {
-            "id": "10.4-integration-and-failure-checks-test-that-one-owner-cannot-read-or",
-            "title": "Test that one owner cannot read or modify another owner's expenses"
-          }
-        ],
-        "sources": [
-          {
-            "title": "testcontainers.com",
-            "url": "https://testcontainers.com/guides/testing-spring-boot-rest-api-using-testcontainers/"
-          }
-        ]
-      },
-      {
-        "id": "10.4-delivery-and-demonstration",
-        "title": "Delivery and demonstration",
-        "children": [
-          {
-            "id": "10.4-delivery-and-demonstration-run-the-maven-wrapper-and-test-suite",
-            "title": "Run the Maven wrapper and test suite in CI from a fresh checkout"
-          },
-          {
-            "id": "10.4-delivery-and-demonstration-document-database-startup-configuration-and-a-reproducible",
-            "title": "Document database startup, configuration and a reproducible API demo"
-          },
-          {
-            "id": "10.4-delivery-and-demonstration-present-the-request-path-and-one-trade",
-            "title": "Present the request path and one trade-off without reading the source"
-          }
-        ],
-        "sources": [
-          {
-            "title": "docs.github.com",
-            "url": "https://docs.github.com/en/actions/tutorials/build-and-test-code/java-with-maven"
           }
         ]
       }

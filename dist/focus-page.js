@@ -1,5 +1,5 @@
 import {day, ahead, nice, escape as e} from './engine.js';
-import {active, defaults, duration, limit, elapsed, elapsedAt, entriesFor, isStudy, labels, roundCount, sessionId, workKinds, maxSessionTitle, sessionTitle} from './session-model.js';
+import {active, defaults, duration, limit, elapsed, elapsedAt, entriesFor, isStudy, labels, pomodoroRound, sessionId, workKinds, maxSessionTitle, sessionTitle} from './session-model.js';
 import {dailyFocus} from './focus.js';
 import {clockValue, face, minutes} from './study-view.js';
 import {icon} from './icons.js';
@@ -23,7 +23,7 @@ export function updateDial(s) {
 }
 function timer(clock,selected,prefs,draftTitle) {
   const s=active(clock.history), mode=s?.mode||selected, foreign=s?.status==='running'&&!clock.owns;
-  const running=s?.status==='running', study=isStudy(mode), rounds=roundCount(clock.history);
+  const running=s?.status==='running', study=isStudy(mode), round=pomodoroRound(clock.history,prefs);
   const controls = foreign ? '<p class="other-clock">Timer controls are open in another tab.</p>' : s
     ? (running?ctl('pause','Pause',true):ctl('resume','Resume',true))+ctl('finish',study?'Finish session':'End break')
     : ctl('start',study?'Start focus':'Start break',true);
@@ -36,7 +36,7 @@ function timer(clock,selected,prefs,draftTitle) {
     (s?running?'In progress':'Paused':'Ready')+'</span><span id="clock-value" class="'+(clockValue(s,selected,prefs).length>5?'long-time':'')+'" role="timer">'+clockValue(s,selected,prefs)+'</span><span class="dial-label">'+
     (mode==='free'?'Counting up':(s?limit(s):duration(mode,prefs))/60000+' minute '+(study?'focus':'break'))+
     '</span></div></div>'+title+'<div class="studio-controls">'+controls+'</div>'+
-    '<div class="cycle-line">'+(mode==='free'?'Open timer · finish when you’re ready':mode==='longBreak'?'Long break · your next focus starts a new cycle':mode==='break'?'Short break · resume with another focus session':'Round '+Math.min(rounds+1,prefs.rounds)+' of '+prefs.rounds+' · '+(rounds+1>=prefs.rounds?prefs.longBreak+' min long':prefs.break+' min short')+' break next')+'</div></section>';
+    '<div class="cycle-line">'+(mode==='free'?'Open timer · finish when you’re ready':mode==='longBreak'?'Long break · your next focus starts a new cycle':mode==='break'?'Short break · resume with another focus session':'Round '+round+' of '+prefs.rounds+' · '+(round===prefs.rounds?prefs.longBreak+' min long':prefs.break+' min short')+' break next')+'</div></section>';
 }
 function workList(work) {
   return '<ul class="work-list">'+work.map(v=>'<li><span class="work-check">'+icon('check',12)+'</span><button data-act="item" data-id="'+e(v.itemId)+'"><strong>'+e(v.title)+'</strong><small>'+e(workKinds[v.kind])+' · '+e(time(v.at))+'</small></button></li>').join('')+'</ul>';

@@ -8,6 +8,7 @@ from urllib.parse import urlparse
 
 PUBLIC = Path(__file__).resolve().parents[1] / "dist"
 LEVELS = ("Easy", "Medium", "Hard")
+PROBLEM_SOURCES = {"blind75", "neetcode150", "striver180", "striverA2Z", "babbar"}
 
 
 def require(condition, message):
@@ -37,6 +38,7 @@ def validate_nodes(nodes, ids):
 def validate_content():
     ids = set()
     desk = {}
+    problem_urls = set()
     for section in ("backend", "ai", "dsa", "questions"):
         items = json.loads((PUBLIC / "data" / f"{section}.json").read_text())
         require(isinstance(items, list) and items, f"{section}: expected a nonempty list")
@@ -61,6 +63,13 @@ def validate_content():
                     check_url(resource["url"], key)
             elif section == "dsa":
                 check_url(item["url"], key)
+                parsed = urlparse(item["url"])
+                problem_url = (parsed.hostname, parsed.path.rstrip("/"))
+                require(problem_url not in problem_urls, f"{key}: duplicate problem URL")
+                problem_urls.add(problem_url)
+                sources = item.get("sources", [])
+                require(isinstance(sources, list) and all(isinstance(source, str) and source in PROBLEM_SOURCES for source in sources)
+                        and len(sources) == len(set(sources)), f"{key}: invalid problem sheet memberships")
                 rank = LEVELS.index(level)
                 require(rank >= previous.get(item["group"], 0), f"{key}: order this pattern by difficulty")
                 previous[item["group"]] = rank

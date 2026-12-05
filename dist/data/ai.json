@@ -576,6 +576,146 @@
     ]
   },
   {
+    "id": "ai-python-data",
+    "title": "Python and data workflows",
+    "group": "ML foundations",
+    "difficulty": "Easy",
+    "phase": 1,
+    "checklist": [
+      "Load a messy dataset, check its shape and missing values, and create repeatable train/test inputs.",
+      "Explain how broadcasting and data types affect a vectorized operation."
+    ],
+    "resources": [
+      {
+        "title": "NumPy · Fundamentals",
+        "url": "https://numpy.org/doc/stable/user/basics.html"
+      },
+      {
+        "title": "pandas · Getting started",
+        "url": "https://pandas.pydata.org/docs/getting_started/index.html"
+      },
+      {
+        "title": "Google ML · Crash Course",
+        "url": "https://developers.google.com/machine-learning/crash-course"
+      }
+    ],
+    "children": [
+      {
+        "id": "ai-python-data-python-for-ml",
+        "title": "Python for ML",
+        "children": [
+          {
+            "id": "ai-python-data-python-for-ml-environments-and-pinned-dependencies",
+            "title": "Environments and pinned dependencies"
+          },
+          {
+            "id": "ai-python-data-python-for-ml-functions-modules-and-repeatable-scripts",
+            "title": "Functions, modules and repeatable scripts"
+          },
+          {
+            "id": "ai-python-data-python-for-ml-reproducible-seeds-and-data-paths",
+            "title": "Reproducible seeds and data paths"
+          }
+        ]
+      },
+      {
+        "id": "ai-python-data-data-handling",
+        "title": "Data handling",
+        "children": [
+          {
+            "id": "ai-python-data-data-handling-numpy-arrays-shapes-and-broadcasting",
+            "title": "NumPy arrays, shapes and broadcasting"
+          },
+          {
+            "id": "ai-python-data-data-handling-pandas-joins-groupby-and-missing-values",
+            "title": "pandas joins, groupby and missing values"
+          },
+          {
+            "id": "ai-python-data-data-handling-schema-validation-and-duplicate-rows",
+            "title": "Schema validation and duplicate rows"
+          }
+        ]
+      },
+      {
+        "id": "ai-python-data-math-used-in-practice",
+        "title": "Math used in practice",
+        "children": [
+          {
+            "id": "ai-python-data-math-used-in-practice-vectors-and-dot-products",
+            "title": "Vectors and dot products"
+          },
+          {
+            "id": "ai-python-data-math-used-in-practice-gradient-intuition",
+            "title": "Gradient intuition"
+          },
+          {
+            "id": "ai-python-data-math-used-in-practice-conditional-probability-and-calibration",
+            "title": "Conditional probability and calibration"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-validation",
+    "title": "Model selection and validation",
+    "group": "ML foundations",
+    "difficulty": "Medium",
+    "phase": 1,
+    "checklist": [
+      "Choose a split and metric for an imbalanced dataset with repeat users or timestamps.",
+      "Compare a simple baseline with a tuned model using the same held-out data."
+    ],
+    "resources": [
+      {
+        "title": "scikit-learn · Cross-validation",
+        "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+      },
+      {
+        "title": "scikit-learn · Metrics and scoring",
+        "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+      }
+    ],
+    "children": [
+      {
+        "id": "ai-validation-validation-design",
+        "title": "Validation design",
+        "children": [
+          {
+            "id": "ai-validation-validation-design-stratified-grouped-and-time-based-splits",
+            "title": "Stratified, grouped and time-based splits"
+          },
+          {
+            "id": "ai-validation-validation-design-fit-transformations-on-training-data-only",
+            "title": "Fit transformations on training data only"
+          },
+          {
+            "id": "ai-validation-validation-design-cross-validation-and-hyperparameter-search",
+            "title": "Cross-validation and hyperparameter search"
+          }
+        ]
+      },
+      {
+        "id": "ai-validation-diagnostics",
+        "title": "Diagnostics",
+        "children": [
+          {
+            "id": "ai-validation-diagnostics-bias-variance-and-learning-curves",
+            "title": "Bias, variance and learning curves"
+          },
+          {
+            "id": "ai-validation-diagnostics-class-imbalance-and-threshold-tuning",
+            "title": "Class imbalance and threshold tuning"
+          },
+          {
+            "id": "ai-validation-diagnostics-calibration-and-subgroup-evaluation",
+            "title": "Calibration and subgroup evaluation"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "ai-neural-networks",
     "title": "Tensors, layers and backpropagation",
     "group": "Neural networks & language models",
@@ -1248,9 +1388,135 @@
     ]
   },
   {
+    "id": "ai-nn-practice",
+    "title": "Deep learning architectures and debugging",
+    "group": "Neural networks & language models",
+    "difficulty": "Medium",
+    "phase": 2,
+    "checklist": [
+      "Train a small network, then use train and validation curves to diagnose the result.",
+      "Explain when convolution or attention helps model a task."
+    ],
+    "resources": [
+      {
+        "title": "PyTorch · Learn the basics",
+        "url": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html"
+      },
+      {
+        "title": "Dive into Deep Learning",
+        "url": "https://d2l.ai/"
+      }
+    ],
+    "children": [
+      {
+        "id": "ai-nn-practice-architectures",
+        "title": "Architectures",
+        "children": [
+          {
+            "id": "ai-nn-practice-architectures-linear-layers-and-nonlinear-activations",
+            "title": "Linear layers and nonlinear activations"
+          },
+          {
+            "id": "ai-nn-practice-architectures-convolution-pooling-and-receptive-fields",
+            "title": "Convolution, pooling and receptive fields"
+          },
+          {
+            "id": "ai-nn-practice-architectures-sequence-representations-and-attention-masks",
+            "title": "Sequence representations and attention masks"
+          }
+        ]
+      },
+      {
+        "id": "ai-nn-practice-training-diagnostics",
+        "title": "Training diagnostics",
+        "children": [
+          {
+            "id": "ai-nn-practice-training-diagnostics-gradient-checks-and-tiny-batch-overfitting",
+            "title": "Gradient checks and tiny-batch overfitting"
+          },
+          {
+            "id": "ai-nn-practice-training-diagnostics-normalization-dropout-and-regularization",
+            "title": "Normalization, dropout and regularization"
+          },
+          {
+            "id": "ai-nn-practice-training-diagnostics-validation-mode-checkpointing-and-inference-mode",
+            "title": "Validation mode, checkpointing and inference mode"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-model-selection",
+    "title": "Model selection and inference trade-offs",
+    "group": "Neural networks & language models",
+    "difficulty": "Medium",
+    "phase": 2,
+    "checklist": [
+      "Compare a local model with a hosted model using quality, latency, cost and privacy constraints.",
+      "Explain the effect of context length, quantization and KV cache on serving."
+    ],
+    "resources": [
+      {
+        "title": "Hugging Face · LLM Course",
+        "url": "https://huggingface.co/docs/course/chapter1/1"
+      },
+      {
+        "title": "Hugging Face · KV cache strategies",
+        "url": "https://huggingface.co/docs/transformers/kv_cache"
+      },
+      {
+        "title": "vLLM · Documentation",
+        "url": "https://docs.vllm.ai/en/latest/"
+      }
+    ],
+    "children": [
+      {
+        "id": "ai-model-selection-choosing-a-model",
+        "title": "Choosing a model",
+        "children": [
+          {
+            "id": "ai-model-selection-choosing-a-model-open-weights-licensing-and-hosted-apis",
+            "title": "Open weights, licensing and hosted APIs"
+          },
+          {
+            "id": "ai-model-selection-choosing-a-model-task-specific-quality-and-multilingual-coverage",
+            "title": "Task-specific quality and multilingual coverage"
+          },
+          {
+            "id": "ai-model-selection-choosing-a-model-prompt-tokens-output-tokens-and-context-budgets",
+            "title": "Prompt tokens, output tokens and context budgets"
+          }
+        ]
+      },
+      {
+        "id": "ai-model-selection-serving-trade-offs",
+        "title": "Serving trade-offs",
+        "children": [
+          {
+            "id": "ai-model-selection-serving-trade-offs-prefill-versus-token-decoding",
+            "title": "Prefill versus token decoding"
+          },
+          {
+            "id": "ai-model-selection-serving-trade-offs-quantization-and-memory-footprint",
+            "title": "Quantization and memory footprint"
+          },
+          {
+            "id": "ai-model-selection-serving-trade-offs-kv-cache-batching-and-throughput",
+            "title": "KV cache, batching and throughput"
+          },
+          {
+            "id": "ai-model-selection-serving-trade-offs-time-to-first-token-versus-total-latency",
+            "title": "Time to first token versus total latency"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "ai-embeddings",
     "title": "Embeddings and semantic similarity",
-    "group": "Retrieval & evaluation",
+    "group": "Retrieval & RAG",
     "checklist": [
       "Choose an embedding model suited to document search and the corpus language.",
       "Compute cosine similarity for a pair of short vectors.",
@@ -1346,7 +1612,7 @@
   {
     "id": "ai-vector-search",
     "title": "Vector indexes with PostgreSQL",
-    "group": "Retrieval & evaluation",
+    "group": "Retrieval & RAG",
     "checklist": [
       "Run an exact nearest-neighbor query against a small pgvector table.",
       "Choose an operator and index operator class consistent with the distance metric.",
@@ -1442,7 +1708,7 @@
   {
     "id": "ai-ingestion",
     "title": "Chunking and document ingestion",
-    "group": "Retrieval & evaluation",
+    "group": "Retrieval & RAG",
     "checklist": [
       "Choose chunk boundaries and evaluate their effect on retrieved context.",
       "Store stable document and chunk IDs, source locations and an embedding version.",
@@ -1538,7 +1804,7 @@
   {
     "id": "ai-rag",
     "title": "RAG request flow and citations",
-    "group": "Retrieval & evaluation",
+    "group": "Retrieval & RAG",
     "checklist": [
       "Trace a request through retrieval, context assembly, generation and citation lookup.",
       "Use source metadata to link evidence back to the original passage.",
@@ -1634,7 +1900,7 @@
   {
     "id": "ai-reranking",
     "title": "Retrieval quality and reranking",
-    "group": "Retrieval & evaluation",
+    "group": "Retrieval & RAG",
     "checklist": [
       "Compare lexical and dense retrieval on exact identifiers and paraphrases.",
       "Use a bi-encoder to retrieve candidates and a cross-encoder to rerank them.",
@@ -1728,9 +1994,127 @@
     ]
   },
   {
+    "id": "ai-hybrid",
+    "title": "Hybrid retrieval and index maintenance",
+    "group": "Retrieval & RAG",
+    "difficulty": "Medium",
+    "phase": 3,
+    "checklist": [
+      "Combine lexical and vector search and compare recall before and after reranking.",
+      "Plan reindexing after a change to the embedding model or chunk schema."
+    ],
+    "resources": [
+      {
+        "title": "pgvector · Indexes and filtering",
+        "url": "https://github.com/pgvector/pgvector"
+      },
+      {
+        "title": "Elastic · Hybrid search",
+        "url": "https://www.elastic.co/docs/solutions/search/hybrid-search"
+      }
+    ],
+    "children": [
+      {
+        "id": "ai-hybrid-search-composition",
+        "title": "Search composition",
+        "children": [
+          {
+            "id": "ai-hybrid-search-composition-bm25-dense-vectors-and-metadata-filters",
+            "title": "BM25, dense vectors and metadata filters"
+          },
+          {
+            "id": "ai-hybrid-search-composition-reciprocal-rank-fusion",
+            "title": "Reciprocal rank fusion"
+          },
+          {
+            "id": "ai-hybrid-search-composition-recall-at-k-and-ranking-metrics",
+            "title": "Recall at k and ranking metrics"
+          }
+        ]
+      },
+      {
+        "id": "ai-hybrid-index-lifecycle",
+        "title": "Index lifecycle",
+        "children": [
+          {
+            "id": "ai-hybrid-index-lifecycle-chunk-identities-and-document-versions",
+            "title": "Chunk identities and document versions"
+          },
+          {
+            "id": "ai-hybrid-index-lifecycle-update-deletion-and-re-embedding",
+            "title": "Update, deletion and re-embedding"
+          },
+          {
+            "id": "ai-hybrid-index-lifecycle-embedding-dimension-compatibility-and-shadow-reindex",
+            "title": "Embedding dimension compatibility and shadow reindex"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-tools",
+    "title": "Tool calling and workflow orchestration",
+    "group": "Retrieval & RAG",
+    "difficulty": "Medium",
+    "phase": 3,
+    "checklist": [
+      "Design a tool call with validated arguments and a clearly limited execution scope.",
+      "Explain when a fixed workflow is enough for a feature that uses multiple model calls."
+    ],
+    "resources": [
+      {
+        "title": "Spring AI · Tool calling",
+        "url": "https://docs.spring.io/spring-ai/reference/api/tools.html"
+      },
+      {
+        "title": "Anthropic · Building effective agents",
+        "url": "https://www.anthropic.com/research/building-effective-agents"
+      }
+    ],
+    "children": [
+      {
+        "id": "ai-tools-tool-contracts",
+        "title": "Tool contracts",
+        "children": [
+          {
+            "id": "ai-tools-tool-contracts-schema-constrained-inputs-and-outputs",
+            "title": "Schema-constrained inputs and outputs"
+          },
+          {
+            "id": "ai-tools-tool-contracts-tool-results-as-untrusted-data",
+            "title": "Tool results as untrusted data"
+          },
+          {
+            "id": "ai-tools-tool-contracts-permission-boundaries-and-approval-for-side-effects",
+            "title": "Permission boundaries and approval for side effects"
+          }
+        ]
+      },
+      {
+        "id": "ai-tools-workflow-design",
+        "title": "Workflow design",
+        "children": [
+          {
+            "id": "ai-tools-workflow-design-routing-structured-steps-and-bounded-execution",
+            "title": "Routing, structured steps and bounded execution"
+          },
+          {
+            "id": "ai-tools-workflow-design-timeouts-retries-and-idempotent-calls",
+            "title": "Timeouts, retries and idempotent calls"
+          },
+          {
+            "id": "ai-tools-workflow-design-test-doubles-for-model-and-tool-responses",
+            "title": "Test doubles for model and tool responses"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "ai-llm-evals",
     "title": "LLM and RAG evaluation",
-    "group": "Retrieval & evaluation",
+    "group": "Evaluation & responsible AI",
     "checklist": [
       "Build a held-out set with answerable queries, ambiguous queries and missing evidence.",
       "Score retrieval relevance, answer correctness, citation support and abstention separately.",
@@ -1826,7 +2210,7 @@
   {
     "id": "ai-access-controls",
     "title": "Privacy and access control for AI",
-    "group": "Retrieval & evaluation",
+    "group": "Evaluation & responsible AI",
     "checklist": [
       "Apply the authenticated user's document permissions before context enters the prompt.",
       "Treat retrieved text as untrusted input and validate tool requests in application code.",
@@ -1914,6 +2298,124 @@
           {
             "title": "nist.gov",
             "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-eval-workflow",
+    "title": "Evaluation datasets and release gates",
+    "group": "Evaluation & responsible AI",
+    "difficulty": "Medium",
+    "phase": 4,
+    "checklist": [
+      "Build a labeled evaluation set with answerable, unanswerable and adversarial examples.",
+      "Specify a release threshold for groundedness, retrieval recall and latency."
+    ],
+    "resources": [
+      {
+        "title": "MLflow · GenAI evaluation quickstart",
+        "url": "https://mlflow.org/docs/latest/genai/eval-monitor/quickstart/"
+      },
+      {
+        "title": "Hugging Face · Evaluation considerations",
+        "url": "https://huggingface.co/docs/evaluate/considerations"
+      }
+    ],
+    "children": [
+      {
+        "id": "ai-eval-workflow-offline-evaluation",
+        "title": "Offline evaluation",
+        "children": [
+          {
+            "id": "ai-eval-workflow-offline-evaluation-representative-examples-and-golden-outputs",
+            "title": "Representative examples and golden outputs"
+          },
+          {
+            "id": "ai-eval-workflow-offline-evaluation-separate-retrieval-quality-from-answer-quality",
+            "title": "Separate retrieval quality from answer quality"
+          },
+          {
+            "id": "ai-eval-workflow-offline-evaluation-human-rubrics-and-judge-calibration",
+            "title": "Human rubrics and judge calibration"
+          }
+        ]
+      },
+      {
+        "id": "ai-eval-workflow-release-checks",
+        "title": "Release checks",
+        "children": [
+          {
+            "id": "ai-eval-workflow-release-checks-baseline-comparisons-and-failure-slices",
+            "title": "Baseline comparisons and failure slices"
+          },
+          {
+            "id": "ai-eval-workflow-release-checks-regression-thresholds-and-canary-checks",
+            "title": "Regression thresholds and canary checks"
+          },
+          {
+            "id": "ai-eval-workflow-release-checks-redaction-and-stable-evaluation-dataset-versions",
+            "title": "Redaction and stable evaluation dataset versions"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-trust",
+    "title": "Reliability, fairness and responsible rollout",
+    "group": "Evaluation & responsible AI",
+    "difficulty": "Medium",
+    "phase": 4,
+    "checklist": [
+      "Identify an application failure that could affect one user group more than another.",
+      "Set a fallback for low confidence or unavailable retrieval."
+    ],
+    "resources": [
+      {
+        "title": "NIST · AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+      },
+      {
+        "title": "Google · Responsible AI practices",
+        "url": "https://ai.google/responsibility/responsible-ai-practices/"
+      }
+    ],
+    "children": [
+      {
+        "id": "ai-trust-risk-assessment",
+        "title": "Risk assessment",
+        "children": [
+          {
+            "id": "ai-trust-risk-assessment-intended-use-limitations-and-affected-users",
+            "title": "Intended use, limitations and affected users"
+          },
+          {
+            "id": "ai-trust-risk-assessment-subgroup-metrics-and-false-positive-costs",
+            "title": "Subgroup metrics and false-positive costs"
+          },
+          {
+            "id": "ai-trust-risk-assessment-privacy-consent-and-retention-decisions",
+            "title": "Privacy, consent and retention decisions"
+          }
+        ]
+      },
+      {
+        "id": "ai-trust-operational-controls",
+        "title": "Operational controls",
+        "children": [
+          {
+            "id": "ai-trust-operational-controls-human-escalation-and-abstention-paths",
+            "title": "Human escalation and abstention paths"
+          },
+          {
+            "id": "ai-trust-operational-controls-fallback-responses-and-incident-review",
+            "title": "Fallback responses and incident review"
+          },
+          {
+            "id": "ai-trust-operational-controls-record-model-prompt-and-dataset-versions",
+            "title": "Record model, prompt and dataset versions"
           }
         ]
       }
@@ -2208,9 +2710,90 @@
     ]
   },
   {
+    "id": "ai-backend-integration",
+    "title": "Production AI endpoints and provider failures",
+    "group": "Serving & engineering",
+    "difficulty": "Hard",
+    "phase": 5,
+    "checklist": [
+      "Design a streaming chat endpoint that enforces an overall request deadline.",
+      "Describe when to retry or fall back, including what happens after the first token is sent."
+    ],
+    "resources": [
+      {
+        "title": "Spring AI · Chat client",
+        "url": "https://docs.spring.io/spring-ai/reference/api/chatclient.html"
+      },
+      {
+        "title": "OpenTelemetry · GenAI semantic conventions",
+        "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/"
+      },
+      {
+        "title": "AWS Builders’ Library · Timeouts and retries",
+        "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+      }
+    ],
+    "children": [
+      {
+        "id": "ai-backend-integration-integration-contracts",
+        "title": "Integration contracts",
+        "children": [
+          {
+            "id": "ai-backend-integration-integration-contracts-synchronous-calls-streaming-and-asynchronous-jobs",
+            "title": "Synchronous calls, streaming and asynchronous jobs"
+          },
+          {
+            "id": "ai-backend-integration-integration-contracts-output-schemas-and-invalid-response-handling",
+            "title": "Output schemas and invalid-response handling"
+          },
+          {
+            "id": "ai-backend-integration-integration-contracts-provider-adapters-and-capability-differences",
+            "title": "Provider adapters and capability differences"
+          }
+        ]
+      },
+      {
+        "id": "ai-backend-integration-resilience",
+        "title": "Resilience",
+        "children": [
+          {
+            "id": "ai-backend-integration-resilience-request-budgets-and-cancellation-propagation",
+            "title": "Request budgets and cancellation propagation"
+          },
+          {
+            "id": "ai-backend-integration-resilience-rate-limits-backoff-and-concurrency-controls",
+            "title": "Rate limits, backoff and concurrency controls"
+          },
+          {
+            "id": "ai-backend-integration-resilience-versioned-prompts-and-model-rollout",
+            "title": "Versioned prompts and model rollout"
+          }
+        ]
+      },
+      {
+        "id": "ai-backend-integration-operations",
+        "title": "Operations",
+        "children": [
+          {
+            "id": "ai-backend-integration-operations-token-and-request-cost-attribution",
+            "title": "Token and request cost attribution"
+          },
+          {
+            "id": "ai-backend-integration-operations-llm-traces-with-sensitive-data-redaction",
+            "title": "LLM traces with sensitive-data redaction"
+          },
+          {
+            "id": "ai-backend-integration-operations-slos-for-first-token-total-latency-and-quality",
+            "title": "SLOs for first token, total latency and quality"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "ai-rag-capstone",
     "title": "Capstone · a grounded study assistant",
-    "group": "Serving & engineering",
+    "group": "Projects",
     "checklist": [
       "Build document ingestion and a cited question-answer endpoint using Spring Boot, pgvector and a local model.",
       "Test source authorization, document updates, missing evidence and model timeouts.",
@@ -2302,6 +2885,65 @@
           {
             "title": "docs.spring.io",
             "url": "https://docs.spring.io/spring-ai/reference/api/chat/ollama-chat.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-ml-capstone",
+    "title": "Capstone · a model served behind an API",
+    "group": "Projects",
+    "difficulty": "Medium",
+    "phase": 6,
+    "checklist": [
+      "Publish a baseline model with a documented metric, API contract and repeatable evaluation.",
+      "Demonstrate an input validation failure and a rollback to a prior model version."
+    ],
+    "resources": [
+      {
+        "title": "MLflow · Tracking",
+        "url": "https://mlflow.org/docs/latest/ml/tracking/"
+      },
+      {
+        "title": "FastAPI · Tutorial",
+        "url": "https://fastapi.tiangolo.com/tutorial/"
+      }
+    ],
+    "children": [
+      {
+        "id": "ai-ml-capstone-build-and-validate",
+        "title": "Build and validate",
+        "children": [
+          {
+            "id": "ai-ml-capstone-build-and-validate-version-a-dataset-and-training-configuration",
+            "title": "Version a dataset and training configuration"
+          },
+          {
+            "id": "ai-ml-capstone-build-and-validate-select-and-compare-a-baseline",
+            "title": "Select and compare a baseline"
+          },
+          {
+            "id": "ai-ml-capstone-build-and-validate-track-metrics-and-register-a-model-artifact",
+            "title": "Track metrics and register a model artifact"
+          }
+        ]
+      },
+      {
+        "id": "ai-ml-capstone-serve-and-support",
+        "title": "Serve and support",
+        "children": [
+          {
+            "id": "ai-ml-capstone-serve-and-support-ship-a-containerized-prediction-endpoint",
+            "title": "Ship a containerized prediction endpoint"
+          },
+          {
+            "id": "ai-ml-capstone-serve-and-support-test-feature-and-response-schemas",
+            "title": "Test feature and response schemas"
+          },
+          {
+            "id": "ai-ml-capstone-serve-and-support-monitor-latency-input-changes-and-sampled-quality",
+            "title": "Monitor latency, input changes and sampled quality"
           }
         ]
       }

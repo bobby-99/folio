@@ -29,21 +29,40 @@ export function elapsedAt(session, now = Date.now()) {
   const ms = elapsed(session);
   return session.status === 'running' ? Math.min(limit(session), ms + Math.max(0, now-session.spans.at(-1)[1])) : ms;
 }
-export function roundCount(book) {
+// Use the start of an active session as the reference so a paused round can
+// resume after midnight. Idle cycles start fresh on the next local study day.
+function cycleDay(timestamp) {
+  const date = new Date(timestamp);
+  date.setHours(0, 0, 0, 0);
+  return date.getTime();
+}
+
+function completedPomodoro(session) {
+  return session?.mode === 'pomodoro' && session.status === 'done' && elapsed(session) >= limit(session);
+}
+
+export function roundCount(book, now = Date.now()) {
+  const start = cycleDay(active(book)?.spans[0][0] ?? now);
   let count = 0;
-  for (const s of book) {
-    if (s.status !== 'done' || elapsed(s) < limit(s)) continue;
-    if (s.mode === 'longBreak') count = 0;
-    if (s.mode === 'pomodoro') count++;
+  for (let i = book.length - 1; i >= 0; i--) {
+    const session = book[i];
+    if (session.spans[0][0] < start) break;
+    if (session.status !== 'done') continue;
+    if (session.mode === 'longBreak') break;
+    if (completedPomodoro(session)) count++;
   }
   return count;
 }
-export function suggestedMode(book, prefs) {
-  const last = book.at(-1);
-  if (last?.mode === 'pomodoro' && last.status === 'done' && elapsed(last) >= limit(last)) {
-    return roundCount(book) >= prefs.rounds ? 'longBreak' : 'break';
-  }
-  return 'pomodoro';
+
+export function pomodoroRound(book, prefs = defaults, now = Date.now()) {
+  return roundCount(book, now) % prefs.rounds + 1;
+}
+
+export function suggestedMode(book, prefs = defaults, now = Date.now()) {
+  const latest = book.at(-1);
+  if (active(book)) return latest.mode;
+  if (!completedPomodoro(latest) || latest.spans.at(-1)[1] < cycleDay(now)) return 'pomodoro';
+  return pomodoroRound(book, prefs, latest.spans[0][0]) === 1 ? 'longBreak' : 'break';
 }
 export const workKinds = Object.freeze({backend:'Backend topic',ai:'AI topic',dsa:'DSA problem',questions:'Interview question',skill:'Roadmap skill',check:'Exit check',block:'Plan block',review:'Review'});
 // This log and the journal change are saved together. Rechecking replaces one

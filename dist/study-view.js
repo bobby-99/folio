@@ -81,13 +81,13 @@ export function rhythm(book, activity, goal, metric, selectedDate, focusWork) {
     rhythmInsights(book,totals,today,goal,focusWork)+
     '<details class="session-log"><summary>Recent focus sessions</summary>'+(history.length?history.map(s=>'<div><span>'+dateLabel(day(new Date(s.spans[0][0])))+' · '+e(sessionTitle(s))+'</span><strong>'+e(minutes(elapsed(s)))+'</strong></div>').join(''):'<p>Finish a focus session to add it here.</p>')+'</details></section>';
 }
-export function curriculumNodes(nodes, checked, query='') {
+export function curriculumNodes(nodes, checked, query='', expanded=new Set()) {
   const q=query.trim().toLowerCase();
   function subtree(node) {
     if(!node.children) return '<label class="skill-leaf"><input type="checkbox" data-skill="'+e(node.id)+'" '+(checked.has(node.id)?'checked':'')+'><span>'+e(node.title)+'</span></label>';
     const descendants=leaves(node),count=descendants.filter(n=>checked.has(n.id)).length;
-    const open=q&&[node,...descendants].some(n=>n.title.toLowerCase().includes(q));
-    return '<details class="skill-branch" '+(open?'open':'')+'><summary><span>'+e(node.title)+'</span><small data-branch-count>'+count+' / '+descendants.length+'</small>'+icon('down',14)+'</summary><div class="skill-children">'+node.children.map(subtree).join('')+
+    const open=expanded.has(node.id)||(q&&searchTitles([node]).some(title=>title.toLowerCase().includes(q)));
+    return '<details class="skill-branch" data-skill-branch="'+e(node.id)+'" '+(open?'open':'')+'><summary><span>'+e(node.title)+'</span><small data-branch-count>'+count+' / '+descendants.length+'</small>'+icon('down',14)+'</summary><div class="skill-children">'+node.children.map(subtree).join('')+
       (node.sources||[]).map(src=>'<a class="skill-source" href="'+e(src.url)+'" target="_blank" rel="noopener noreferrer">'+e(src.title)+' '+icon('external',12)+'</a>').join('')+'</div></details>';
   }
   return nodes.map(subtree).join('');

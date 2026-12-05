@@ -4,28 +4,48 @@
     "title": "Two Sum",
     "group": "Arrays & hashing",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/two-sum/"
+    "url": "https://leetcode.com/problems/two-sum/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-contains-duplicate",
     "title": "Contains Duplicate",
     "group": "Arrays & hashing",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/contains-duplicate/"
+    "url": "https://leetcode.com/problems/contains-duplicate/",
+    "sources": [
+      "blind75",
+      "neetcode150"
+    ]
   },
   {
     "id": "dsa-valid-anagram",
     "title": "Valid Anagram",
     "group": "Arrays & hashing",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/valid-anagram/"
+    "url": "https://leetcode.com/problems/valid-anagram/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-majority-element",
     "title": "Majority Element",
     "group": "Arrays & hashing",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/majority-element/"
+    "url": "https://leetcode.com/problems/majority-element/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-ransom-note",
@@ -39,35 +59,375 @@
     "title": "Isomorphic Strings",
     "group": "Arrays & hashing",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/isomorphic-strings/"
+    "url": "https://leetcode.com/problems/isomorphic-strings/",
+    "sources": [
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-intersection-of-two-arrays",
+    "title": "Intersection of Two Arrays",
+    "group": "Arrays & hashing",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/intersection-of-two-arrays/"
   },
   {
     "id": "dsa-group-anagrams",
     "title": "Group Anagrams",
     "group": "Arrays & hashing",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/group-anagrams/"
+    "url": "https://leetcode.com/problems/group-anagrams/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-top-k-frequent-elements",
     "title": "Top K Frequent Elements",
     "group": "Arrays & hashing",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/top-k-frequent-elements/"
+    "url": "https://leetcode.com/problems/top-k-frequent-elements/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-longest-consecutive-sequence",
     "title": "Longest Consecutive Sequence",
     "group": "Arrays & hashing",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/longest-consecutive-sequence/"
+    "url": "https://leetcode.com/problems/longest-consecutive-sequence/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-valid-sudoku",
     "title": "Valid Sudoku",
     "group": "Arrays & hashing",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/valid-sudoku/"
+    "url": "https://leetcode.com/problems/valid-sudoku/",
+    "sources": [
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-encode-and-decode-strings",
+    "title": "Encode and Decode Strings",
+    "group": "Arrays & hashing",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/encode-and-decode-strings/",
+    "sources": [
+      "blind75",
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-maximum-size-subarray-sum-equals-k",
+    "title": "Longest subarray with sum K",
+    "group": "Arrays & hashing",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/maximum-size-subarray-sum-equals-k/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-minimum-number-of-swaps-to-make-the-string-balanced",
+    "title": "Minimum Number of Swaps to Make The String Balanced",
+    "group": "Arrays & hashing",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-string-balanced/",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-4sum-ii",
+    "title": "4Sum II",
+    "group": "Arrays & hashing",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/4sum-ii/"
+  },
+  {
+    "id": "dsa-count-primes",
+    "title": "Count of Prime Numbers till N",
+    "group": "Array fundamentals",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/count-primes/",
+    "sources": [
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-remove-duplicates-from-sorted-array",
+    "title": "Remove Duplicates from Sorted Array",
+    "group": "Array fundamentals",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/",
+    "sources": [
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-gfg-maximum-and-minimum-in-an-array",
+    "title": "Maximum and Minimum in an Array",
+    "group": "Array fundamentals",
+    "difficulty": "Easy",
+    "url": "https://www.geeksforgeeks.org/problems/maximum-and-minimum-in-an-array/1",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-remove-element",
+    "title": "Remove Element",
+    "group": "Array fundamentals",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/remove-element/"
+  },
+  {
+    "id": "dsa-find-all-numbers-disappeared-in-an-array",
+    "title": "Find All Numbers Disappeared in an Array",
+    "group": "Array fundamentals",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/"
+  },
+  {
+    "id": "dsa-majority-element-ii",
+    "title": "Majority Element-II",
+    "group": "Array fundamentals",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/majority-element-ii/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-sort-colors",
+    "title": "Sort Colors",
+    "group": "Array fundamentals",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/sort-colors/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-next-permutation",
+    "title": "Next Permutation",
+    "group": "Array fundamentals",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/next-permutation/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-4sum",
+    "title": "4Sum",
+    "group": "Array fundamentals",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/4sum/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-rotate-array",
+    "title": "Rotate Array",
+    "group": "Array fundamentals",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/rotate-array/",
+    "sources": [
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-first-missing-positive",
+    "title": "First Missing Positive",
+    "group": "Array fundamentals",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/first-missing-positive/"
+  },
+  {
+    "id": "dsa-find-the-index-of-the-first-occurrence-in-a-string",
+    "title": "Find the Index of the First Occurrence in a String",
+    "group": "Strings",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-reverse-string",
+    "title": "Reverse String",
+    "group": "Strings",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/reverse-string/",
+    "sources": [
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-longest-common-prefix",
+    "title": "Longest Common Prefix",
+    "group": "Strings",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/longest-common-prefix/",
+    "sources": [
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-roman-to-integer",
+    "title": "Roman to Integer",
+    "group": "Strings",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/roman-to-integer/",
+    "sources": [
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-gfg-palindrome-string0817",
+    "title": "Palindrome String",
+    "group": "Strings",
+    "difficulty": "Easy",
+    "url": "https://www.geeksforgeeks.org/problems/palindrome-string0817/1",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-valid-palindrome-ii",
+    "title": "Valid Palindrome II",
+    "group": "Strings",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/valid-palindrome-ii/"
+  },
+  {
+    "id": "dsa-longest-palindromic-substring",
+    "title": "Longest Palindromic Substring",
+    "group": "Strings",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/longest-palindromic-substring/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-palindromic-substrings",
+    "title": "Palindromic Substrings",
+    "group": "Strings",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/palindromic-substrings/",
+    "sources": [
+      "blind75",
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-string-to-integer-atoi",
+    "title": "String to Integer (atoi)",
+    "group": "Strings",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/string-to-integer-atoi/",
+    "sources": [
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-reverse-words-in-a-string",
+    "title": "Reverse Words in a String",
+    "group": "Strings",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/reverse-words-in-a-string/",
+    "sources": [
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-rabin-karp-algorithm",
+    "title": "Rabin Karp Algorithm",
+    "group": "Strings",
+    "difficulty": "Hard",
+    "url": "https://www.geeksforgeeks.org/problems/search-pattern-rabin-karp-algorithm--141631/1",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-z-function",
+    "title": "Z function",
+    "group": "Strings",
+    "difficulty": "Hard",
+    "url": "https://takeuforward.org/practice/dsa/z-function",
+    "sources": [
+      "striver180"
+    ]
+  },
+  {
+    "id": "dsa-shortest-palindrome",
+    "title": "Shortest Palindrome",
+    "group": "Strings",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/shortest-palindrome/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-count-inversions",
+    "title": "Count Inversions",
+    "group": "Sorting & selection",
+    "difficulty": "Hard",
+    "url": "https://www.geeksforgeeks.org/problems/inversion-of-array-1587115620/1",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-reverse-pairs",
+    "title": "Reverse Pairs",
+    "group": "Sorting & selection",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/reverse-pairs/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-running-sum-of-1d-array",
@@ -95,14 +455,23 @@
     "title": "Product of Array Except Self",
     "group": "Prefix sums",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/product-of-array-except-self/"
+    "url": "https://leetcode.com/problems/product-of-array-except-self/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-subarray-sum-equals-k",
     "title": "Subarray Sum Equals K",
     "group": "Prefix sums",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/subarray-sum-equals-k/"
+    "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-continuous-subarray-sum",
@@ -112,25 +481,58 @@
     "url": "https://leetcode.com/problems/continuous-subarray-sum/"
   },
   {
+    "id": "dsa-gfg-subarray-with-0-sum-1587115621",
+    "title": "Subarray With Zero Sum",
+    "group": "Prefix sums",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/subarray-with-0-sum-1587115621/1",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-count-subarrays-with-given-xor-k",
+    "title": "Count subarrays with given xor K",
+    "group": "Prefix sums",
+    "difficulty": "Hard",
+    "url": "https://takeuforward.org/practice/dsa/count-subarrays-with-given-xor-k",
+    "sources": [
+      "striver180"
+    ]
+  },
+  {
     "id": "dsa-valid-palindrome",
     "title": "Valid Palindrome",
     "group": "Two pointers",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/valid-palindrome/"
+    "url": "https://leetcode.com/problems/valid-palindrome/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-move-zeroes",
     "title": "Move Zeroes",
     "group": "Two pointers",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/move-zeroes/"
+    "url": "https://leetcode.com/problems/move-zeroes/",
+    "sources": [
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-merge-sorted-array",
     "title": "Merge Sorted Array",
     "group": "Two pointers",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/merge-sorted-array/"
+    "url": "https://leetcode.com/problems/merge-sorted-array/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-squares-of-a-sorted-array",
@@ -140,32 +542,68 @@
     "url": "https://leetcode.com/problems/squares-of-a-sorted-array/"
   },
   {
+    "id": "dsa-gfg-common-elements1132",
+    "title": "Common Elements in Three Sorted Arrays",
+    "group": "Two pointers",
+    "difficulty": "Easy",
+    "url": "https://www.geeksforgeeks.org/problems/common-elements1132/1",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
     "id": "dsa-two-sum-ii-input-array-is-sorted",
     "title": "Two Sum II - Input Array Is Sorted",
     "group": "Two pointers",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
+    "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
+    "sources": [
+      "neetcode150"
+    ]
   },
   {
     "id": "dsa-3sum",
     "title": "3Sum",
     "group": "Two pointers",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/3sum/"
+    "url": "https://leetcode.com/problems/3sum/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-container-with-most-water",
     "title": "Container With Most Water",
     "group": "Two pointers",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/container-with-most-water/"
+    "url": "https://leetcode.com/problems/container-with-most-water/",
+    "sources": [
+      "blind75",
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-boats-to-save-people",
+    "title": "Boats to Save People",
+    "group": "Two pointers",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/boats-to-save-people/"
   },
   {
     "id": "dsa-trapping-rain-water",
     "title": "Trapping Rain Water",
     "group": "Two pointers",
     "difficulty": "Hard",
-    "url": "https://leetcode.com/problems/trapping-rain-water/"
+    "url": "https://leetcode.com/problems/trapping-rain-water/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-maximum-average-subarray-i",
@@ -179,14 +617,36 @@
     "title": "Best Time to Buy and Sell Stock",
     "group": "Sliding window",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-gfg-chocolate-distribution-problem3825",
+    "title": "Chocolate Distribution Problem",
+    "group": "Sliding window",
+    "difficulty": "Easy",
+    "url": "https://www.geeksforgeeks.org/problems/chocolate-distribution-problem3825/1",
+    "sources": [
+      "babbar"
+    ]
   },
   {
     "id": "dsa-longest-substring-without-repeating-characters",
     "title": "Longest Substring Without Repeating Characters",
     "group": "Sliding window",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+    "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-minimum-size-subarray-sum",
@@ -200,49 +660,169 @@
     "title": "Longest Repeating Character Replacement",
     "group": "Sliding window",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/longest-repeating-character-replacement/"
+    "url": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-permutation-in-string",
     "title": "Permutation in String",
     "group": "Sliding window",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/permutation-in-string/"
+    "url": "https://leetcode.com/problems/permutation-in-string/",
+    "sources": [
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-maximum-points-you-can-obtain-from-cards",
+    "title": "Maximum Points You Can Obtain From Cards",
+    "group": "Sliding window",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-max-consecutive-ones-iii",
+    "title": "Max Consecutive Ones III",
+    "group": "Sliding window",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/max-consecutive-ones-iii/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-number-of-substrings-containing-all-three-characters",
+    "title": "Number of Substrings Containing All Three Characters",
+    "group": "Sliding window",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-binary-subarrays-with-sum",
+    "title": "Binary Subarrays With Sum",
+    "group": "Sliding window",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/binary-subarrays-with-sum/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-fruit-into-baskets",
+    "title": "Fruits into Basket",
+    "group": "Sliding window",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/fruit-into-baskets/",
+    "sources": [
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-find-all-anagrams-in-a-string",
+    "title": "Find All Anagrams in a String",
+    "group": "Sliding window",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/"
   },
   {
     "id": "dsa-minimum-window-substring",
     "title": "Minimum Window Substring",
     "group": "Sliding window",
     "difficulty": "Hard",
-    "url": "https://leetcode.com/problems/minimum-window-substring/"
+    "url": "https://leetcode.com/problems/minimum-window-substring/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-sliding-window-maximum",
     "title": "Sliding Window Maximum",
     "group": "Sliding window",
     "difficulty": "Hard",
-    "url": "https://leetcode.com/problems/sliding-window-maximum/"
+    "url": "https://leetcode.com/problems/sliding-window-maximum/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-longest-substring-with-at-most-k-distinct-characters",
+    "title": "Longest Substring With At Most K Distinct Characters",
+    "group": "Sliding window",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-count-number-of-nice-subarrays",
+    "title": "Count number of Nice subarrays",
+    "group": "Sliding window",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/count-number-of-nice-subarrays/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-valid-parentheses",
     "title": "Valid Parentheses",
     "group": "Stack & deque",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/valid-parentheses/"
+    "url": "https://leetcode.com/problems/valid-parentheses/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-implement-queue-using-stacks",
     "title": "Implement Queue using Stacks",
     "group": "Stack & deque",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/implement-queue-using-stacks/"
+    "url": "https://leetcode.com/problems/implement-queue-using-stacks/",
+    "sources": [
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-next-greater-element-i",
     "title": "Next Greater Element I",
     "group": "Stack & deque",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/next-greater-element-i/"
+    "url": "https://leetcode.com/problems/next-greater-element-i/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-baseball-game",
@@ -252,53 +832,207 @@
     "url": "https://leetcode.com/problems/baseball-game/"
   },
   {
+    "id": "dsa-implement-stack-using-queues",
+    "title": "Implement Stack Using Queues",
+    "group": "Stack & deque",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/implement-stack-using-queues/",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-remove-all-adjacent-duplicates-in-string",
+    "title": "Remove All Adjacent Duplicates in String",
+    "group": "Stack & deque",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/"
+  },
+  {
     "id": "dsa-min-stack",
     "title": "Min Stack",
     "group": "Stack & deque",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/min-stack/"
+    "url": "https://leetcode.com/problems/min-stack/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-evaluate-reverse-polish-notation",
     "title": "Evaluate Reverse Polish Notation",
     "group": "Stack & deque",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/"
+    "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+    "sources": [
+      "neetcode150",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-daily-temperatures",
     "title": "Daily Temperatures",
     "group": "Stack & deque",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/daily-temperatures/"
+    "url": "https://leetcode.com/problems/daily-temperatures/",
+    "sources": [
+      "neetcode150"
+    ]
   },
   {
     "id": "dsa-asteroid-collision",
     "title": "Asteroid Collision",
     "group": "Stack & deque",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/asteroid-collision/"
+    "url": "https://leetcode.com/problems/asteroid-collision/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-car-fleet",
+    "title": "Car Fleet",
+    "group": "Stack & deque",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/car-fleet/",
+    "sources": [
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-next-greater-element-ii",
+    "title": "Next Greater Element - 2",
+    "group": "Stack & deque",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/next-greater-element-ii/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-online-stock-span",
+    "title": "Online Stock Span",
+    "group": "Stack & deque",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/online-stock-span/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-sum-of-subarray-minimums",
+    "title": "Sum of Subarray Minimums",
+    "group": "Stack & deque",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/sum-of-subarray-minimums/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-sum-of-subarray-ranges",
+    "title": "Sum of Subarray Ranges",
+    "group": "Stack & deque",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/sum-of-subarray-ranges/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-remove-k-digits",
+    "title": "Remove K Digits",
+    "group": "Stack & deque",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/remove-k-digits/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-find-the-celebrity",
+    "title": "Celebrity Problem",
+    "group": "Stack & deque",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/find-the-celebrity/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-decode-string",
+    "title": "Decode String",
+    "group": "Stack & deque",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/decode-string/"
   },
   {
     "id": "dsa-largest-rectangle-in-histogram",
     "title": "Largest Rectangle in Histogram",
     "group": "Stack & deque",
     "difficulty": "Hard",
-    "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/"
+    "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-maximal-rectangle",
+    "title": "Maximum Rectangles",
+    "group": "Stack & deque",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/maximal-rectangle/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-lfu-cache",
+    "title": "LFU Cache",
+    "group": "Stack & deque",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/lfu-cache/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-binary-search",
     "title": "Binary Search",
     "group": "Binary search",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/binary-search/"
+    "url": "https://leetcode.com/problems/binary-search/",
+    "sources": [
+      "neetcode150",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-search-insert-position",
     "title": "Search Insert Position",
     "group": "Binary search",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/search-insert-position/"
+    "url": "https://leetcode.com/problems/search-insert-position/",
+    "sources": [
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-first-bad-version",
@@ -312,168 +1046,600 @@
     "title": "Sqrt(x)",
     "group": "Binary search",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/sqrtx/"
+    "url": "https://leetcode.com/problems/sqrtx/",
+    "sources": [
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-search-a-2d-matrix",
     "title": "Search a 2D Matrix",
     "group": "Binary search",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/search-a-2d-matrix/"
+    "url": "https://leetcode.com/problems/search-a-2d-matrix/",
+    "sources": [
+      "neetcode150",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-find-minimum-in-rotated-sorted-array",
     "title": "Find Minimum in Rotated Sorted Array",
     "group": "Binary search",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/"
+    "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-search-in-rotated-sorted-array",
     "title": "Search in Rotated Sorted Array",
     "group": "Binary search",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/"
+    "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-koko-eating-bananas",
     "title": "Koko Eating Bananas",
     "group": "Binary search",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/koko-eating-bananas/"
+    "url": "https://leetcode.com/problems/koko-eating-bananas/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-time-based-key-value-store",
     "title": "Time Based Key-Value Store",
     "group": "Binary search",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/time-based-key-value-store/"
+    "url": "https://leetcode.com/problems/time-based-key-value-store/",
+    "sources": [
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-find-peak-element",
+    "title": "Find Peak Element",
+    "group": "Binary search",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/find-peak-element/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-search-in-rotated-sorted-array-ii",
+    "title": "Search In Rotated Sorted Array II",
+    "group": "Binary search",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/search-in-rotated-sorted-array-ii/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-single-element-in-a-sorted-array",
+    "title": "Single Element in a Sorted Array",
+    "group": "Binary search",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/single-element-in-a-sorted-array/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-search-a-2d-matrix-ii",
+    "title": "Search in 2D matrix - II",
+    "group": "Binary search",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/search-a-2d-matrix-ii/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-find-a-peak-element-ii",
+    "title": "Find Peak Element - II",
+    "group": "Binary search",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/find-a-peak-element-ii/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-find-nth-root-of-a-number",
+    "title": "Find Nth root of a number",
+    "group": "Binary search",
+    "difficulty": "Medium",
+    "url": "https://takeuforward.org/practice/dsa/find-nth-root-of-a-number",
+    "sources": [
+      "striver180"
+    ]
+  },
+  {
+    "id": "dsa-find-first-and-last-position-of-element-in-sorted-array",
+    "title": "Find First and Last Position of Element in Sorted Array",
+    "group": "Binary search",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/",
+    "sources": [
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-capacity-to-ship-packages-within-d-days",
+    "title": "Capacity to Ship Packages",
+    "group": "Binary search",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/",
+    "sources": [
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-gfg-allocate-minimum-number-of-pages0937",
+    "title": "Allocate Minimum Pages",
+    "group": "Binary search",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/allocate-minimum-number-of-pages0937/1",
+    "sources": [
+      "babbar"
+    ]
   },
   {
     "id": "dsa-median-of-two-sorted-arrays",
     "title": "Median of Two Sorted Arrays",
     "group": "Binary search",
     "difficulty": "Hard",
-    "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/"
+    "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-aggressive-cows",
+    "title": "Aggressive Cows",
+    "group": "Binary search",
+    "difficulty": "Hard",
+    "url": "https://www.geeksforgeeks.org/problems/aggressive-cows/1",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-split-array-largest-sum",
+    "title": "Split Array Largest Sum",
+    "group": "Binary search",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/split-array-largest-sum/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-median-of-a-row-wise-sorted-matrix",
+    "title": "Matrix Median",
+    "group": "Binary search",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/median-of-a-row-wise-sorted-matrix/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-kth-element-of-2-sorted-arrays",
+    "title": "Kth element of 2 sorted arrays",
+    "group": "Binary search",
+    "difficulty": "Hard",
+    "url": "https://www.geeksforgeeks.org/problems/k-th-element-of-two-sorted-array1317/1",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-gfg-median-in-a-row-wise-sorted-matrix1527",
+    "title": "Median in a Row-wise Sorted Matrix",
+    "group": "Binary search",
+    "difficulty": "Hard",
+    "url": "https://www.geeksforgeeks.org/problems/median-in-a-row-wise-sorted-matrix1527/1",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-gfg-the-painters-partition-problem1535",
+    "title": "Painter’s Partition",
+    "group": "Binary search",
+    "difficulty": "Hard",
+    "url": "https://www.geeksforgeeks.org/problems/the-painters-partition-problem1535/1",
+    "sources": [
+      "babbar"
+    ]
   },
   {
     "id": "dsa-reverse-linked-list",
     "title": "Reverse Linked List",
     "group": "Linked lists",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/reverse-linked-list/"
+    "url": "https://leetcode.com/problems/reverse-linked-list/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-merge-two-sorted-lists",
     "title": "Merge Two Sorted Lists",
     "group": "Linked lists",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/merge-two-sorted-lists/"
+    "url": "https://leetcode.com/problems/merge-two-sorted-lists/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-middle-of-the-linked-list",
     "title": "Middle of the Linked List",
     "group": "Linked lists",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/middle-of-the-linked-list/"
+    "url": "https://leetcode.com/problems/middle-of-the-linked-list/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-linked-list-cycle",
     "title": "Linked List Cycle",
     "group": "Linked lists",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/linked-list-cycle/"
+    "url": "https://leetcode.com/problems/linked-list-cycle/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-intersection-of-two-linked-lists",
     "title": "Intersection of Two Linked Lists",
     "group": "Linked lists",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/intersection-of-two-linked-lists/"
+    "url": "https://leetcode.com/problems/intersection-of-two-linked-lists/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-palindrome-linked-list",
+    "title": "Palindrome Linked List",
+    "group": "Linked lists",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/palindrome-linked-list/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-remove-duplicates-from-sorted-list",
+    "title": "Remove Duplicates From Sorted List",
+    "group": "Linked lists",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-list/",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-remove-linked-list-elements",
+    "title": "Remove Linked List Elements",
+    "group": "Linked lists",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/remove-linked-list-elements/"
   },
   {
     "id": "dsa-add-two-numbers",
     "title": "Add Two Numbers",
     "group": "Linked lists",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/add-two-numbers/"
+    "url": "https://leetcode.com/problems/add-two-numbers/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-remove-nth-node-from-end-of-list",
     "title": "Remove Nth Node From End of List",
     "group": "Linked lists",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/"
+    "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-reorder-list",
     "title": "Reorder List",
     "group": "Linked lists",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/reorder-list/"
+    "url": "https://leetcode.com/problems/reorder-list/",
+    "sources": [
+      "blind75",
+      "neetcode150"
+    ]
   },
   {
     "id": "dsa-copy-list-with-random-pointer",
     "title": "Copy List with Random Pointer",
     "group": "Linked lists",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/copy-list-with-random-pointer/"
+    "url": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-lru-cache",
     "title": "LRU Cache",
     "group": "Linked lists",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/lru-cache/"
+    "url": "https://leetcode.com/problems/lru-cache/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-find-the-duplicate-number",
+    "title": "Find The Duplicate Number",
+    "group": "Linked lists",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/find-the-duplicate-number/",
+    "sources": [
+      "neetcode150",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-linked-list-cycle-ii",
+    "title": "Find the starting point in LL",
+    "group": "Linked lists",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/linked-list-cycle-ii/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-length-of-loop-in-ll",
+    "title": "Length of loop in LL",
+    "group": "Linked lists",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/find-length-of-loop/1",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-sort-a-ll-of-0-s-1-s-and-2-s",
+    "title": "Sort a Linked List of 0's 1's and 2's",
+    "group": "Linked lists",
+    "difficulty": "Medium",
+    "url": "https://takeuforward.org/practice/dsa/sort-a-ll-of-0's-1's-and-2's",
+    "sources": [
+      "striver180",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-rotate-list",
+    "title": "Rotate List",
+    "group": "Linked lists",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/rotate-list/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-sort-list",
+    "title": "Sort List",
+    "group": "Linked lists",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/sort-list/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-odd-even-linked-list",
+    "title": "Odd Even Linked List",
+    "group": "Linked lists",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/odd-even-linked-list/",
+    "sources": [
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-gfg-add-1-to-a-number-represented-as-linked-list",
+    "title": "Add 1 to a Linked List Number",
+    "group": "Linked lists",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/add-1-to-a-number-represented-as-linked-list/1",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-gfg-flattening-a-linked-list",
+    "title": "Flattening a Linked List",
+    "group": "Linked lists",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/flattening-a-linked-list/1",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-design-circular-queue",
+    "title": "Design Circular Queue",
+    "group": "Linked lists",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/design-circular-queue/",
+    "sources": [
+      "babbar"
+    ]
   },
   {
     "id": "dsa-merge-k-sorted-lists",
     "title": "Merge k Sorted Lists",
     "group": "Linked lists",
     "difficulty": "Hard",
-    "url": "https://leetcode.com/problems/merge-k-sorted-lists/"
+    "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-reverse-nodes-in-k-group",
     "title": "Reverse Nodes in k-Group",
     "group": "Linked lists",
     "difficulty": "Hard",
-    "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/"
+    "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-maximum-depth-of-binary-tree",
     "title": "Maximum Depth of Binary Tree",
     "group": "Trees",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/"
+    "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-invert-binary-tree",
     "title": "Invert Binary Tree",
     "group": "Trees",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/invert-binary-tree/"
+    "url": "https://leetcode.com/problems/invert-binary-tree/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-same-tree",
     "title": "Same Tree",
     "group": "Trees",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/same-tree/"
+    "url": "https://leetcode.com/problems/same-tree/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-balanced-binary-tree",
     "title": "Balanced Binary Tree",
     "group": "Trees",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/balanced-binary-tree/"
+    "url": "https://leetcode.com/problems/balanced-binary-tree/",
+    "sources": [
+      "neetcode150",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-diameter-of-binary-tree",
     "title": "Diameter of Binary Tree",
     "group": "Trees",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/diameter-of-binary-tree/"
+    "url": "https://leetcode.com/problems/diameter-of-binary-tree/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-path-sum",
@@ -483,109 +1649,582 @@
     "url": "https://leetcode.com/problems/path-sum/"
   },
   {
+    "id": "dsa-subtree-of-another-tree",
+    "title": "Subtree of Another Tree",
+    "group": "Trees",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/subtree-of-another-tree/",
+    "sources": [
+      "blind75",
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-binary-tree-inorder-traversal",
+    "title": "Binary Tree Inorder Traversal",
+    "group": "Trees",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-binary-tree-preorder-traversal",
+    "title": "Binary Tree Preorder Traversal",
+    "group": "Trees",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/binary-tree-preorder-traversal/",
+    "sources": [
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-binary-tree-postorder-traversal",
+    "title": "Binary Tree Postorder Traversal",
+    "group": "Trees",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/binary-tree-postorder-traversal/",
+    "sources": [
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-symmetric-tree",
+    "title": "Symmetric Tree ",
+    "group": "Trees",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/symmetric-tree/",
+    "sources": [
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-convert-sorted-array-to-binary-search-tree",
+    "title": "Convert Sorted Array to Binary Search Tree",
+    "group": "Trees",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/"
+  },
+  {
     "id": "dsa-binary-tree-level-order-traversal",
     "title": "Binary Tree Level Order Traversal",
     "group": "Trees",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/"
+    "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-validate-binary-search-tree",
     "title": "Validate Binary Search Tree",
     "group": "Trees",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/validate-binary-search-tree/"
+    "url": "https://leetcode.com/problems/validate-binary-search-tree/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-kth-smallest-element-in-a-bst",
     "title": "Kth Smallest Element in a BST",
     "group": "Trees",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/"
+    "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-lowest-common-ancestor-of-a-binary-search-tree",
     "title": "Lowest Common Ancestor of a Binary Search Tree",
     "group": "Trees",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/"
+    "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-binary-tree-right-side-view",
     "title": "Binary Tree Right Side View",
     "group": "Trees",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/binary-tree-right-side-view/"
+    "url": "https://leetcode.com/problems/binary-tree-right-side-view/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-construct-binary-tree-from-preorder-and-inorder-traversal",
     "title": "Construct Binary Tree from Preorder and Inorder Traversal",
     "group": "Trees",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/"
+    "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-count-good-nodes-in-binary-tree",
+    "title": "Count Good Nodes In Binary Tree",
+    "group": "Trees",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/count-good-nodes-in-binary-tree/",
+    "sources": [
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-maximum-width-of-binary-tree",
+    "title": "Maximum Width of Binary Tree ",
+    "group": "Trees",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/maximum-width-of-binary-tree/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-top-view-of-bt",
+    "title": "Top View of BT",
+    "group": "Trees",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/top-view-of-binary-tree/1",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-print-root-to-leaf-path-in-bt",
+    "title": "Print root to leaf path in BT",
+    "group": "Trees",
+    "difficulty": "Medium",
+    "url": "https://takeuforward.org/practice/dsa/print-root-to-leaf-path-in-bt",
+    "sources": [
+      "striver180"
+    ]
+  },
+  {
+    "id": "dsa-boundary-of-binary-tree",
+    "title": "Boundary Traversal",
+    "group": "Trees",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/boundary-traversal-of-binary-tree/1",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-insert-into-a-binary-search-tree",
+    "title": "Insert into a Binary Search Tree",
+    "group": "Trees",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/insert-into-a-binary-search-tree/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-delete-node-in-a-bst",
+    "title": "Delete Node in a BST",
+    "group": "Trees",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/delete-node-in-a-bst/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-inorder-successor-in-bst",
+    "title": "Inorder successor and predecessor in BST",
+    "group": "Trees",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/inorder-successor-in-bst/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-construct-binary-search-tree-from-preorder-traversal",
+    "title": "Construct a BST from a preorder traversal",
+    "group": "Trees",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-two-sum-iv-input-is-a-bst",
+    "title": "Two sum in BST",
+    "group": "Trees",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/two-sum-iv-input-is-a-bst/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-binary-tree-zigzag-level-order-traversal",
+    "title": "Binary Tree Zigzag Level Order Traversal",
+    "group": "Trees",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",
+    "sources": [
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-gfg-bottom-view-of-binary-tree",
+    "title": "Bottom View of Binary Tree",
+    "group": "Trees",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/bottom-view-of-binary-tree/1",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-house-robber-iii",
+    "title": "House Robber III",
+    "group": "Trees",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/house-robber-iii/",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-gfg-kth-ancestor-in-a-tree",
+    "title": "Kth Ancestor in a Tree",
+    "group": "Trees",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/kth-ancestor-in-a-tree/1",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-find-duplicate-subtrees",
+    "title": "Find Duplicate Subtrees",
+    "group": "Trees",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/find-duplicate-subtrees/",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-path-sum-ii",
+    "title": "Path Sum II",
+    "group": "Trees",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/path-sum-ii/"
   },
   {
     "id": "dsa-binary-tree-maximum-path-sum",
     "title": "Binary Tree Maximum Path Sum",
     "group": "Trees",
     "difficulty": "Hard",
-    "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/"
+    "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-serialize-and-deserialize-binary-tree",
     "title": "Serialize and Deserialize Binary Tree",
     "group": "Trees",
     "difficulty": "Hard",
-    "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/"
+    "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-all-nodes-distance-k-in-binary-tree",
+    "title": "Print all nodes at a distance of K in BT",
+    "group": "Trees",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-minimum-time-taken-to-burn-the-bt-from-a-given-node",
+    "title": "Minimum time taken to burn the BT from a given Node",
+    "group": "Trees",
+    "difficulty": "Hard",
+    "url": "https://takeuforward.org/practice/dsa/minimum-time-taken-to-burn-the-bt-from-a-given-node",
+    "sources": [
+      "striver180"
+    ]
+  },
+  {
+    "id": "dsa-vertical-order-traversal-of-a-binary-tree",
+    "title": "Vertical Order Traversal",
+    "group": "Trees",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-lowest-common-ancestor-of-a-binary-tree",
+    "title": "Lowest Common Ancestor in BT",
+    "group": "Trees",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-recover-binary-search-tree",
+    "title": "Correct BST with two nodes swapped",
+    "group": "Trees",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/recover-binary-search-tree/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-largest-bst-subtree",
+    "title": "Largest BST in Binary Tree",
+    "group": "Trees",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/largest-bst-subtree/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-flatten-binary-tree-to-linked-list",
+    "title": "Flatten Binary Tree to Linked List",
+    "group": "Trees",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/flatten-binary-tree-to-linked-list/",
+    "sources": [
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-last-stone-weight",
     "title": "Last Stone Weight",
     "group": "Heaps & priority queues",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/last-stone-weight/"
+    "url": "https://leetcode.com/problems/last-stone-weight/",
+    "sources": [
+      "neetcode150"
+    ]
   },
   {
     "id": "dsa-kth-largest-element-in-a-stream",
     "title": "Kth Largest Element in a Stream",
     "group": "Heaps & priority queues",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/kth-largest-element-in-a-stream/"
+    "url": "https://leetcode.com/problems/kth-largest-element-in-a-stream/",
+    "sources": [
+      "neetcode150",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-kth-largest-element-in-an-array",
     "title": "Kth Largest Element in an Array",
     "group": "Heaps & priority queues",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/"
+    "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-k-closest-points-to-origin",
     "title": "K Closest Points to Origin",
     "group": "Heaps & priority queues",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/k-closest-points-to-origin/"
+    "url": "https://leetcode.com/problems/k-closest-points-to-origin/",
+    "sources": [
+      "neetcode150"
+    ]
   },
   {
     "id": "dsa-task-scheduler",
     "title": "Task Scheduler",
     "group": "Heaps & priority queues",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/task-scheduler/"
+    "url": "https://leetcode.com/problems/task-scheduler/",
+    "sources": [
+      "neetcode150",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-reorganize-string",
     "title": "Reorganize String",
     "group": "Heaps & priority queues",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/reorganize-string/"
+    "url": "https://leetcode.com/problems/reorganize-string/",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-design-twitter",
+    "title": "Design Twitter",
+    "group": "Heaps & priority queues",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/design-twitter/",
+    "sources": [
+      "neetcode150",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-heapify-algorithm",
+    "title": "Heapify Algorithm",
+    "group": "Heaps & priority queues",
+    "difficulty": "Medium",
+    "url": "https://takeuforward.org/practice/dsa/heapify-algorithm",
+    "sources": [
+      "striver180"
+    ]
+  },
+  {
+    "id": "dsa-build-heap-from-a-given-array",
+    "title": "Build heap from a given Array",
+    "group": "Heaps & priority queues",
+    "difficulty": "Medium",
+    "url": "https://takeuforward.org/practice/dsa/build-heap-from-a-given-array",
+    "sources": [
+      "striver180"
+    ]
+  },
+  {
+    "id": "dsa-implement-min-heap",
+    "title": "Implement Min Heap",
+    "group": "Heaps & priority queues",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/min-heap-implementation/1",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-sort-characters-by-frequency",
+    "title": "Sort Characters By Frequency",
+    "group": "Heaps & priority queues",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/sort-characters-by-frequency/",
+    "sources": [
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-gfg-minimum-cost-of-ropes-1587115620",
+    "title": "Minimum Cost of Ropes",
+    "group": "Heaps & priority queues",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/minimum-cost-of-ropes-1587115620/1",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-gfg-merge-k-sorted-arrays",
+    "title": "Merge K Sorted Arrays",
+    "group": "Heaps & priority queues",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/merge-k-sorted-arrays/1",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-kth-smallest-element-in-a-sorted-matrix",
+    "title": "Kth Smallest Element in a Sorted Matrix",
+    "group": "Heaps & priority queues",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/",
+    "sources": [
+      "babbar"
+    ]
   },
   {
     "id": "dsa-find-median-from-data-stream",
     "title": "Find Median from Data Stream",
     "group": "Heaps & priority queues",
     "difficulty": "Hard",
-    "url": "https://leetcode.com/problems/find-median-from-data-stream/"
+    "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-summary-ranges",
@@ -595,25 +2234,54 @@
     "url": "https://leetcode.com/problems/summary-ranges/"
   },
   {
+    "id": "dsa-meeting-rooms",
+    "title": "Meeting Rooms",
+    "group": "Intervals",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/meeting-rooms/",
+    "sources": [
+      "blind75",
+      "neetcode150"
+    ]
+  },
+  {
     "id": "dsa-merge-intervals",
     "title": "Merge Intervals",
     "group": "Intervals",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/merge-intervals/"
+    "url": "https://leetcode.com/problems/merge-intervals/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-insert-interval",
     "title": "Insert Interval",
     "group": "Intervals",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/insert-interval/"
+    "url": "https://leetcode.com/problems/insert-interval/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-non-overlapping-intervals",
     "title": "Non-overlapping Intervals",
     "group": "Intervals",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/non-overlapping-intervals/"
+    "url": "https://leetcode.com/problems/non-overlapping-intervals/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-minimum-number-of-arrows-to-burst-balloons",
@@ -630,11 +2298,49 @@
     "url": "https://leetcode.com/problems/interval-list-intersections/"
   },
   {
+    "id": "dsa-meeting-rooms-ii",
+    "title": "Meeting Rooms II",
+    "group": "Intervals",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/meeting-rooms-ii/",
+    "sources": [
+      "blind75",
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-gfg-minimum-platforms-1587115620",
+    "title": "Minimum Platforms",
+    "group": "Intervals",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/minimum-platforms-1587115620/1",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-remove-covered-intervals",
+    "title": "Remove Covered Intervals",
+    "group": "Intervals",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/remove-covered-intervals/"
+  },
+  {
+    "id": "dsa-car-pooling",
+    "title": "Car Pooling",
+    "group": "Intervals",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/car-pooling/"
+  },
+  {
     "id": "dsa-minimum-interval-to-include-each-query",
     "title": "Minimum Interval to Include Each Query",
     "group": "Intervals",
     "difficulty": "Hard",
-    "url": "https://leetcode.com/problems/minimum-interval-to-include-each-query/"
+    "url": "https://leetcode.com/problems/minimum-interval-to-include-each-query/",
+    "sources": [
+      "neetcode150"
+    ]
   },
   {
     "id": "dsa-binary-tree-paths",
@@ -648,63 +2354,213 @@
     "title": "Letter Combinations of a Phone Number",
     "group": "Backtracking",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/"
+    "url": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-subsets",
     "title": "Subsets",
     "group": "Backtracking",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/subsets/"
+    "url": "https://leetcode.com/problems/subsets/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-permutations",
     "title": "Permutations",
     "group": "Backtracking",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/permutations/"
+    "url": "https://leetcode.com/problems/permutations/",
+    "sources": [
+      "neetcode150"
+    ]
   },
   {
     "id": "dsa-combination-sum",
     "title": "Combination Sum",
     "group": "Backtracking",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/combination-sum/"
+    "url": "https://leetcode.com/problems/combination-sum/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-generate-parentheses",
     "title": "Generate Parentheses",
     "group": "Backtracking",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/generate-parentheses/"
+    "url": "https://leetcode.com/problems/generate-parentheses/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-palindrome-partitioning",
     "title": "Palindrome Partitioning",
     "group": "Backtracking",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/palindrome-partitioning/"
+    "url": "https://leetcode.com/problems/palindrome-partitioning/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-word-search",
     "title": "Word Search",
     "group": "Backtracking",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/word-search/"
+    "url": "https://leetcode.com/problems/word-search/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-subsets-ii",
+    "title": "Subsets II",
+    "group": "Backtracking",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/subsets-ii/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-combination-sum-ii",
+    "title": "Combination Sum II",
+    "group": "Backtracking",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/combination-sum-ii/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-restore-ip-addresses",
+    "title": "Restore IP Addresses",
+    "group": "Backtracking",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/restore-ip-addresses/",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-gfg-subset-sums2234",
+    "title": "Subset Sums",
+    "group": "Backtracking",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/subset-sums2234/1",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-gfg-rat-in-a-maze-problem",
+    "title": "Rat in a Maze",
+    "group": "Backtracking",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/rat-in-a-maze-problem/1",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-gfg-m-coloring-problem-1587115620",
+    "title": "M-Coloring Problem",
+    "group": "Backtracking",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/m-coloring-problem-1587115620/1",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-partition-to-k-equal-sum-subsets",
+    "title": "Partition to K Equal Sum Subsets",
+    "group": "Backtracking",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/partition-to-k-equal-sum-subsets/",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-combinations",
+    "title": "Combinations",
+    "group": "Backtracking",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/combinations/"
+  },
+  {
+    "id": "dsa-permutations-ii",
+    "title": "Permutations II",
+    "group": "Backtracking",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/permutations-ii/"
   },
   {
     "id": "dsa-n-queens",
     "title": "N-Queens",
     "group": "Backtracking",
     "difficulty": "Hard",
-    "url": "https://leetcode.com/problems/n-queens/"
+    "url": "https://leetcode.com/problems/n-queens/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-sudoku-solver",
+    "title": "Sudoku Solver",
+    "group": "Backtracking",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/sudoku-solver/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-implement-trie-prefix-tree",
     "title": "Implement Trie (Prefix Tree)",
     "group": "Tries",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/implement-trie-prefix-tree/"
+    "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-replace-words",
@@ -718,7 +2574,11 @@
     "title": "Design Add and Search Words Data Structure",
     "group": "Tries",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/"
+    "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+    "sources": [
+      "blind75",
+      "neetcode150"
+    ]
   },
   {
     "id": "dsa-map-sum-pairs",
@@ -728,18 +2588,82 @@
     "url": "https://leetcode.com/problems/map-sum-pairs/"
   },
   {
+    "id": "dsa-implement-trie-ii-prefix-tree",
+    "title": "Trie Implementation and Advanced Operations",
+    "group": "Tries",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/implement-trie-ii-prefix-tree/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-longest-word-with-all-prefixes",
+    "title": "Longest Word with All Prefixes",
+    "group": "Tries",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/longest-word-with-all-prefixes/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-maximum-xor-of-two-numbers-in-an-array",
+    "title": "Maximum XOR of two numbers in an array",
+    "group": "Tries",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
     "id": "dsa-word-search-ii",
     "title": "Word Search II",
     "group": "Tries",
     "difficulty": "Hard",
-    "url": "https://leetcode.com/problems/word-search-ii/"
+    "url": "https://leetcode.com/problems/word-search-ii/",
+    "sources": [
+      "blind75",
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-number-of-distinct-substrings-in-a-string",
+    "title": "Number of distinct substrings in a string",
+    "group": "Tries",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/number-of-distinct-substrings-in-a-string/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-maximum-xor-with-an-element-from-array",
+    "title": "Maximum Xor with an element from an array",
+    "group": "Tries",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/maximum-xor-with-an-element-from-array/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-flood-fill",
     "title": "Flood Fill",
     "group": "Graph traversal",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/flood-fill/"
+    "url": "https://leetcode.com/problems/flood-fill/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-find-if-path-exists-in-graph",
@@ -756,25 +2680,63 @@
     "url": "https://leetcode.com/problems/island-perimeter/"
   },
   {
+    "id": "dsa-gfg-bfs-traversal-of-graph",
+    "title": "BFS of Graph",
+    "group": "Graph traversal",
+    "difficulty": "Easy",
+    "url": "https://www.geeksforgeeks.org/problems/bfs-traversal-of-graph/1",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-gfg-depth-first-traversal-for-a-graph",
+    "title": "DFS of Graph",
+    "group": "Graph traversal",
+    "difficulty": "Easy",
+    "url": "https://www.geeksforgeeks.org/problems/depth-first-traversal-for-a-graph/1",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
     "id": "dsa-number-of-islands",
     "title": "Number of Islands",
     "group": "Graph traversal",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/number-of-islands/"
+    "url": "https://leetcode.com/problems/number-of-islands/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-clone-graph",
     "title": "Clone Graph",
     "group": "Graph traversal",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/clone-graph/"
+    "url": "https://leetcode.com/problems/clone-graph/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-rotting-oranges",
     "title": "Rotting Oranges",
     "group": "Graph traversal",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/rotting-oranges/"
+    "url": "https://leetcode.com/problems/rotting-oranges/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-keys-and-rooms",
@@ -788,28 +2750,136 @@
     "title": "Surrounded Regions",
     "group": "Graph traversal",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/surrounded-regions/"
+    "url": "https://leetcode.com/problems/surrounded-regions/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-pacific-atlantic-water-flow",
     "title": "Pacific Atlantic Water Flow",
     "group": "Graph traversal",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/pacific-atlantic-water-flow/"
+    "url": "https://leetcode.com/problems/pacific-atlantic-water-flow/",
+    "sources": [
+      "blind75",
+      "neetcode150"
+    ]
   },
   {
     "id": "dsa-is-graph-bipartite",
     "title": "Is Graph Bipartite?",
     "group": "Graph traversal",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/is-graph-bipartite/"
+    "url": "https://leetcode.com/problems/is-graph-bipartite/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-max-area-of-island",
+    "title": "Max Area of Island",
+    "group": "Graph traversal",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/max-area-of-island/",
+    "sources": [
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-walls-and-gates",
+    "title": "Walls And Gates",
+    "group": "Graph traversal",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/walls-and-gates/",
+    "sources": [
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-number-of-connected-components-in-an-undirected-graph",
+    "title": "Number of Connected Components In An Undirected Graph",
+    "group": "Graph traversal",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-graph-valid-tree",
+    "title": "Graph Valid Tree",
+    "group": "Graph traversal",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/graph-valid-tree/",
+    "sources": [
+      "blind75",
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-01-matrix",
+    "title": "01 Matrix",
+    "group": "Graph traversal",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/01-matrix/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-number-of-distinct-islands",
+    "title": "Number of distinct islands",
+    "group": "Graph traversal",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/number-of-distinct-islands/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-detect-a-cycle-in-an-undirected-graph",
+    "title": "Detect a cycle in an undirected graph",
+    "group": "Graph traversal",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-snakes-and-ladders",
+    "title": "Snakes And Ladders",
+    "group": "Graph traversal",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/snakes-and-ladders/",
+    "sources": [
+      "babbar"
+    ]
   },
   {
     "id": "dsa-word-ladder",
     "title": "Word Ladder",
     "group": "Graph traversal",
     "difficulty": "Hard",
-    "url": "https://leetcode.com/problems/word-ladder/"
+    "url": "https://leetcode.com/problems/word-ladder/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-find-the-town-judge",
@@ -823,77 +2893,338 @@
     "title": "Course Schedule",
     "group": "Graph ordering & connectivity",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/course-schedule/"
+    "url": "https://leetcode.com/problems/course-schedule/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-course-schedule-ii",
     "title": "Course Schedule II",
     "group": "Graph ordering & connectivity",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/course-schedule-ii/"
+    "url": "https://leetcode.com/problems/course-schedule-ii/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-number-of-provinces",
     "title": "Number of Provinces",
     "group": "Graph ordering & connectivity",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/number-of-provinces/"
+    "url": "https://leetcode.com/problems/number-of-provinces/",
+    "sources": [
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-redundant-connection",
     "title": "Redundant Connection",
     "group": "Graph ordering & connectivity",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/redundant-connection/"
+    "url": "https://leetcode.com/problems/redundant-connection/",
+    "sources": [
+      "neetcode150"
+    ]
   },
   {
     "id": "dsa-accounts-merge",
     "title": "Accounts Merge",
     "group": "Graph ordering & connectivity",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/accounts-merge/"
+    "url": "https://leetcode.com/problems/accounts-merge/",
+    "sources": [
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-min-cost-to-connect-all-points",
     "title": "Min Cost to Connect All Points",
     "group": "Graph ordering & connectivity",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/min-cost-to-connect-all-points/"
+    "url": "https://leetcode.com/problems/min-cost-to-connect-all-points/",
+    "sources": [
+      "neetcode150"
+    ]
   },
   {
     "id": "dsa-network-delay-time",
     "title": "Network Delay Time",
     "group": "Graph ordering & connectivity",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/network-delay-time/"
+    "url": "https://leetcode.com/problems/network-delay-time/",
+    "sources": [
+      "neetcode150",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-cheapest-flights-within-k-stops",
     "title": "Cheapest Flights Within K Stops",
     "group": "Graph ordering & connectivity",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/cheapest-flights-within-k-stops/"
+    "url": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-topological-sort-or-kahns-algorithm",
+    "title": "Topological sort or Kahn's algorithm",
+    "group": "Graph ordering & connectivity",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/topological-sort/1",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-shortest-path-in-undirected-graph-with-unit-weights",
+    "title": "Shortest path in undirected graph with unit weights",
+    "group": "Graph ordering & connectivity",
+    "difficulty": "Medium",
+    "url": "https://takeuforward.org/practice/dsa/shortest-path-in-undirected-graph-with-unit-weights",
+    "sources": [
+      "striver180"
+    ]
+  },
+  {
+    "id": "dsa-shortest-path-in-dag",
+    "title": "Shortest path in DAG",
+    "group": "Graph ordering & connectivity",
+    "difficulty": "Medium",
+    "url": "https://takeuforward.org/practice/dsa/shortest-path-in-dag",
+    "sources": [
+      "striver180"
+    ]
+  },
+  {
+    "id": "dsa-dijkstra-s-algorithm",
+    "title": "Dijkstra's algorithm",
+    "group": "Graph ordering & connectivity",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-path-with-minimum-effort",
+    "title": "Path with Minimum Effort",
+    "group": "Graph ordering & connectivity",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/path-with-minimum-effort/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-disjoint-set",
+    "title": "Disjoint Set",
+    "group": "Graph ordering & connectivity",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/disjoint-set-union-find/1",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-connecting-cities-with-minimum-cost",
+    "title": "Connecting Cities With Minimum Cost",
+    "group": "Graph ordering & connectivity",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/connecting-cities-with-minimum-cost/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-number-of-operations-to-make-network-connected",
+    "title": "Number of Operations to Make Network Connected",
+    "group": "Graph ordering & connectivity",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/number-of-operations-to-make-network-connected/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-shortest-path-in-binary-matrix",
+    "title": "Shortest Path in Binary Matrix",
+    "group": "Graph ordering & connectivity",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/shortest-path-in-binary-matrix/",
+    "sources": [
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-swim-in-rising-water",
     "title": "Swim in Rising Water",
     "group": "Graph ordering & connectivity",
     "difficulty": "Hard",
-    "url": "https://leetcode.com/problems/swim-in-rising-water/"
+    "url": "https://leetcode.com/problems/swim-in-rising-water/",
+    "sources": [
+      "neetcode150",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-reconstruct-itinerary",
+    "title": "Reconstruct Itinerary",
+    "group": "Graph ordering & connectivity",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/reconstruct-itinerary/",
+    "sources": [
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-alien-dictionary",
+    "title": "Alien Dictionary",
+    "group": "Graph ordering & connectivity",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/alien-dictionary/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-kosaraju-s-algorithm",
+    "title": "Kosaraju's algorithm",
+    "group": "Graph ordering & connectivity",
+    "difficulty": "Hard",
+    "url": "https://www.geeksforgeeks.org/problems/strongly-connected-components-kosarajus-algo/1",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-critical-connections-in-a-network",
+    "title": "Critical Connections in a Network",
+    "group": "Graph ordering & connectivity",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/critical-connections-in-a-network/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-articulation-point-in-graph",
+    "title": "Articulation point in graph",
+    "group": "Graph ordering & connectivity",
+    "difficulty": "Hard",
+    "url": "https://www.geeksforgeeks.org/problems/articulation-point-1/1",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-bellman-ford-algorithm",
+    "title": "Bellman ford algorithm",
+    "group": "Graph ordering & connectivity",
+    "difficulty": "Hard",
+    "url": "https://www.geeksforgeeks.org/problems/distance-from-the-source-bellman-ford-algorithm/1",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-floyd-warshall-algorithm",
+    "title": "Floyd warshall algorithm",
+    "group": "Graph ordering & connectivity",
+    "difficulty": "Hard",
+    "url": "https://www.geeksforgeeks.org/problems/implementing-floyd-warshall2042/1",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-word-ladder-ii",
+    "title": "Word ladder II",
+    "group": "Graph ordering & connectivity",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/word-ladder-ii/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-number-of-islands-ii",
+    "title": "Number of islands II",
+    "group": "Graph ordering & connectivity",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/number-of-islands-ii/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-making-a-large-island",
+    "title": "Making a large island",
+    "group": "Graph ordering & connectivity",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/making-a-large-island/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-climbing-stairs",
     "title": "Climbing Stairs",
     "group": "One-dimensional DP",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/climbing-stairs/"
+    "url": "https://leetcode.com/problems/climbing-stairs/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-min-cost-climbing-stairs",
     "title": "Min Cost Climbing Stairs",
     "group": "One-dimensional DP",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/min-cost-climbing-stairs/"
+    "url": "https://leetcode.com/problems/min-cost-climbing-stairs/",
+    "sources": [
+      "neetcode150"
+    ]
   },
   {
     "id": "dsa-n-th-tribonacci-number",
@@ -907,252 +3238,809 @@
     "title": "House Robber",
     "group": "One-dimensional DP",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/house-robber/"
+    "url": "https://leetcode.com/problems/house-robber/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-house-robber-ii",
     "title": "House Robber II",
     "group": "One-dimensional DP",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/house-robber-ii/"
+    "url": "https://leetcode.com/problems/house-robber-ii/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-coin-change",
     "title": "Coin Change",
     "group": "One-dimensional DP",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/coin-change/"
+    "url": "https://leetcode.com/problems/coin-change/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-decode-ways",
     "title": "Decode Ways",
     "group": "One-dimensional DP",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/decode-ways/"
+    "url": "https://leetcode.com/problems/decode-ways/",
+    "sources": [
+      "blind75",
+      "neetcode150"
+    ]
   },
   {
     "id": "dsa-word-break",
     "title": "Word Break",
     "group": "One-dimensional DP",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/word-break/"
+    "url": "https://leetcode.com/problems/word-break/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-longest-increasing-subsequence",
     "title": "Longest Increasing Subsequence",
     "group": "One-dimensional DP",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/longest-increasing-subsequence/"
+    "url": "https://leetcode.com/problems/longest-increasing-subsequence/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-maximum-product-subarray",
     "title": "Maximum Product Subarray",
     "group": "One-dimensional DP",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/maximum-product-subarray/"
+    "url": "https://leetcode.com/problems/maximum-product-subarray/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-partition-equal-subset-sum",
     "title": "Partition Equal Subset Sum",
     "group": "One-dimensional DP",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/partition-equal-subset-sum/"
+    "url": "https://leetcode.com/problems/partition-equal-subset-sum/",
+    "sources": [
+      "neetcode150",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-frog-jump-with-k-distances",
+    "title": "Frog jump with K distances",
+    "group": "One-dimensional DP",
+    "difficulty": "Medium",
+    "url": "https://takeuforward.org/practice/dsa/frog-jump-with-k-distances",
+    "sources": [
+      "striver180"
+    ]
+  },
+  {
+    "id": "dsa-ninja-s-training",
+    "title": "Ninja's training",
+    "group": "One-dimensional DP",
+    "difficulty": "Medium",
+    "url": "https://takeuforward.org/practice/dsa/ninja's-training",
+    "sources": [
+      "striver180"
+    ]
+  },
+  {
+    "id": "dsa-best-time-to-buy-and-sell-stock-with-transaction-fee",
+    "title": "Best Time to Buy and Sell Stock With Transaction Fee",
+    "group": "One-dimensional DP",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-perfect-squares",
+    "title": "Perfect Squares",
+    "group": "One-dimensional DP",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/perfect-squares/"
+  },
+  {
+    "id": "dsa-best-time-to-buy-and-sell-stock-iv",
+    "title": "Best Time to Buy and Sell Stock IV",
+    "group": "One-dimensional DP",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-pascals-triangle",
     "title": "Pascal's Triangle",
     "group": "Multidimensional DP",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/pascals-triangle/"
+    "url": "https://leetcode.com/problems/pascals-triangle/",
+    "sources": [
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-unique-paths",
     "title": "Unique Paths",
     "group": "Multidimensional DP",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/unique-paths/"
+    "url": "https://leetcode.com/problems/unique-paths/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-minimum-path-sum",
     "title": "Minimum Path Sum",
     "group": "Multidimensional DP",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/minimum-path-sum/"
+    "url": "https://leetcode.com/problems/minimum-path-sum/",
+    "sources": [
+      "babbar"
+    ]
   },
   {
     "id": "dsa-triangle",
     "title": "Triangle",
     "group": "Multidimensional DP",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/triangle/"
+    "url": "https://leetcode.com/problems/triangle/",
+    "sources": [
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-longest-common-subsequence",
     "title": "Longest Common Subsequence",
     "group": "Multidimensional DP",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/longest-common-subsequence/"
+    "url": "https://leetcode.com/problems/longest-common-subsequence/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-coin-change-ii",
     "title": "Coin Change II",
     "group": "Multidimensional DP",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/coin-change-ii/"
+    "url": "https://leetcode.com/problems/coin-change-ii/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-target-sum",
     "title": "Target Sum",
     "group": "Multidimensional DP",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/target-sum/"
+    "url": "https://leetcode.com/problems/target-sum/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-edit-distance",
     "title": "Edit Distance",
     "group": "Multidimensional DP",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/edit-distance/"
+    "url": "https://leetcode.com/problems/edit-distance/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-interleaving-string",
     "title": "Interleaving String",
     "group": "Multidimensional DP",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/interleaving-string/"
+    "url": "https://leetcode.com/problems/interleaving-string/",
+    "sources": [
+      "neetcode150",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-best-time-to-buy-and-sell-stock-with-cooldown",
+    "title": "Best Time to Buy And Sell Stock With Cooldown",
+    "group": "Multidimensional DP",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/",
+    "sources": [
+      "neetcode150",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-unique-paths-ii",
+    "title": "Unique Paths II",
+    "group": "Multidimensional DP",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/unique-paths-ii/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-0-and-1-knapsack",
+    "title": "0 and 1 Knapsack",
+    "group": "Multidimensional DP",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-last-stone-weight-ii",
+    "title": "Last Stone Weight II",
+    "group": "Multidimensional DP",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/last-stone-weight-ii/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-longest-common-substring",
+    "title": "Longest common substring",
+    "group": "Multidimensional DP",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/longest-common-substring1452/1",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-longest-palindromic-subsequence",
+    "title": "Longest Palindromic Subsequence",
+    "group": "Multidimensional DP",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/longest-palindromic-subsequence/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-number-of-longest-increasing-subsequence",
+    "title": "Number of Longest Increasing Subsequence",
+    "group": "Multidimensional DP",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/number-of-longest-increasing-subsequence/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-minimum-falling-path-sum",
+    "title": "Minimum Falling Path Sum",
+    "group": "Multidimensional DP",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/minimum-falling-path-sum/",
+    "sources": [
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-gfg-longest-repeating-subsequence2004",
+    "title": "Longest Repeating Subsequence",
+    "group": "Multidimensional DP",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/longest-repeating-subsequence2004/1",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-gfg-gold-mine-problem2608",
+    "title": "Gold Mine",
+    "group": "Multidimensional DP",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/gold-mine-problem2608/1",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-maximal-square",
+    "title": "Maximal Square",
+    "group": "Multidimensional DP",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/maximal-square/",
+    "sources": [
+      "babbar"
+    ]
   },
   {
     "id": "dsa-distinct-subsequences",
     "title": "Distinct Subsequences",
     "group": "Multidimensional DP",
     "difficulty": "Hard",
-    "url": "https://leetcode.com/problems/distinct-subsequences/"
+    "url": "https://leetcode.com/problems/distinct-subsequences/",
+    "sources": [
+      "neetcode150",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-burst-balloons",
     "title": "Burst Balloons",
     "group": "Multidimensional DP",
     "difficulty": "Hard",
-    "url": "https://leetcode.com/problems/burst-balloons/"
+    "url": "https://leetcode.com/problems/burst-balloons/",
+    "sources": [
+      "neetcode150",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-longest-increasing-path-in-a-matrix",
+    "title": "Longest Increasing Path In a Matrix",
+    "group": "Multidimensional DP",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/",
+    "sources": [
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-regular-expression-matching",
+    "title": "Regular Expression Matching",
+    "group": "Multidimensional DP",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/regular-expression-matching/",
+    "sources": [
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-wildcard-matching",
+    "title": "Wildcard matching",
+    "group": "Multidimensional DP",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/wildcard-matching/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-matrix-chain-multiplication",
+    "title": "Matrix chain multiplication",
+    "group": "Multidimensional DP",
+    "difficulty": "Hard",
+    "url": "https://takeuforward.org/practice/dsa/matrix-chain-multiplication",
+    "sources": [
+      "striver180",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-palindrome-partitioning-ii",
+    "title": "Palindrome partitioning II",
+    "group": "Multidimensional DP",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/palindrome-partitioning-ii/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-gfg-word-wrap1646",
+    "title": "Word Wrap",
+    "group": "Multidimensional DP",
+    "difficulty": "Hard",
+    "url": "https://www.geeksforgeeks.org/problems/word-wrap1646/1",
+    "sources": [
+      "babbar"
+    ]
   },
   {
     "id": "dsa-assign-cookies",
     "title": "Assign Cookies",
     "group": "Greedy",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/assign-cookies/"
+    "url": "https://leetcode.com/problems/assign-cookies/",
+    "sources": [
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-lemonade-change",
     "title": "Lemonade Change",
     "group": "Greedy",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/lemonade-change/"
+    "url": "https://leetcode.com/problems/lemonade-change/",
+    "sources": [
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-best-time-to-buy-and-sell-stock-ii",
     "title": "Best Time to Buy and Sell Stock II",
     "group": "Greedy",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/"
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",
+    "sources": [
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-maximum-subarray",
     "title": "Maximum Subarray",
     "group": "Greedy",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/maximum-subarray/"
+    "url": "https://leetcode.com/problems/maximum-subarray/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-jump-game",
     "title": "Jump Game",
     "group": "Greedy",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/jump-game/"
+    "url": "https://leetcode.com/problems/jump-game/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-jump-game-ii",
     "title": "Jump Game II",
     "group": "Greedy",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/jump-game-ii/"
+    "url": "https://leetcode.com/problems/jump-game-ii/",
+    "sources": [
+      "neetcode150",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-gas-station",
     "title": "Gas Station",
     "group": "Greedy",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/gas-station/"
+    "url": "https://leetcode.com/problems/gas-station/",
+    "sources": [
+      "neetcode150",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-partition-labels",
     "title": "Partition Labels",
     "group": "Greedy",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/partition-labels/"
+    "url": "https://leetcode.com/problems/partition-labels/",
+    "sources": [
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-hand-of-straights",
+    "title": "Hand of Straights",
+    "group": "Greedy",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/hand-of-straights/",
+    "sources": [
+      "neetcode150",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-merge-triplets-to-form-target-triplet",
+    "title": "Merge Triplets to Form Target Triplet",
+    "group": "Greedy",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/merge-triplets-to-form-target-triplet/",
+    "sources": [
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-valid-parenthesis-string",
+    "title": "Valid Parenthesis String",
+    "group": "Greedy",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/valid-parenthesis-string/",
+    "sources": [
+      "neetcode150",
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-n-meetings-in-one-room",
+    "title": "N meetings in one room",
+    "group": "Greedy",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/n-meetings-in-one-room-1587115620/1",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-divide-intervals-into-minimum-number-of-groups",
+    "title": "Minimum number of platforms required for a railway",
+    "group": "Greedy",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-job-sequencing-problem",
+    "title": "Job sequencing Problem",
+    "group": "Greedy",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/job-sequencing-problem-1587115620/1",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-gfg-minimize-the-heights3351",
+    "title": "Minimize the Heights II",
+    "group": "Greedy",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/minimize-the-heights3351/1",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-gfg-fractional-knapsack-1587115620",
+    "title": "Fractional Knapsack",
+    "group": "Greedy",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/fractional-knapsack-1587115620/1",
+    "sources": [
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-maximum-length-of-pair-chain",
+    "title": "Maximum Length of Pair Chain",
+    "group": "Greedy",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/maximum-length-of-pair-chain/",
+    "sources": [
+      "babbar"
+    ]
   },
   {
     "id": "dsa-candy",
     "title": "Candy",
     "group": "Greedy",
     "difficulty": "Hard",
-    "url": "https://leetcode.com/problems/candy/"
+    "url": "https://leetcode.com/problems/candy/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-single-number",
     "title": "Single Number",
     "group": "Bit manipulation",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/single-number/"
+    "url": "https://leetcode.com/problems/single-number/",
+    "sources": [
+      "neetcode150",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-number-of-1-bits",
     "title": "Number of 1 Bits",
     "group": "Bit manipulation",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/number-of-1-bits/"
+    "url": "https://leetcode.com/problems/number-of-1-bits/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-counting-bits",
     "title": "Counting Bits",
     "group": "Bit manipulation",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/counting-bits/"
+    "url": "https://leetcode.com/problems/counting-bits/",
+    "sources": [
+      "blind75",
+      "neetcode150"
+    ]
   },
   {
     "id": "dsa-missing-number",
     "title": "Missing Number",
     "group": "Bit manipulation",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/missing-number/"
+    "url": "https://leetcode.com/problems/missing-number/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-reverse-bits",
     "title": "Reverse Bits",
     "group": "Bit manipulation",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/reverse-bits/"
+    "url": "https://leetcode.com/problems/reverse-bits/",
+    "sources": [
+      "blind75",
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-power-of-two",
+    "title": "Power of Two",
+    "group": "Bit manipulation",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/power-of-two/",
+    "sources": [
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-hamming-distance",
+    "title": "Hamming Distance",
+    "group": "Bit manipulation",
+    "difficulty": "Easy",
+    "url": "https://leetcode.com/problems/hamming-distance/",
+    "sources": [
+      "babbar"
+    ]
   },
   {
     "id": "dsa-single-number-ii",
     "title": "Single Number II",
     "group": "Bit manipulation",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/single-number-ii/"
+    "url": "https://leetcode.com/problems/single-number-ii/",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-sum-of-two-integers",
     "title": "Sum of Two Integers",
     "group": "Bit manipulation",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/sum-of-two-integers/"
+    "url": "https://leetcode.com/problems/sum-of-two-integers/",
+    "sources": [
+      "blind75",
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-reverse-integer",
+    "title": "Reverse Integer",
+    "group": "Bit manipulation",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/reverse-integer/",
+    "sources": [
+      "neetcode150",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-find-the-repeating-and-missing-number",
+    "title": "Find the repeating and missing number",
+    "group": "Bit manipulation",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/find-missing-and-repeating2512/1",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
+  },
+  {
+    "id": "dsa-single-number-iii",
+    "title": "Single Number - III",
+    "group": "Bit manipulation",
+    "difficulty": "Hard",
+    "url": "https://leetcode.com/problems/single-number-iii/",
+    "sources": [
+      "striver180",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-plus-one",
     "title": "Plus One",
     "group": "Matrices & arithmetic",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/plus-one/"
+    "url": "https://leetcode.com/problems/plus-one/",
+    "sources": [
+      "neetcode150"
+    ]
   },
   {
     "id": "dsa-transpose-matrix",
@@ -1166,41 +4054,89 @@
     "title": "Happy Number",
     "group": "Matrices & arithmetic",
     "difficulty": "Easy",
-    "url": "https://leetcode.com/problems/happy-number/"
+    "url": "https://leetcode.com/problems/happy-number/",
+    "sources": [
+      "neetcode150"
+    ]
   },
   {
     "id": "dsa-spiral-matrix",
     "title": "Spiral Matrix",
     "group": "Matrices & arithmetic",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/spiral-matrix/"
+    "url": "https://leetcode.com/problems/spiral-matrix/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-rotate-image",
     "title": "Rotate Image",
     "group": "Matrices & arithmetic",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/rotate-image/"
+    "url": "https://leetcode.com/problems/rotate-image/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z",
+      "babbar"
+    ]
   },
   {
     "id": "dsa-set-matrix-zeroes",
     "title": "Set Matrix Zeroes",
     "group": "Matrices & arithmetic",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/set-matrix-zeroes/"
+    "url": "https://leetcode.com/problems/set-matrix-zeroes/",
+    "sources": [
+      "blind75",
+      "neetcode150",
+      "striverA2Z"
+    ]
   },
   {
     "id": "dsa-multiply-strings",
     "title": "Multiply Strings",
     "group": "Matrices & arithmetic",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/multiply-strings/"
+    "url": "https://leetcode.com/problems/multiply-strings/",
+    "sources": [
+      "neetcode150"
+    ]
   },
   {
     "id": "dsa-powx-n",
     "title": "Pow(x, n)",
     "group": "Matrices & arithmetic",
     "difficulty": "Medium",
-    "url": "https://leetcode.com/problems/powx-n/"
+    "url": "https://leetcode.com/problems/powx-n/",
+    "sources": [
+      "neetcode150",
+      "striverA2Z"
+    ]
+  },
+  {
+    "id": "dsa-detect-squares",
+    "title": "Detect Squares",
+    "group": "Matrices & arithmetic",
+    "difficulty": "Medium",
+    "url": "https://leetcode.com/problems/detect-squares/",
+    "sources": [
+      "neetcode150"
+    ]
+  },
+  {
+    "id": "dsa-print-all-primes-till-n",
+    "title": "Print all primes till N",
+    "group": "Matrices & arithmetic",
+    "difficulty": "Medium",
+    "url": "https://www.geeksforgeeks.org/problems/sieve-of-eratosthenes5242/1",
+    "sources": [
+      "striver180",
+      "striverA2Z"
+    ]
   }
 ]
