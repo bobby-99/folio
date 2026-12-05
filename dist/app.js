@@ -1,7 +1,7 @@
 import {problemSources, nextRoadTopic, roadOverview, roadResults, dsaOverview, dsaSources, dsaResults, dsaProblemRows} from './catalogue-view.js';
 import {codeBlock} from './markdown.js';
-import {defaults, entriesFor, isStudy, sessionId, sessionTitle, maxSessionTitle, limit, elapsed, suggestedMode, trackWork, validatePrefs} from './session-model.js';
-import {focusPage, analytics, focusReport, updateDial, settingsForm} from './focus-page.js';
+import {defaults, entriesFor, isStudy, sessionId, sessionTitle, maxSessionTitle, limit, elapsed, focusTimeline, suggestedMode, trackWork, validatePrefs} from './session-model.js';
+import {focusPage, analytics, focusReport, updateDial, settingsForm, timelineFields} from './focus-page.js';
 import {active, createClock, validateSessions, labels, dailyFocus} from './focus.js';
 import {timerPanel, clockValue, rhythm, curriculumNodes, leaves, searchTitles} from './study-view.js';
 import {icon} from './icons.js';
@@ -630,6 +630,13 @@ async function routeAction(el) {
       body.querySelector('[data-range="'+range+'"]').focus();
       break;
     }
+    case 'cycle-reset':
+      if (!active(clock.history)) {
+        state.settings.focus={...prefs(),cycleId:crypto.randomUUID()};
+        selectedMode='pomodoro';
+        save();paint();main.querySelector('[data-timer="start"]')?.focus();
+      }
+      break;
     case 'timer-settings':show(settingsForm(prefs()));break;
     case 'settings':settings();
     break;
@@ -843,14 +850,27 @@ document.addEventListener('input', ev => {
     refreshCodePreview();
   }
 });
+document.addEventListener('input', ev => {
+  const form=ev.target.form;
+  if (form?.id!=='focus-form' || ev.target.name!=='rounds' || !ev.target.validity.valid) return;
+  const rounds=Number(ev.target.value);
+  const old=[...form.querySelectorAll('#timeline-fields input')].map(input=>input.value);
+  const timeline=focusTimeline({...prefs(),rounds,timeline:undefined}).map((step,i)=>{
+    const prior=step.mode==='longBreak'? old.at(-1):i<old.length-1?old[i]:undefined;
+    return Number(prior) || step.minutes;
+  });
+  form.querySelector('#timeline-fields').innerHTML=timelineFields({...prefs(),rounds,timeline});
+});
 document.addEventListener('submit', ev => {
   if (ev.target.id === 'focus-form') {
     ev.preventDefault();
     const form=ev.target;
     if (!form.reportValidity()) return;
-    const values=Object.fromEntries(['pomodoro','break','longBreak','rounds'].map(k=>[k,Number(form.elements[k].value)]));
-    values.sound=form.elements.sound.checked;
-    state.settings.focus=validatePrefs(values);
+    const rounds=Number(form.elements.rounds.value);
+    const timeline=[...form.querySelectorAll('#timeline-fields input')].map(input=>Number(input.value));
+    const values={...prefs(), rounds, timeline, sound:form.elements.sound.checked,cycleId:crypto.randomUUID()};
+    try {state.settings.focus=validatePrefs(values);}
+    catch (err) {message(err.message);return;}
     if (!active(clock.history)) selectedMode=suggestedMode(clock.history,prefs());
     save();openAudio();sheet.close();paint();message('Timer settings saved');return;
   }

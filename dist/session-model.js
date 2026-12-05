@@ -14,6 +14,10 @@ export function validatePrefs(prefs) {
     if (!Number.isInteger(prefs?.[key]) || prefs[key] < 1 || prefs[key] > max) throw Error('Invalid timer settings.');
   }
   if (typeof prefs.sound !== 'boolean') throw Error('Invalid sound setting.');
+  if (prefs.cycleId !== undefined && !validCycleId(prefs.cycleId)) throw Error('Invalid timer cycle.');
+  if (prefs.timeline !== undefined && (!Array.isArray(prefs.timeline) || prefs.timeline.length !== prefs.rounds*2 ||
+      focusTimeline(prefs).some(({mode},index)=>!Number.isInteger(prefs.timeline[index]) ||
+        prefs.timeline[index]<1 || prefs.timeline[index]>timerMax[mode]))) throw Error('Invalid timeline durations.');
   return prefs;
 }
 
@@ -29,40 +33,40 @@ export function elapsedAt(session, now = Date.now()) {
   const ms = elapsed(session);
   return session.status === 'running' ? Math.min(limit(session), ms + Math.max(0, now-session.spans.at(-1)[1])) : ms;
 }
-// Use the start of an active session as the reference so a paused round can
-// resume after midnight. Idle cycles start fresh on the next local study day.
-function cycleDay(timestamp) {
-  const date = new Date(timestamp);
-  date.setHours(0, 0, 0, 0);
-  return date.getTime();
+export const timerMax = {pomodoro:180, break:60, longBreak:120};
+export const validCycleId = id => typeof id === 'string' && /^(default|[a-f0-9-]{36})$/.test(id);
+
+export function focusTimeline(prefs = defaults) {
+  return Array.from({length:prefs.rounds*2}, (_, index) => {
+    const mode = index%2===0 ? 'pomodoro' : index===prefs.rounds*2-1 ? 'longBreak' : 'break';
+    return {mode, minutes:prefs.timeline?.[index] ?? prefs[mode], round:Math.floor(index/2)+1};
+  });
 }
 
-function completedPomodoro(session) {
-  return session?.mode === 'pomodoro' && session.status === 'done' && elapsed(session) >= limit(session);
+function cycleIndex(book, prefs, now) {
+  const id = prefs.cycleId ?? 'default';
+  const timeline = focusTimeline(prefs);
+  const latest = book.findLast(session=>session.cycleId===id);
+  if (!latest || timeline[latest.cycleStep]?.mode!==latest.mode) return 0;
+  if (latest.status !== 'done') return latest.cycleStep;
+  const midnight = new Date(now);
+  midnight.setHours(0,0,0,0);
+  if (latest.spans.at(-1)[1] < midnight.getTime()) return 0;
+  const advance = latest.mode !== 'pomodoro' || elapsed(latest) >= limit(latest);
+  return (latest.cycleStep + Number(advance)) % timeline.length;
 }
 
-export function roundCount(book, now = Date.now()) {
-  const start = cycleDay(active(book)?.spans[0][0] ?? now);
-  let count = 0;
-  for (let i = book.length - 1; i >= 0; i--) {
-    const session = book[i];
-    if (session.spans[0][0] < start) break;
-    if (session.status !== 'done') continue;
-    if (session.mode === 'longBreak') break;
-    if (completedPomodoro(session)) count++;
-  }
-  return count;
-}
-
-export function pomodoroRound(book, prefs = defaults, now = Date.now()) {
-  return roundCount(book, now) % prefs.rounds + 1;
+export function plannedSession(book, mode, prefs = defaults, now = Date.now()) {
+  const timeline = focusTimeline(prefs);
+  let step = cycleIndex(book,prefs,now);
+  if (mode==='pomodoro' && step%2) step = (step+1)%timeline.length;
+  return timeline[step].mode === mode
+    ? {cycleId:prefs.cycleId ?? 'default', cycleStep:step, limitMs:timeline[step].minutes*60000}
+    : {};
 }
 
 export function suggestedMode(book, prefs = defaults, now = Date.now()) {
-  const latest = book.at(-1);
-  if (active(book)) return latest.mode;
-  if (!completedPomodoro(latest) || latest.spans.at(-1)[1] < cycleDay(now)) return 'pomodoro';
-  return pomodoroRound(book, prefs, latest.spans[0][0]) === 1 ? 'longBreak' : 'break';
+  return active(book)?.mode ?? focusTimeline(prefs)[cycleIndex(book,prefs,now)].mode;
 }
 export const workKinds = Object.freeze({backend:'Backend topic',ai:'AI topic',dsa:'DSA problem',questions:'Interview question',skill:'Roadmap skill',check:'Exit check',block:'Plan block',review:'Review'});
 // This log and the journal change are saved together. Rechecking replaces one

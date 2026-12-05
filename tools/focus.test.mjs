@@ -32,7 +32,7 @@ test('reject backup intervals that overlap or exceed their timer', () => {
   assert.throws(()=>validateSessions([{mode:'break',status:'done',spans:[[0,300001]]}]));
 });
 
-import {active, defaults, entriesFor, limit, pomodoroRound, roundCount, suggestedMode, trackWork, validatePrefs, validateWork} from '../dist/session-model.js';
+import {active, defaults, entriesFor, limit, plannedSession, suggestedMode, trackWork, validatePrefs, validateWork} from '../dist/session-model.js';
 import {createClock, FOCUS_KEY} from '../dist/focus.js';
 import {clockValue} from '../dist/study-view.js';
 import {validate, initial} from '../dist/engine.js';
@@ -60,16 +60,29 @@ test('round deadline, paused time and both break types never earn new work credi
     assert.deepEqual(entriesFor(journal,s),[]);
   }
 });
-test('finishing early saves time without incrementing the Pomodoro cycle',()=>{
-  const done=(mode,ms)=>({mode,status:'done',limitMs:60000,spans:[[1000,1000+ms]]});
-  const prefs={...defaults,rounds:2};
-  const book=[done('pomodoro',10000),done('pomodoro',60000)];
-  assert.equal(suggestedMode(book,prefs,120000),'break');
-  book.push(done('break',60000),done('pomodoro',60000));
-  assert.equal(suggestedMode(book,prefs,120000),'longBreak');
-  book.push(done('longBreak',60000));
-  assert.equal(roundCount(book,120000),0);
-  assert.equal(suggestedMode(book,prefs,120000),'pomodoro');
+test('custom cycles start fresh with legacy history and follow their own saved timeline',()=>{
+  const now=new Date(2026,11,5,10).getTime();
+  const prefs={...defaults,rounds:2,timeline:[1,2,3,4]};
+  const legacy={mode:'pomodoro',status:'done',limitMs:60000,spans:[[now-60000,now]]};
+  const book=[legacy];
+  const next=(mode,time)=>plannedSession(book,mode,prefs,time);
+  assert.equal(suggestedMode(book,prefs,now),'pomodoro');
+  assert.equal(next('pomodoro',now).cycleStep,0);
+  book.push({...legacy,...next('pomodoro',now),spans:[[now,now+10000]]});
+  assert.equal(next('pomodoro',now+10000).cycleStep,0);
+  book.push({...legacy,...next('pomodoro',now+10000),spans:[[now+10000,now+70000]]});
+  assert.equal(suggestedMode(book,prefs,now+70000),'break');
+  assert.equal(next('break',now+70000).limitMs,120000);
+  assert.equal(next('pomodoro',now+70000).cycleStep,2);
+  book.push({mode:'break',status:'done',...next('break',now+70000),spans:[[now+70000,now+190000]]});
+  assert.equal(next('pomodoro',now+190000).limitMs,180000);
+  book.push({...legacy,...next('pomodoro',now+190000),spans:[[now+190000,now+370000]]});
+  assert.equal(suggestedMode(book,prefs,now+370000),'longBreak');
+  assert.equal(next('longBreak',now+370000).limitMs,240000);
+  assert.equal(next('pomodoro',now+370000).cycleStep,0);
+  assert.equal(suggestedMode(book,{...prefs,cycleId:'e460a782-1c00-4ce0-a8bd-318e46bd1205'},now+370000),'pomodoro');
+  assert.equal(next('pomodoro',now+86400000).cycleStep,0);
+  assert.throws(()=>validatePrefs({...prefs,timeline:[1,65,3,4]}));
 });
 test('saved duration is independent of edits to the next session and legacy backups load',()=>{
   const prefs={...defaults,pomodoro:45};
@@ -134,34 +147,17 @@ test('real controller survives pause, reload, resume, expiration and JSON restor
   assert.deepEqual(errors,[]);
 });
 
-test('older history and skipped long breaks cannot pin new sessions to the last round', () => {
-  const day1 = new Date(2026, 11, 4, 9).getTime();
-  const day2 = new Date(2026, 11, 5, 9).getTime();
-  const prefs = {...defaults, rounds:2};
-  const done = (start, mode='pomodoro') => ({mode,status:'done',limitMs:60000,spans:[[start,start+60000]]});
-  const book = [done(day1),done(day1+60000),done(day1+120000)];
-  assert.equal(pomodoroRound(book,prefs,day2),1);
-  assert.equal(suggestedMode(book,prefs,day2),'pomodoro');
-  book.push(done(day2),done(day2+60000));
-  assert.equal(suggestedMode(book,prefs,day2+120000),'longBreak');
-  assert.equal(pomodoroRound(book,prefs,day2+120000),1);
-  book.push(done(day2+120000));
-  assert.equal(pomodoroRound(book,prefs,day2+180000),2);
-  assert.equal(suggestedMode(book,prefs,day2+180000),'break');
-  book.push({...done(day2+180000,'longBreak'),spans:[[day2+180000,day2+181000]]});
-  assert.equal(pomodoroRound(book,prefs,day2+181000),1);
-});
-
-test('a paused session resumes its existing round across midnight', () => {
-  const night = new Date(2026, 11, 4, 23, 55).getTime();
-  const morning = new Date(2026, 11, 5, 9).getTime();
-  const book = [
-    {mode:'pomodoro',status:'done',limitMs:60000,spans:[[night,night+60000]]},
-    {mode:'pomodoro',status:'paused',limitMs:60000,spans:[[night+90000,night+95000]]}
-  ];
-  assert.equal(pomodoroRound(book,defaults,morning),2);
-  assert.equal(suggestedMode(book,defaults,morning),'pomodoro');
-  book[1].spans.push([morning,morning+55000]);
-  book[1].status='done';
-  assert.equal(suggestedMode(book,{...defaults,rounds:2},morning+55000),'longBreak');
+test('an active round survives a reload and a change of day',()=>{
+  const night=new Date(2026,11,4,23,55).getTime();
+  const morning=new Date(2026,11,5,9).getTime();
+  const prefs={...defaults,rounds:2};
+  const book=[{mode:'pomodoro',status:'paused',cycleId:'default',cycleStep:2,limitMs:60000,spans:[[night,night+5000]]}];
+  const restored=validateSessions(JSON.parse(JSON.stringify(book)));
+  assert.equal(plannedSession(restored,'pomodoro',prefs,morning).cycleStep,2);
+  assert.equal(suggestedMode(restored,prefs,morning),'pomodoro');
+  restored[0].spans.push([morning,morning+55000]);
+  restored[0].status='done';
+  assert.equal(suggestedMode(restored,prefs,morning+55000),'longBreak');
+  restored.push({mode:'longBreak',status:'done',cycleId:'default',cycleStep:3,limitMs:60000,spans:[[morning+55000,morning+56000]]});
+  assert.equal(plannedSession(restored,'pomodoro',prefs,morning+56000).cycleStep,0);
 });

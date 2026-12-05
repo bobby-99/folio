@@ -1804,3 +1804,11 @@ input[type=checkbox]:checked { background-color:var(--azure);color:white;color-s
   .practice-row .tracker-check input { appearance:auto; }
   .practice-row .tracker-check input:checked::after { content:none; }
 }
+
+.focus-timeline { width:100%; max-width:36rem; margin:1.5rem auto 0; text-align:left; }
+.focus-timeline .studio-section-heading { gap:.65rem; flex-wrap:wrap; }
+.focus-timeline h2 { font-size:1.25rem; }
+.focus-timeline ol { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr)); gap:.45rem; list-style:none; padding:0; margin:.7rem 0 0; }
+.focus-timeline li { display:grid; gap:.15rem; padding:.55rem .65rem; border:1px solid var(--line); border-radius:.55rem; font-size:.85rem; }
+.focus-timeline li span { color:var(--muted); }
+.focus-timeline li[aria-current=step] { background:var(--blue-soft); border-color:var(--ring); color:var(--blue); }

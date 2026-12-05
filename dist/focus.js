@@ -1,4 +1,4 @@
-import {active, elapsed, duration, limit, defaults, labels, updateClock, isStudy, maxSessionTitle, sessionId} from './session-model.js';
+import {active, elapsed, duration, limit, defaults, labels, updateClock, isStudy, maxSessionTitle, sessionId, plannedSession, validCycleId} from './session-model.js';
 export {active, elapsed, labels, updateClock} from './session-model.js';
 export const FOCUS_KEY = 'folio-focus-v1';
 export function validateSessions(book) {
@@ -15,6 +15,11 @@ export function validateSessions(book) {
     if (session.id !== undefined) {
       if (typeof session.id !== 'string' || !/^[a-f0-9-]{36}$/.test(session.id) || ids.has(session.id)) throw Error('Invalid session ID.');
       ids.add(session.id);
+    }
+    if (session.cycleId !== undefined || session.cycleStep !== undefined) {
+      if (!validCycleId(session.cycleId) || !Number.isInteger(session.cycleStep) ||
+          session.cycleStep < 0 || session.cycleStep > 23 || session.mode === 'free' ||
+          (session.cycleStep%2===0) !== (session.mode==='pomodoro')) throw Error('Invalid focus cycle step.');
     }
     const maxMinutes = {pomodoro:180, break:60, longBreak:120}[session.mode];
     if (session.limitMs !== undefined && (!maxMinutes || !Number.isInteger(session.limitMs) || session.limitMs < 60000 ||
@@ -98,7 +103,7 @@ export function createClock(onChange, onError) {
       } else if (command === 'start' && !session && Object.hasOwn(labels, mode)) {
         const length = duration(mode,prefs);
         const name = isStudy(mode) ? title.replace(/[\r\n]+/g, ' ').trim().slice(0,maxSessionTitle).trimEnd() : '';
-        history.push({id:crypto.randomUUID(), mode, ...(name ? {title:name} : {}), ...(Number.isFinite(length) ? {limitMs:length} : {}), status:'running', spans:[[now,now]]});
+        history.push({id:crypto.randomUUID(), mode, ...(name ? {title:name} : {}), ...(Number.isFinite(length) ? {limitMs:length} : {}), status:'running', spans:[[now,now]], ...plannedSession(history,mode,prefs,now)});
       } else if (command === 'resume' && session?.status === 'paused') {
         session.spans.push([now, now]); session.status = 'running';
       } else if (session && (command === 'pause' || command === 'finish')) {

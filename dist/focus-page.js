@@ -1,5 +1,5 @@
 import {day, ahead, nice, escape as e} from './engine.js';
-import {active, defaults, duration, limit, elapsed, elapsedAt, entriesFor, isStudy, labels, pomodoroRound, sessionId, workKinds, maxSessionTitle, sessionTitle} from './session-model.js';
+import {active, defaults, duration, limit, elapsed, elapsedAt, entriesFor, isStudy, labels, focusTimeline, plannedSession, timerMax, sessionId, workKinds, maxSessionTitle, sessionTitle} from './session-model.js';
 import {dailyFocus} from './focus.js';
 import {clockValue, face, minutes} from './study-view.js';
 import {icon} from './icons.js';
@@ -23,7 +23,15 @@ export function updateDial(s) {
 }
 function timer(clock,selected,prefs,draftTitle) {
   const s=active(clock.history), mode=s?.mode||selected, foreign=s?.status==='running'&&!clock.owns;
-  const running=s?.status==='running', study=isStudy(mode), round=pomodoroRound(clock.history,prefs);
+  const running=s?.status==='running', study=isStudy(mode);
+  const planned = plannedSession(clock.history,mode,prefs);
+  const steps = focusTimeline(prefs);
+  const step = s ? (s.cycleId===(prefs.cycleId??'default') ? s.cycleStep : undefined) : planned.cycleStep;
+  const minutes = (s?limit(s):planned.limitMs??duration(mode,prefs))/60000;
+  const display = clockValue(s,selected,{...prefs,[mode]:minutes});
+  const track = steps.map(({mode:key,minutes:length,round},index)=>
+    '<li '+(index===step?'aria-current="step"':'')+'><strong>'+(key==='pomodoro'?'Round '+round:labels[key])
+    +'</strong><span>'+length+' min</span></li>').join('');
   const controls = foreign ? '<p class="other-clock">Timer controls are open in another tab.</p>' : s
     ? (running?ctl('pause','Pause',true):ctl('resume','Resume',true))+ctl('finish',study?'Finish session':'End break')
     : ctl('start',study?'Start focus':'Start break',true);
@@ -33,10 +41,13 @@ function timer(clock,selected,prefs,draftTitle) {
   return '<section class="desk-timer"><div class="mode-bar" role="group" aria-label="Timer mode">'+Object.entries(labels).map(([key,label])=>
     '<button type="button" data-mode="'+key+'" aria-pressed="'+(mode===key)+'" '+(s&&mode!==key?'disabled':'')+'>'+label+'</button>').join('')+
     '</div><div class="dial" style="--sweep:'+pct(s,Date.now(),mode)+'%"><div class="dial-inner"><span class="dial-status">'+
-    (s?running?'In progress':'Paused':'Ready')+'</span><span id="clock-value" class="'+(clockValue(s,selected,prefs).length>5?'long-time':'')+'" role="timer">'+clockValue(s,selected,prefs)+'</span><span class="dial-label">'+
-    (mode==='free'?'Counting up':(s?limit(s):duration(mode,prefs))/60000+' minute '+(study?'focus':'break'))+
+    (s?running?'In progress':'Paused':'Ready')+'</span><span id="clock-value" class="'+(display.length>5?'long-time':'')+'" role="timer">'+display+'</span><span class="dial-label">'+
+    (mode==='free'?'Counting up':minutes+' minute '+(study?'focus':'break'))+
     '</span></div></div>'+title+'<div class="studio-controls">'+controls+'</div>'+
-    '<div class="cycle-line">'+(mode==='free'?'Open timer · finish when you’re ready':mode==='longBreak'?'Long break · your next focus starts a new cycle':mode==='break'?'Short break · resume with another focus session':'Round '+round+' of '+prefs.rounds+' · '+(round===prefs.rounds?prefs.longBreak+' min long':prefs.break+' min short')+' break next')+'</div></section>';
+    '<div class="focus-timeline"><div class="studio-section-heading"><div><h2>Timeline</h2>'
+    +(step===undefined?'':'<small>'+(mode==='pomodoro'?'Round '+steps[step].round+' of '+prefs.rounds:labels[mode])+'</small>')+'</div>'
+    +'<button class="btn secondary" type="button" data-act="cycle-reset" '+(s?'disabled':'')+'>Start new cycle</button></div>'
+    +'<ol aria-label="Pomodoro timeline">'+track+'</ol></div></section>';
 }
 function workList(work) {
   return '<ul class="work-list">'+work.map(v=>'<li><span class="work-check">'+icon('check',12)+'</span><button data-act="item" data-id="'+e(v.itemId)+'"><strong>'+e(v.title)+'</strong><small>'+e(workKinds[v.kind])+' · '+e(time(v.at))+'</small></button></li>').join('')+'</ul>';
@@ -84,8 +95,17 @@ export function focusPage(clock,state,selected,plan,data,filter,count,selectedDa
   return '<div class="studio"><div class="studio-intro"><div><div class="eyebrow">'+icon('clock',15)+e(nice(day(),{weekday:'long',month:'long',day:'numeric'}))+'</div><h1>Focus</h1></div><button class="btn secondary" data-act="timer-settings">'+icon('settings',16)+'Timer settings</button></div>'+
     '<div class="studio-grid">'+timer(clock,selected,prefs,draftTitle)+'<aside>'+workPane(clock,state,plan,data)+analytics(clock,state,selectedDay)+'</aside></div>'+historyPanel(clock,state,filter,count)+'</div>';
 }
+export function timelineFields(prefs) {
+  return focusTimeline(prefs).map(({mode,minutes,round},index)=>'<label>'
+    +(mode==='pomodoro'?'Round '+round+' focus':mode==='break'?'Break after round '+round:'Long break')
+    +'<input name="step-'+index+'" type="number" min="1" max="'+timerMax[mode]+'" value="'+minutes+'" required></label>').join('');
+}
 export function settingsForm(prefs) {
-  return '<h2 id="dialog-title">Timer settings</h2><p class="section-note">Saved lengths apply to your next session.</p><form id="focus-form"><div class="focus-inputs">'+[['pomodoro','Focus minutes',180],['break','Short break minutes',60],['longBreak','Long break minutes',120],['rounds','Rounds before a long break',12]].map(([k,l,m])=>'<label>'+l+'<input name="'+k+'" type="number" min="1" max="'+m+'" step="1" required value="'+prefs[k]+'"></label>').join('')+'</div><label class="flagline"><input type="checkbox" name="sound" '+(prefs.sound?'checked':'')+'>Play a chime when the timer ends</label><button type="submit" class="btn primary">Save timer settings</button></form>';
+  return '<h2 id="dialog-title">Timer settings</h2><p class="section-note">Set the number of rounds and each step’s length in minutes. Saving starts a fresh cycle after any active timer.</p>'
+    +'<form id="focus-form"><div class="focus-inputs"><label>Rounds<input name="rounds" type="number" min="1" max="12" required value="'+prefs.rounds+'"></label></div>'
+    +'<h3>Timeline durations</h3><div class="focus-inputs" id="timeline-fields">'+timelineFields(prefs)+'</div>'
+    +'<label class="flagline"><input type="checkbox" name="sound" '+(prefs.sound?'checked':'')+'>Play a chime when the timer ends</label>'
+    +'<button type="submit" class="btn primary">Save timer settings</button></form>';
 }
 
 export function focusReport(clock,journal,range=7,now=new Date()) {
