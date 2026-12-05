@@ -2,12 +2,11 @@
 
 A browser-local study journal for backend engineering, DSA, and interview prep.
 
-[Open Folio](https://bobby-99.github.io/folio/) · [Project documentation](docs/PROJECT.md)
-
 ## What you can do
 
 - **Plan** your day with study, practice, and recall blocks.
-- **Focus** with a named Pomodoro or open timer, then review your session history and study analytics.
+- **Learn** Core Java under the Learn tab, with Java 21 examples, output checks and practice tasks.
+- **Focus** with an editable Pomodoro cycle, live progress bar or open timer.
 - **Practice** with backend and AI roadmaps, a DSA tracker, and an interview question bank.
 - **Revise** with spaced repetition, Markdown notes, and saved solutions.
 

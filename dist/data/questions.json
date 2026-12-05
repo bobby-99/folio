@@ -1552,7 +1552,7 @@
     "id": "q-behavior-02",
     "group": "Behavioral",
     "title": "Describe a project where your contribution was smaller than the final product suggests.",
-    "answer": "My finance project involved substantial AI assistance. I would describe which parts I implemented, which parts were suggested, and which I can now explain or rebuild independently.",
+    "answer": "Describe the part you owned, what you received from teammates or tools, and how you verified the resulting behavior. Use a concrete example you can explain.",
     "deeper": "Pick one actual endpoint and trace its input, business rule and database effect. If you cannot explain a section, identify it directly. Only claim a later independent rebuild once you have done it and can show the change.",
     "difficulty": "Medium",
     "tags": [
@@ -1732,7 +1732,7 @@
     "id": "q-hr-01",
     "group": "HR",
     "title": "Tell me about yourself in one minute.",
-    "answer": "I’m a B.Tech graduate in AI and ML. I started programming in Python, moved to Java, and am preparing for backend roles through Java and PostgreSQL practice. My next milestone is a Spring Boot service I can build and explain independently.",
+    "answer": "Give a brief introduction, describe one relevant skill or project, and explain what you want to do in this role. Choose details you can support with examples.",
     "deeper": "For a particular opening, finish with one responsibility from its description and your strongest relevant example. Update the project sentence as your work progresses. Rehearse aloud and leave room for follow-up.",
     "difficulty": "Easy",
     "tags": [
@@ -1743,8 +1743,8 @@
   {
     "id": "q-hr-02",
     "group": "HR",
-    "title": "Why backend engineering after an AI and ML degree?",
-    "answer": "Working with Java and SQL gave me a concrete direction. I want to learn how requests become reliable database changes and how to test that behavior. Backend skills also apply to serving models and retrieving data for AI features.",
+    "title": "Why are you interested in backend engineering?",
+    "answer": "Name the work that drew you to backend engineering. Connect a specific example, such as designing a data model or testing an API, to what the role involves.",
     "deeper": "Pick one area you can discuss immediately, such as how a join handles missing rows. If the job includes AI, connect your backend goal to one actual responsibility in the posting.",
     "difficulty": "Easy",
     "tags": [
@@ -1768,7 +1768,7 @@
     "id": "q-hr-04",
     "group": "HR",
     "title": "Why should we consider you for a fresher role?",
-    "answer": "My starting strengths are Java fundamentals, PostgreSQL practice and a willingness to show how I reach an answer. I’m looking for junior backend work where I can build small, testable features and learn from code review.",
+    "answer": "Choose two strengths relevant to the role and support them with an example of what you built, tested or improved.",
     "deeper": "Strengthen this with one current piece of evidence. A query you can write during the interview or a tested endpoint you can run is more convincing than a list of technologies.",
     "difficulty": "Easy",
     "tags": [
@@ -1780,7 +1780,7 @@
     "id": "q-hr-05",
     "group": "HR",
     "title": "What is one development area you are actively working on?",
-    "answer": "SQL syntax under time pressure is a current development area for me. I’m working on writing grouped queries from memory and checking the result on small datasets, especially when conditions belong in HAVING.",
+    "answer": "Name one skill you are improving, describe an exercise you do to practice it, and show how you measure progress.",
     "deeper": "If asked for progress, give your most recent actual result. For example, explain why a department count filter follows grouping, then write the query on the spot.",
     "difficulty": "Easy",
     "tags": [
@@ -1792,7 +1792,7 @@
     "id": "q-hr-06",
     "group": "HR",
     "title": "Why are you still applying after receiving an offer?",
-    "answer": "I received a TCS Digital offer and, as of my latest update, was awaiting a joining date. I’m continuing my preparation and considering roles that fit my interest in backend development.",
+    "answer": "Explain your current commitments honestly, then describe the fit you are looking for and what interests you in this role.",
     "deeper": "Confirm the current offer and joining status before each interview. Answer questions about any commitments plainly, and describe why this particular role interests you on its own terms.",
     "difficulty": "Medium",
     "tags": [
@@ -1804,7 +1804,7 @@
     "id": "q-hr-07",
     "group": "HR",
     "title": "How have you used the time since graduation?",
-    "answer": "I’ve been practicing Java and SQL and identifying the areas where I need independent hands-on experience. My current plan progresses from PostgreSQL to Java revision and then Spring Boot project work.",
+    "answer": "Summarize how you used the time and give one concrete example of a skill you practiced or a project you can demonstrate.",
     "deeper": "Add dates and one demonstrable exercise from your own records. Distinguish courses, personal study and paid employment clearly. Present a project as planned, in progress or completed according to its actual state.",
     "difficulty": "Medium",
     "tags": [
@@ -1852,7 +1852,7 @@
     "id": "q-hr-11",
     "group": "HR",
     "title": "Where do you want to be in three years?",
-    "answer": "I want to be able to own a backend feature from requirements through deployment, explain its data model, and diagnose it in production. Over time I’d like to apply that foundation to AI-backed services as well.",
+    "answer": "Describe a realistic increase in responsibility and the skills you need to get there. Relate that growth to the role you are applying for.",
     "deeper": "Describe the next two capabilities you need, such as writing integration tests and tracing a slow query. Adjust the answer to the engineering path of the role you are interviewing for.",
     "difficulty": "Easy",
     "tags": [
@@ -1864,7 +1864,7 @@
     "id": "q-hr-12",
     "group": "HR",
     "title": "How would you describe your use of AI in a project?",
-    "answer": "I used AI substantially on a finance project. I would identify the parts where I used it, show what I verified myself, and talk through the behavior I understand today.",
+    "answer": "Explain where you used AI, how you verified its output, and which decisions you owned. Pick an example you can reproduce or explain in detail.",
     "deeper": "Prepare one honest walkthrough before an interview. If you independently rebuild a feature later, keep the commit and tests. Distinguish assisted development, personal understanding and independently verified work.",
     "difficulty": "Medium",
     "tags": [

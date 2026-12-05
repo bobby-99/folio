@@ -12,6 +12,10 @@ const plural = (n,s) => n+' '+s+(n===1?'':'s');
 const ctl = (action,label,primary=false) => '<button type="button" class="btn '+(primary?'primary':'secondary')+'" data-timer="'+action+'">'+label+'</button>';
 const pct = (s,now,mode) => !s ? (mode==='free'?0:100) : s.mode==='free' ? (elapsedAt(s,now)%3600000)/36000 : Math.max(0,100-100*elapsedAt(s,now)/limit(s));
 export function updateDial(s) {
+  const meter = document.querySelector('.focus-cycle-meter');
+  if (meter && s?.cycleStep!==undefined && meter.hasAttribute('data-active-step')) {
+    meter.value = Number(meter.dataset.offset) + Math.min(limit(s),elapsedAt(s,Date.now()))/60000;
+  }
   const dial = document.querySelector('.dial');
   if (!dial) return;
   dial.style.setProperty('--sweep',pct(s,Date.now())+'%');
@@ -29,9 +33,19 @@ function timer(clock,selected,prefs,draftTitle) {
   const step = s ? (s.cycleId===(prefs.cycleId??'default') ? s.cycleStep : undefined) : planned.cycleStep;
   const minutes = (s?limit(s):planned.limitMs??duration(mode,prefs))/60000;
   const display = clockValue(s,selected,{...prefs,[mode]:minutes});
-  const track = steps.map(({mode:key,minutes:length,round},index)=>
-    '<li '+(index===step?'aria-current="step"':'')+'><strong>'+(key==='pomodoro'?'Round '+round:labels[key])
-    +'</strong><span>'+length+' min</span></li>').join('');
+  const total = steps.reduce((sum,item)=>sum+item.minutes,0);
+  const offset = step===undefined ? 0 : steps.slice(0,step).reduce((sum,item)=>sum+item.minutes,0);
+  const played = s && step!==undefined ? elapsedAt(s,Date.now())/60000 : 0;
+  let edge = 0;
+  const ticks = steps.slice(0,-1).map(item=>{
+    edge += item.minutes;
+    return '<i style="left:'+(100*edge/total)+'%"></i>';
+  }).join('');
+  const next = step===undefined ? undefined : steps[step+1];
+  const track = '<div class="focus-cycle-track"><progress class="focus-cycle-meter" aria-label="Pomodoro cycle progress" max="'+total+'" value="'+(offset+played)+'" data-offset="'+offset+'" '+(s&&step!==undefined?'data-active-step':'')+'></progress>'
+    +'<span class="focus-cycle-ticks" aria-hidden="true">'+ticks+'</span></div>'
+    +'<div class="focus-cycle-caption"><span>'+total+' min planned</span>'
+    +(step===undefined?'': '<span>'+(next?'Next: '+(next.mode==='pomodoro'?'Round '+next.round:labels[next.mode])+' · '+next.minutes+' min':'Final step')+'</span>')+'</div>';
   const controls = foreign ? '<p class="other-clock">Timer controls are open in another tab.</p>' : s
     ? (running?ctl('pause','Pause',true):ctl('resume','Resume',true))+ctl('finish',study?'Finish session':'End break')
     : ctl('start',study?'Start focus':'Start break',true);
@@ -47,7 +61,7 @@ function timer(clock,selected,prefs,draftTitle) {
     '<div class="focus-timeline"><div class="studio-section-heading"><div><h2>Timeline</h2>'
     +(step===undefined?'':'<small>'+(mode==='pomodoro'?'Round '+steps[step].round+' of '+prefs.rounds:labels[mode])+'</small>')+'</div>'
     +'<button class="btn secondary" type="button" data-act="cycle-reset" '+(s?'disabled':'')+'>Start new cycle</button></div>'
-    +'<ol aria-label="Pomodoro timeline">'+track+'</ol></div></section>';
+    +track+'</div></section>';
 }
 function workList(work) {
   return '<ul class="work-list">'+work.map(v=>'<li><span class="work-check">'+icon('check',12)+'</span><button data-act="item" data-id="'+e(v.itemId)+'"><strong>'+e(v.title)+'</strong><small>'+e(workKinds[v.kind])+' · '+e(time(v.at))+'</small></button></li>').join('')+'</ul>';

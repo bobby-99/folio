@@ -68,10 +68,7 @@ export async function getData() {
 }
 export function initial(today = day()) {
   return {
-    version:1, settings: {minutes:90, target:'2026-12-19', start:today}, records: {
-      '2.2': {status:'Learning'}, '1.4': {status:'Needs revision', due:today, review:true, revisit:true}, 'q-group-having': {due:today, review:true},
-      'q-where-on': {due:today, review:true}
-    }, activity: {}, plans: {}, checks: {}
+    version:1, settings: {minutes:90, target:ahead(today,30), start:today}, records:{}, activity:{}, plans:{}, checks:{}
   };
 }
 const plain = o => o && typeof o === 'object' && !Array.isArray(o);

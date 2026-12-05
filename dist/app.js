@@ -1,3 +1,4 @@
+import {javaCourse, javaLesson, exampleSource} from './java-course.js';
 import {problemSources, nextRoadTopic, roadOverview, roadResults, dsaOverview, dsaSources, dsaResults, dsaProblemRows} from './catalogue-view.js';
 import {codeBlock} from './markdown.js';
 import {defaults, entriesFor, isStudy, sessionId, sessionTitle, maxSessionTitle, limit, elapsed, focusTimeline, suggestedMode, trackWork, validatePrefs} from './session-model.js';
@@ -156,6 +157,7 @@ function log() {
 }
 function visibleRoute() {
   const hash = location.hash.slice(1);
+  if (hash==='java' || hash.startsWith('java/')) return 'java';
   return [...Object.keys(sections), 'today', 'revision', 'week', 'focus'].includes(hash) ? hash:'today'
 }
 function header() {
@@ -167,10 +169,10 @@ function header() {
   + '" class="navlink ' + (on ? 'active':'') + '" ' + (on ? 'aria-current="page"':'') + '>' + icon(ico) + label + '</a>';
   $('#header').innerHTML = '<div class="headwrap"><a class="brand" href="#today" aria-label="Folio home"><img src="./assets/mark.svg" width="34" height="34" alt="">Folio</a><nav aria-label="Main">'
   + nav('today', 'Today', 'today', route === 'today') + nav('focus','Focus','clock',route==='focus') + nav('road', 'Roadmaps', 'tree', inRoad, secLink('backend')
-  + secLink('ai')) + nav('practice', 'Practice', 'layers', inPractice, secLink('dsa') + secLink('questions')) + nav('revision', 'Revision',
+  + secLink('ai')) + nav('java','Learn','book',route==='java') + nav('practice', 'Practice', 'layers', inPractice, secLink('dsa') + secLink('questions')) + nav('revision', 'Revision',
   'repeat', route === 'revision') + '</nav><div class="headright"><button class="round" data-act="theme" aria-label="Switch to '
   + (document.documentElement.dataset.theme === 'dark' ? 'light':'dark') + ' mode">' + icon(document.documentElement.dataset.theme === 'dark' ? 'sun':'moon',
-  19) + '</button><span class="vline"></span><button class="avatar" data-act="settings" title="Journal settings" aria-label="Journal settings">B</button></div></div>'
+  19) + '</button><span class="vline"></span><button class="avatar" data-act="settings" title="Journal settings" aria-label="Journal settings">⋯</button></div></div>'
   + (storageBlocked ? '<div class="storage-warning">Saving is paused. Export your journal in Settings to keep this session.</div>':'');
   $('#footer').innerHTML = '<div class="foot"><span>' + icon('book', 16) + ' Folio <i> / </i> Study journal</span>'
   + action('settings', 'Journal settings', 'text-btn', 'settings') + '</div>';
@@ -345,6 +347,13 @@ function paint() {
   const prev = route;
   showTimerShortcut();
   if (sections[route] && !data.ready.has(route)) { main.innerHTML = '<p class="loading">Opening '+e(sections[route].name)+'…</p>'; return; }
+  if (route==='java') {
+    main.innerHTML=javaCourse(location.hash.slice(6),state.records);
+    const contents=main.querySelector('.java-sidebar');
+    if (contents && matchMedia('(max-width: 760px)').matches) contents.open=false;
+    document.title='Core Java · Folio';
+    return;
+  }
   if (route==='focus') drawStudio();
   else main.innerHTML = route === 'today' ? home():route === 'revision' ? revision():route === 'week' ? week():catalogue();
   document.title = (sections[prev]?.name || ( {today:'Today', focus:'Focus', revision:'Revision', week:'Weekly plan'}[prev])) + ' · Folio';
@@ -482,9 +491,9 @@ function settings() {
   mock = null;
   show('<div class="eyebrow">' + icon('settings', 15) + ' Preferences</div><h2 id="dialog-title">Journal settings.</h2><form id="settings-form"><div class="form-grid"><label>Daily study minutes<input type="number" min="15" max="720" required id="minutes" value="'
   + state.settings.minutes + '"></label><label>Practice target<input type="date" required id="target-date" value="'
-  + state.settings.target + '"></label></div><p class="hint">December 19 began as a practice deadline. Change it to match your interview timeline.</p>'
+  + state.settings.target + '"></label></div><p class="hint">Choose a target date to set the pace of your practice plan.</p>'
   + action('apply-settings', 'Save schedule', 'btn primary') + '</form><div class="detail-section"><h3>Progress backup</h3><p>Progress belongs to this browser and address. Export a copy to move devices or recover your journal.</p><div class="button-line">'
-  + action('export', 'Export JSON', 'btn secondary', 'folder') + '<label class="btn secondary import">Import JSON<input type="file" id="import" accept="application/json,.json"></label></div><div id="import-prompt"></div></div><p class="hint" id="offline-status">Checking offline availability…</p><div class="detail-section"><h3>Study plan sources</h3><p>Your Java-first roadmap and seven-part SQL syllabus set the study order. Your recent practice supplied the starting SQL topic and three revision items.</p>'
+  + action('export', 'Export JSON', 'btn secondary', 'folder') + '<label class="btn secondary import">Import JSON<input type="file" id="import" accept="application/json,.json"></label></div><div id="import-prompt"></div></div><p class="hint" id="offline-status">Checking offline availability…</p><div class="detail-section"><h3>Study plan sources</h3><p>The practice plan draws from the roadmaps, tracker and interview bank. Revision items come from your own activity.</p>'
   + action('changes', 'Read roadmap changelog', 'quiet') + '</div>');
   const setOffline = text => {
     const label = $('#offline-status');
@@ -611,6 +620,28 @@ async function routeAction(el) {
     header()
   }
   switch (a) {
+    case 'java-done': {
+      if (!javaLesson(id)) break;
+      const key='java-'+id, done=state.records[key]?.status==='Done';
+      state.records[key]={status:done?'Not started':'Done'};
+      if (!done) log();
+      save();
+      el.setAttribute('aria-pressed',String(!done));
+      el.textContent=done?'Mark complete':'Completed';
+      const summary=main.querySelector('.java-sidebar summary');
+      if (summary) {
+        const refreshed=new DOMParser().parseFromString(javaCourse(id,state.records),'text/html').querySelector('.java-sidebar');
+        summary.parentElement.innerHTML=refreshed.innerHTML;
+      }
+      break;
+    }
+    case 'java-copy': {
+      const lesson=javaLesson(id);
+      if (!lesson) break;
+      try { await navigator.clipboard.writeText(exampleSource(lesson[3],lesson[7])); message('Main.java copied'); }
+      catch { message('Clipboard unavailable. Select and copy the example text.'); }
+      break;
+    }
     case 'theme': {
       const v = document.documentElement.dataset.theme === 'dark' ? 'light':'dark';
       document.documentElement.dataset.theme = v;
