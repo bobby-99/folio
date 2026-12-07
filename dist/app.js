@@ -1,3 +1,4 @@
+import {prepPath, loadPrepSubject, renderPrep, prepResults, prepFilter, prepMore, prepReview} from './interview-prep.js';
 import {javaCourse, javaLesson, exampleSource} from './java-course.js';
 import {problemSources, nextRoadTopic, roadOverview, roadResults, dsaOverview, dsaSources, dsaResults, dsaProblemRows} from './catalogue-view.js';
 import {codeBlock} from './markdown.js';
@@ -157,19 +158,20 @@ function log() {
 }
 function visibleRoute() {
   const hash = location.hash.slice(1);
+  if (/^prep(?:\/|$)/.test(hash)) return 'prep';
   if (hash==='java' || hash.startsWith('java/')) return 'java';
   return [...Object.keys(sections), 'today', 'revision', 'week', 'focus'].includes(hash) ? hash:'today'
 }
 function header() {
   document.querySelector('meta[name="theme-color"]').content=document.documentElement.dataset.theme==='dark'?'#000000':'#f8faff';
-  const inRoad = ['backend', 'ai'].includes(route), inPractice = ['questions', 'dsa'].includes(route);
+  const inRoad = ['backend', 'ai'].includes(route), inPractice = ['questions', 'dsa', 'prep'].includes(route);
   const nav = (key, label, ico, on, children = '') => children ? '<div class="navwrap"><button class="navlink ' + (on ? 'active':'')
   + '" data-act="menu" data-menu="' + key + '" aria-expanded="' + (menu === key) + '">' + icon(ico) + label + icon('down', 13)
   + '</button>' + (menu === key ? '<div class="dropdown">' + children + '</div>':'') + '</div>':'<a href="#' + key
   + '" class="navlink ' + (on ? 'active':'') + '" ' + (on ? 'aria-current="page"':'') + '>' + icon(ico) + label + '</a>';
   $('#header').innerHTML = '<div class="headwrap"><a class="brand" href="#today" aria-label="Folio home"><img src="./assets/mark.svg" width="34" height="34" alt="">Folio</a><nav aria-label="Main">'
   + nav('today', 'Today', 'today', route === 'today') + nav('focus','Focus','clock',route==='focus') + nav('road', 'Roadmaps', 'tree', inRoad, secLink('backend')
-  + secLink('ai')) + nav('java','Learn','book',route==='java') + nav('practice', 'Practice', 'layers', inPractice, secLink('dsa') + secLink('questions')) + nav('revision', 'Revision',
+  + secLink('ai')) + nav('java','Learn','book',route==='java') + nav('practice', 'Practice', 'layers', inPractice, '<a href="#prep">'+icon('cards')+'Interview prep</a>' + secLink('dsa') + secLink('questions')) + nav('revision', 'Revision',
   'repeat', route === 'revision') + '</nav><div class="headright"><button class="round" data-act="theme" aria-label="Switch to '
   + (document.documentElement.dataset.theme === 'dark' ? 'light':'dark') + ' mode">' + icon(document.documentElement.dataset.theme === 'dark' ? 'sun':'moon',
   19) + '</button><span class="vline"></span><button class="avatar" data-act="settings" title="Journal settings" aria-label="Journal settings">⋯</button></div></div>'
@@ -347,6 +349,11 @@ function paint() {
   const prev = route;
   showTimerShortcut();
   if (sections[route] && !data.ready.has(route)) { main.innerHTML = '<p class="loading">Opening '+e(sections[route].name)+'…</p>'; return; }
+  if (route==='prep') {
+    main.innerHTML=renderPrep(prepPath(),state.records);
+    document.title='Interview prep · Folio';
+    return;
+  }
   if (route==='java') {
     main.innerHTML=javaCourse(location.hash.slice(6),state.records);
     const contents=main.querySelector('.java-sidebar');
@@ -374,6 +381,14 @@ function navigate() {
   }
   paint();
   window.scrollTo(0, 0);
+  if (route==='prep') {
+    const hash=location.hash;
+    loadPrepSubject(prepPath(hash).subject).then(()=>{
+      if (location.hash===hash && main.querySelector('.loading')) paint();
+    }).catch(()=>{
+      if (location.hash===hash) main.innerHTML='<p class="empty">Could not load this subject.</p>'+action('retry-page','Retry','btn primary');
+    });
+  }
   const requested = route;
   if (sections[requested] && !data.ready.has(requested)) {
     data.ensure(requested).then(() => { if (route === requested) paint(); }).catch(err => {
@@ -620,6 +635,27 @@ async function routeAction(el) {
     header()
   }
   switch (a) {
+    case 'prep-mode':
+      prepFilter(prepPath().subject,'kind',el.dataset.value);
+      paint();
+      main.querySelector('[data-act="prep-mode"][aria-pressed="true"]')?.focus();
+      break;
+    case 'prep-more': {
+      const subject=prepPath().subject;
+      const previousCount=main.querySelectorAll('.prep-list li').length;
+      prepMore(subject);
+      $('#prep-results').innerHTML=prepResults(subject,state.records);
+      main.querySelectorAll('.prep-list a')[previousCount]?.focus();
+      break;
+    }
+    case 'prep-reviewed': {
+      const done=prepReview(prepPath().subject,id,state.records);
+      if (done===undefined) break;
+      save();
+      el.setAttribute('aria-pressed',String(done));
+      el.textContent=done?'Reviewed':'Mark reviewed';
+      break;
+    }
     case 'java-done': {
       if (!javaLesson(id)) break;
       const key='java-'+id, done=state.records[key]?.status==='Done';
@@ -783,6 +819,17 @@ async function routeAction(el) {
     break;
   }
 }
+function updatePrepFilter(event) {
+  if (route!=='prep') return;
+  const control=event.target;
+  const key={ 'prep-search':'query', 'prep-group':'group', 'prep-status':'status', 'prep-priority':'priority' }[control.id];
+  if (!key) return;
+  const subject=prepPath().subject;
+  prepFilter(subject,key,key==='priority'?control.checked:control.value);
+  $('#prep-results').innerHTML=prepResults(subject,state.records);
+}
+main.addEventListener('input',event=>{ if (event.target.id==='prep-search') updatePrepFilter(event); });
+main.addEventListener('change',event=>{ if (event.target.id!=='prep-search') updatePrepFilter(event); });
 document.addEventListener('click', evt => {
   const sessionAction=evt.target.closest('[data-session-edit],[data-session-delete]');
   if (sessionAction) {
